@@ -309,10 +309,17 @@ ArecaEngine::selectRewriteBackend(fcitx::InputContext &inputContext,
   }
 
   if (isTerminal) {
-    // Terminal không có gợi ý tự hoàn thành cần marker cắt.
-    RewriteBackend *backend = resolveUnmarkedBackspaceBackend(true);
+    // Terminal không có gợi ý tự hoàn thành cần marker cắt. Chỉ bỏ marker khi
+    // tên chương trình là terminal: đoán theo frontend dbus hay AT-SPI có thể
+    // trúng trình duyệt không báo tên.
+    const bool knownTerminal = isTerminalProgram(program);
+    RewriteBackend *backend = knownTerminal
+                                  ? resolveUnmarkedBackspaceBackend(true)
+                                  : resolvePreferredBackspaceBackend(true);
     if (!program.empty()) {
-      lastAutoBackendByApp_[program] = AppBackendMode::BackspaceUnmarked;
+      lastAutoBackendByApp_[program] = knownTerminal
+                                           ? AppBackendMode::BackspaceUnmarked
+                                           : AppBackendMode::Backspace;
     }
     if (debugEnabled()) {
       FCITX_INFO() << "areca: terminal selected backend=" << backend->name()
@@ -467,9 +474,14 @@ ArecaEngine::selectRewriteBackend(fcitx::InputContext &inputContext,
   // Không dùng được surrounding thì lùi về Backspace không marker. Giữ marker
   // cho Office, cho ô vừa không làm theo lệnh xoá surrounding, và cho trình
   // duyệt không có surrounding vì không thấy được gợi ý tự hoàn thành.
+  // Tên proxy của GNOME Shell không nói gì về app thật nên coi như không có
+  // tên, và không có tên thì coi là trình duyệt. Tên đã qua AT-SPI ở
+  // resolveProgram nên không hỏi lại tracker.
+  const std::string browserProgram =
+      isGnomeShellProxyProgram(program) ? std::string() : program;
   const bool keepMarker = isOfficeProgram(program) ||
                           backendVerdict_.deleteFailed ||
-                          (inputTypeDetector_.isBrowser(program) &&
+                          (isBrowserLikeProgram(browserProgram) &&
                            isInvalidSurrounding(surrounding));
   if (!program.empty()) {
     lastAutoBackendByApp_[program] = keepMarker
