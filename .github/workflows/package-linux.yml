@@ -141,6 +141,7 @@ jobs:
             --depends libportal1 \
             --depends libudev1 \
             --depends libwayland-client0 \
+            --after-install packaging/after-install.sh \
             -C pkgroot \
             -p "dist/fcitx5-areca_${VERSION}_${{ matrix.package_suffix }}_amd64.deb" \
             .
@@ -249,6 +250,7 @@ jobs:
                 --depends libportal1 \
                 --depends libudev1 \
             --depends libwayland-client0 \
+                --after-install packaging/after-install.sh \
                 -C pkgroot-ubuntu-container \
                 -p "dist/fcitx5-areca_${VERSION}_${{ matrix.package_suffix }}_amd64.deb" \
                 .
@@ -282,6 +284,7 @@ jobs:
               --transform="s,^,fcitx5-areca-${VERSION}/," \
               --file="arch-pkg/fcitx5-areca-${VERSION}.tar.gz"
           cp packaging/arch/PKGBUILD arch-pkg/PKGBUILD
+          cp packaging/arch/fcitx5-areca.install arch-pkg/
           sed -i "s/^pkgver=.*/pkgver=${VERSION}/" arch-pkg/PKGBUILD
 
       - name: Build and test Pacman package in Arch Linux
@@ -409,6 +412,7 @@ jobs:
                 --depends libei \
                 --depends libportal \
                 --depends libwayland-client \
+                --after-install packaging/after-install.sh \
                 -C pkgroot-fedora \
                 -p "dist/fcitx5-areca-${VERSION}.fedora${{ matrix.version }}.x86_64.rpm" \
                 .
@@ -508,6 +512,7 @@ jobs:
                 --depends libei1 \
                 --depends libportal1 \
                 --depends libwayland-client0 \
+                --after-install packaging/after-install.sh \
                 -C pkgroot-opensuse \
                 -p "dist/fcitx5-areca-${VERSION}.opensuse-tumbleweed.x86_64.rpm" \
                 .

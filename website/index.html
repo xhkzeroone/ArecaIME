@@ -426,6 +426,7 @@
               </button>
             </div>
             <p class="panel-note">Cần có <code>curl</code> và <code>sudo</code>. Hệ điều hành chưa có gói release sẽ được báo lỗi rõ ràng.</p>
+            <p class="panel-note">Gỡ cài đặt: <code>curl -fsSL https://raw.githubusercontent.com/xhkzeroone/ArecaIME/main/uninstall.sh | bash</code></p>
           </div>
 
           <div
@@ -559,14 +560,14 @@ cd ArecaIME
           <pre><code>sudo modprobe uinput
 echo uinput | sudo tee /etc/modules-load.d/areca-uinput.conf</code></pre>
 
-          <h4>2. Nạp lại udev rule và cấp quyền cho tài khoản</h4>
+          <h4>2. Nạp lại udev rule để cấp quyền cho phiên đang dùng</h4>
           <pre><code>sudo udevadm control --reload-rules
-sudo udevadm trigger
-sudo usermod -aG input "$USER"</code></pre>
+sudo udevadm trigger --action=change --subsystem-match=misc --sysname-match=uinput</code></pre>
           <p>
-            Sau lệnh <code>usermod</code>, hãy đăng xuất rồi đăng nhập lại.
-            Nhóm <code>input</code> có quyền truy cập thiết bị đầu vào ở mức
-            thấp; có thể bỏ qua bước này và để Areca dùng backend dự phòng.
+            Rule của Areca chỉ gắn <code>uaccess</code>: logind cấp quyền ghi
+            <code>/dev/uinput</code> cho tài khoản đang đăng nhập tại máy,
+            không cần thêm vào nhóm <code>input</code> (nhóm này đọc được cả
+            bàn phím). Không có uinput, Areca tự dùng backend dự phòng.
           </p>
 
           <h4>3. Kiểm tra và khởi động lại Fcitx5</h4>

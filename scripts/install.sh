@@ -338,10 +338,15 @@ if is_user_prefix; then
 else
   echo "[areca] Installing with sudo"
   sudo cmake --install "$ARECA_BUILD_DIR"
-  if [[ -n "$ARECA_TARGET_USER" ]] && command -v usermod >/dev/null 2>&1; then
-    echo "[areca] Configuring /dev/uinput group permissions for $ARECA_TARGET_USER"
-    sudo usermod -aG input "$ARECA_TARGET_USER" || true
-    sudo udevadm control --reload-rules >/dev/null 2>&1 && sudo udevadm trigger >/dev/null 2>&1 || true
+  # Rule cũ đặt GROUP=input và đè rule uinput của bộ gõ khác.
+  sudo rm -f "$ARECA_PREFIX/lib/udev/rules.d/99-uinput-areca.rules" \
+    /etc/udev/rules.d/99-uinput-areca.rules
+  if command -v udevadm >/dev/null 2>&1; then
+    echo "[areca] Applying udev uaccess rules"
+    sudo modprobe uinput >/dev/null 2>&1 || true
+    sudo udevadm control --reload-rules >/dev/null 2>&1 || true
+    sudo udevadm trigger --action=change --subsystem-match=misc --sysname-match=uinput >/dev/null 2>&1 || true
+    sudo udevadm trigger --action=change --subsystem-match=input >/dev/null 2>&1 || true
   fi
 fi
 

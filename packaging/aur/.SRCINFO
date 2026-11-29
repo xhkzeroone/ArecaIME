@@ -5,6 +5,7 @@ pkgbase = fcitx5-areca
 	url = https://github.com/xhkzeroone/ArecaIME
 	arch = x86_64
 	license = MIT
+	install = fcitx5-areca.install
 	makedepends = cmake
 	makedepends = extra-cmake-modules
 	makedepends = git

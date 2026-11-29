@@ -4,7 +4,6 @@ set -euo pipefail
 readonly ARECA_REPO="xhkzeroone/ArecaIME"
 ARECA_TMP_DIR=""
 ARECA_AUR_PACKAGE=""
-ARECA_REBOOT_REQUIRED=0
 
 log() { printf '[areca] %s\n' "$*"; }
 die() { printf '[areca] Lỗi: %s\n' "$*" >&2; exit 1; }
@@ -382,42 +381,54 @@ install_package() {
   esac
 }
 
-uinput_is_configured() {
-  local target_user="${SUDO_USER:-${USER:-}}"
-  [[ -n "$target_user" && "$target_user" != root ]] || return 1
-  if id -nG "$target_user" | tr ' ' '\n' | grep -Fxq input; then
-    return 0
-  fi
-  if [[ "$target_user" == "$(id -un)" ]]; then
-    [[ -w /dev/uinput ]]
-  elif command -v runuser >/dev/null 2>&1; then
-    runuser -u "$target_user" -- test -w /dev/uinput
-  else
-    return 1
-  fi
+owned_by_package() {
+  local path
+  for path in "$1" "/usr$1" "${1#/usr}"; do
+    if command -v pacman >/dev/null 2>&1 && pacman -Qo "$path" >/dev/null 2>&1; then return 0; fi
+    if command -v dpkg-query >/dev/null 2>&1 && dpkg-query -S "$path" >/dev/null 2>&1; then return 0; fi
+    if command -v rpm >/dev/null 2>&1 && rpm -qf "$path" >/dev/null 2>&1; then return 0; fi
+  done
+  return 1
 }
 
-prepare_uinput() {
-  local target_user="${SUDO_USER:-${USER:-}}"
-  if uinput_is_configured; then
-    log "Uinput đã được cấu hình cho '$target_user'; không cần reboot."
-    return
-  fi
+# Bản cũ cài 99-uinput-areca.rules với GROUP=input. Gói tự xoá file của chính
+# nó khi nâng cấp; file sót từ cmake --install thì không gói nào sở hữu.
+remove_legacy_rules() {
+  local rule
+  for rule in /usr/lib/udev/rules.d/99-uinput-areca.rules \
+              /lib/udev/rules.d/99-uinput-areca.rules \
+              /etc/udev/rules.d/99-uinput-areca.rules; do
+    [[ -e "$rule" ]] || continue
+    owned_by_package "$rule" && continue
+    log "Xoá udev rule cũ $rule"
+    run_root rm -f -- "$rule"
+  done
+}
 
-  [[ -n "$target_user" && "$target_user" != root ]] \
-    || die "Không xác định được user desktop để cấu hình uinput. Hãy chạy installer từ tài khoản desktop."
-  ask_yes_no "Uinput chưa được cấu hình cho '$target_user'. Cấu hình quyền và tự reboot sau khi cài?" \
-    || die "Đã hủy cài đặt vì uinput chưa được cấu hình."
-
-  getent group input >/dev/null 2>&1 || run_root groupadd --system input
-  run_root usermod -aG input "$target_user"
+# Gói chỉ cài udev rule gắn uaccess: logind cấp ACL cho user đang ngồi trước
+# máy, không thêm user vào nhóm input (nhóm đó đọc được cả bàn phím). Trigger
+# lại để thiết bị đang có nhận ACL ngay, không cần reboot hay đăng xuất.
+apply_device_rules() {
+  command -v udevadm >/dev/null 2>&1 || return 0
   run_root modprobe uinput || true
-  if command -v udevadm >/dev/null 2>&1; then
-    run_root udevadm control --reload-rules
-    run_root udevadm trigger --subsystem-match=misc --action=add || true
+  run_root udevadm control --reload-rules || true
+  run_root udevadm trigger --action=change --subsystem-match=misc --sysname-match=uinput || true
+  run_root udevadm trigger --action=change --subsystem-match=input || true
+  run_root udevadm settle || true
+}
+
+# Installer bản cũ thêm user vào nhóm input. Không biết chắc ai đã thêm (công
+# cụ khác cũng có thể cần), nên chỉ hỏi, mặc định giữ nguyên.
+offer_leave_input_group() {
+  local target_user="${SUDO_USER:-${USER:-}}"
+  [[ -n "$target_user" && "$target_user" != root ]] || return 0
+  id -nG "$target_user" 2>/dev/null | tr ' ' '\n' | grep -Fxq input || return 0
+  log "Tài khoản '$target_user' đang ở nhóm input (đọc được mọi thiết bị đầu vào, kể cả bàn phím)."
+  log "Areca không còn cần nhóm này; installer bản cũ có thể đã thêm vào."
+  if ask_yes_no "Gỡ '$target_user' khỏi nhóm input? Chọn N nếu công cụ khác cần nhóm này."; then
+    run_root gpasswd -d "$target_user" input
+    log "Đã gỡ khỏi nhóm input; đăng xuất rồi đăng nhập lại để có hiệu lực."
   fi
-  ARECA_REBOOT_REQUIRED=1
-  log "Đã cấp quyền uinput cho '$target_user'; máy sẽ tự reboot sau khi cài xong."
 }
 
 main() {
@@ -428,18 +439,15 @@ main() {
   log_existing_package
   if ! update_existing_arch_package; then
     download_release_asset
-    prepare_uinput
     install_package
   fi
+  remove_legacy_rules
+  apply_device_rules
+  offer_leave_input_group
   configure_fcitx_profile
   log "Cài đặt Areca hoàn tất."
   log "Areca đã được chọn làm bộ gõ mặc định trong profile Fcitx5."
-  if [[ "$ARECA_REBOOT_REQUIRED" == 1 ]]; then
-    log "Đang reboot để áp dụng quyền uinput..."
-    run_root systemctl reboot
-  else
-    restart_fcitx
-  fi
+  restart_fcitx
 }
 
 main "$@"

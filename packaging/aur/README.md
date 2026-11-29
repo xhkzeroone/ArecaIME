@@ -25,7 +25,7 @@ Tag GitHub tương ứng phải tồn tại trước khi build. Với bản hi�
 git ls-remote --tags https://github.com/xhkzeroone/ArecaIME.git v8.3.26
 ```
 
-Clone repository AUR mới, chép đúng hai file package rồi test:
+Clone repository AUR mới, chép đúng ba file package rồi test:
 
 ```bash
 git -c init.defaultBranch=master clone \
@@ -33,9 +33,10 @@ git -c init.defaultBranch=master clone \
 cd aur-fcitx5-areca
 cp /path/to/ArecaIME/packaging/aur/PKGBUILD .
 cp /path/to/ArecaIME/packaging/aur/.SRCINFO .
+cp /path/to/ArecaIME/packaging/aur/fcitx5-areca.install .
 makepkg --syncdeps --cleanbuild --check
 namcap PKGBUILD fcitx5-areca-*.pkg.tar.zst
-git add PKGBUILD .SRCINFO
+git add PKGBUILD .SRCINFO fcitx5-areca.install
 git commit -m "Initial import: fcitx5-areca 8.0.2"
 git push origin master
 ```
@@ -58,7 +59,7 @@ Sau khi tạo tag GitHub mới:
    ```bash
    makepkg --printsrcinfo > .SRCINFO
    makepkg --syncdeps --cleanbuild --check
-   git add PKGBUILD .SRCINFO
+   git add PKGBUILD .SRCINFO fcitx5-areca.install
    git commit -m "Update to X.Y.Z"
    git push
    ```

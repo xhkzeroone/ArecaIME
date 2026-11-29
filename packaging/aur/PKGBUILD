@@ -5,6 +5,7 @@ pkgdesc='Areca Vietnamese input method for Fcitx5 using the Bamboo engine'
 arch=('x86_64')
 url='https://github.com/xhkzeroone/ArecaIME'
 license=('MIT')
+install=fcitx5-areca.install
 depends=(
   'fcitx5'
   'gtk4'

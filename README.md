@@ -23,6 +23,7 @@ trình duyệt, Electron, terminal và ứng dụng XWayland.
 - [Cài đặt chi tiết](#cài-đặt-chi-tiết)
 - [Cấu hình](#cấu-hình)
 - [uinput và quyền truy cập](#uinput-và-quyền-truy-cập)
+- [Gỡ cài đặt](#gỡ-cài-đặt)
 - [Xử lý sự cố](#xử-lý-sự-cố)
 - [Build từ mã nguồn](#build-từ-mã-nguồn)
 - [Đóng góp](#đóng-góp)
@@ -113,8 +114,8 @@ GTK/Qt từ kho phần mềm.
 
 ### 2. Cài Areca
 
-**Installer**, cần `curl` và `sudo`. Mọi thao tác cấp quyền và khởi động lại đều
-hỏi xác nhận trước:
+**Installer**, cần `curl` và `sudo`. Installer không thêm tài khoản vào nhóm nào
+và không reboot; quyền `/dev/uinput` đến từ udev rule `uaccess`:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/xhkzeroone/ArecaIME/main/install.sh | bash
@@ -290,17 +291,14 @@ sudo modprobe uinput
 # Tự nạp mỗi lần khởi động
 echo uinput | sudo tee /etc/modules-load.d/areca-uinput.conf
 
-# Áp dụng udev rule Areca đã cài
+# Áp dụng udev rule Areca đã cài cho thiết bị đang có
 sudo udevadm control --reload-rules
-sudo udevadm trigger
+sudo udevadm trigger --action=change --subsystem-match=misc --sysname-match=uinput
 ```
 
-Nếu vẫn chưa có quyền ghi, thêm tài khoản vào nhóm `input` rồi đăng xuất và đăng
-nhập lại:
-
-```bash
-sudo usermod -aG input "$USER"
-```
+Rule `70-areca-uinput.rules` chỉ gắn `uaccess`: logind cấp ACL ghi `/dev/uinput`
+cho tài khoản đang đăng nhập tại máy. Areca không cần thêm tài khoản vào nhóm
+`input` (nhóm này đọc được mọi thiết bị đầu vào, kể cả bàn phím).
 
 Kiểm tra:
 
@@ -316,8 +314,29 @@ Cuối cùng khởi động lại Fcitx5 để Areca thử mở uinput lại:
 fcitx5 -rd
 ```
 
-Nhóm `input` cho quyền truy cập thiết bị đầu vào ở mức thấp. Không muốn cấp quyền
-này thì bỏ qua bước `usermod`, Areca sẽ tự dùng backend dự phòng.
+Nếu vẫn chưa có quyền ghi, kiểm tra phiên desktop đang active
+(`loginctl show-session "$XDG_SESSION_ID" -p Active`) và ACL bằng
+`getfacl /dev/uinput`. Không có uinput, Areca tự dùng backend dự phòng.
+
+## Gỡ cài đặt
+
+Chạy được cho mọi cách cài (gói release, AUR, build từ mã nguồn):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/xhkzeroone/ArecaIME/main/uninstall.sh | bash
+```
+
+Script gỡ gói `fcitx5-areca*`, xoá file cài tay và udev rule của Areca (giữ lại
+rule dùng chung nếu còn ibus-areca), xoá cấu hình Areca trong
+`~/.config/fcitx5` (giữ lại bằng `--keep-data`) rồi khởi động lại Fcitx5. Trong
+repo, chạy `./uninstall.sh`.
+
+Installer bản cũ thêm tài khoản vào nhóm `input`. Installer và uninstall mới đều
+hỏi có gỡ khỏi nhóm này không (mặc định giữ, vì công cụ khác có thể cần). Gỡ tay:
+
+```bash
+sudo gpasswd -d "$USER" input   # đăng xuất rồi đăng nhập lại để có hiệu lực
+```
 
 ## Xử lý sự cố
 
@@ -397,7 +416,7 @@ ctest --test-dir build --output-on-failure
 
 sudo cmake --install build
 sudo udevadm control --reload-rules
-sudo udevadm trigger
+sudo udevadm trigger --action=change --subsystem-match=misc --sysname-match=uinput
 fcitx5 -rd
 ```
 

@@ -1,0 +1,19 @@
+# Bản cũ cài 99-uinput-areca.rules với GROUP=input. pacman tự xoá file của
+# chính gói khi nâng cấp; file sót lại từ cmake --install thì không gói nào sở
+# hữu nên xoá ở đây. Hook udev-reload của systemd tự reload và trigger udev.
+_areca_drop_legacy_rules() {
+  local rule
+  for rule in /usr/lib/udev/rules.d/99-uinput-areca.rules \
+              /etc/udev/rules.d/99-uinput-areca.rules; do
+    [[ -e "$rule" ]] || continue
+    pacman -Qo "$rule" >/dev/null 2>&1 || rm -f "$rule"
+  done
+}
+
+post_install() {
+  _areca_drop_legacy_rules
+}
+
+post_upgrade() {
+  _areca_drop_legacy_rules
+}

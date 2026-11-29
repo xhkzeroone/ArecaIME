@@ -194,8 +194,15 @@ foreach(ARECA_ICON_NAME
             RENAME "${ARECA_ICON_NAME}.svg")
 endforeach()
 
-install(FILES "data/99-uinput-areca.rules"
+install(FILES "data/70-areca-uinput.rules"
         DESTINATION "lib/udev/rules.d")
+# Bản cũ cài 99-uinput-areca.rules với GROUP=input; cài đè bằng cmake thì
+# xoá nó. Bỏ qua khi đóng gói (DESTDIR) vì gói tự xoá file cũ của nó.
+install(CODE [[
+  if(NOT DEFINED ENV{DESTDIR} OR "$ENV{DESTDIR}" STREQUAL "")
+    file(REMOVE "${CMAKE_INSTALL_PREFIX}/lib/udev/rules.d/99-uinput-areca.rules")
+  endif()
+]])
 
 if(BUILD_TESTING)
     add_executable(areca-adaptive-wait-test
