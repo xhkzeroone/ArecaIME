@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.20)
 
-project(fcitx5-areca VERSION 8.3.26 LANGUAGES C CXX)
+project(fcitx5-areca VERSION 8.3.27 LANGUAGES C CXX)
 
 include(GNUInstallDirs)
 include(CTest)
