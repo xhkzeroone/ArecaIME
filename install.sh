@@ -423,7 +423,7 @@ offer_leave_input_group() {
   local target_user="${SUDO_USER:-${USER:-}}"
   [[ -n "$target_user" && "$target_user" != root ]] || return 0
   id -nG "$target_user" 2>/dev/null | tr ' ' '\n' | grep -Fxq input || return 0
-  log "Tài khoản '$target_user' đang ở nhóm input (đọc được mọi thiết bị đầu vào, kể cả bàn phím)."
+  log "Tài khoản '$target_user' đang ở nhóm input (mọi ứng dụng của tài khoản đọc được toàn bộ phím gõ, kể cả mật khẩu)."
   log "Areca không còn cần nhóm này; installer bản cũ có thể đã thêm vào."
   if ask_yes_no "Gỡ '$target_user' khỏi nhóm input? Chọn N nếu công cụ khác cần nhóm này."; then
     run_root gpasswd -d "$target_user" input

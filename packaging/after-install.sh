@@ -25,4 +25,24 @@ if command -v udevadm >/dev/null 2>&1; then
   udevadm trigger --action=change --subsystem-match=misc --sysname-match=uinput >/dev/null 2>&1 || true
   udevadm trigger --action=change --subsystem-match=input >/dev/null 2>&1 || true
 fi
+
+# Installer và hướng dẫn bản cũ thêm user vào nhóm input. Gói không tự gỡ vì
+# công cụ khác có thể cần nhóm này; chỉ cảnh báo tài khoản người dùng thật.
+input_users=""
+for user in $(getent group input 2>/dev/null | cut -d: -f4 | tr ',' ' '); do
+  uid=$(id -u "$user" 2>/dev/null) || continue
+  [ "$uid" -ge 1000 ] && [ "$uid" -lt 60000 ] || continue
+  input_users="$input_users $user"
+done
+if [ -n "$input_users" ]; then
+  cat <<EOF
+==> Areca: CẢNH BÁO BẢO MẬT
+    Tài khoản sau đang ở nhóm input:$input_users
+    Nhóm này cho mọi ứng dụng của tài khoản đọc được toàn bộ phím gõ, kể cả mật khẩu.
+    Areca bản cũ có thể đã thêm vào; bản này không còn cần nhóm input.
+    Nếu không công cụ nào khác cần (keyd, kanata, input-remapper, ydotool...), hãy chạy:
+        sudo gpasswd -d <tên-tài-khoản> input
+    rồi đăng xuất và đăng nhập lại.
+EOF
+fi
 exit 0
