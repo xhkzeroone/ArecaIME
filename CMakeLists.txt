@@ -60,7 +60,6 @@ add_library(areca MODULE
     src/bamboo_engine_adapter.cpp
     src/browser_autocomplete.cpp
     src/forward_backspace_backend.cpp
-    src/forward_full_backend.cpp
     src/notification/dynamic_island_announcement.cpp
     src/notification/input_method_announcement.cpp
     src/input_scheduler.cpp
@@ -314,18 +313,6 @@ if(BUILD_TESTING)
     target_link_libraries(areca-forward-backspace-probe-test PRIVATE
         Fcitx5::Core Fcitx5::Utils)
     add_test(NAME forward-backspace-probe COMMAND areca-forward-backspace-probe-test)
-
-    add_executable(areca-forward-full-backend-test
-        tests/forward_full_backend_test.cpp
-        src/forward_full_backend.cpp)
-    target_compile_features(areca-forward-full-backend-test PRIVATE cxx_std_20)
-    target_compile_options(areca-forward-full-backend-test PRIVATE
-        -Wall -Wextra -Wpedantic -UNDEBUG)
-    target_include_directories(areca-forward-full-backend-test PRIVATE
-        "${CMAKE_CURRENT_SOURCE_DIR}/src")
-    target_link_libraries(areca-forward-full-backend-test PRIVATE
-        Fcitx5::Core Fcitx5::Utils)
-    add_test(NAME forward-full-backend COMMAND areca-forward-full-backend-test)
 
     add_executable(areca-uinput-backspace-test
         tests/uinput_backspace_backend_test.cpp

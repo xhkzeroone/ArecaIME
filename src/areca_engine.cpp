@@ -83,7 +83,6 @@ ArecaEngine::ArecaEngine(fcitx::Instance *instance)
           instance_->eventLoop(), virtualKeyboardDevice_,
           [this]() { return debugEnabled(); },
           [this]() { return modifierState_; }),
-      forwardFullBackend_([this]() { return debugEnabled(); }),
       unmarkedForwardBackspaceBackend_(forwardBackspaceBackend_,
                                        "forward-backspace-unmarked"),
       unmarkedUinputBackspaceBackend_(uinputBackspaceBackend_,
