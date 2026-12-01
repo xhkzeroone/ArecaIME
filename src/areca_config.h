@@ -85,13 +85,17 @@ enum class AppBackendMode {
   // Tự động. Native giờ là tuỳ chọn nâng cao thay uinput.
   Native = 7,
   // Backspace như trước khi có marker: xoá đúng N, không commit "·".
-  BackspaceUnmarked = 8
+  BackspaceUnmarked = 8,
+  // I Love Wayland: xoá và gõ lại chỉ bằng forwardKey, dành cho IDE JetBrains
+  // trên Wayland.
+  ForwardFull = 9
 };
 FCITX_CONFIG_ENUM_NAME_WITH_I18N(AppBackendMode, N_("Tự động"),
                                  N_("Surrounding"), N_("Shift select"),
                                  N_("Backspace"), N_("Preedit"),
                                  N_("Redirect (EN)"), N_("Virtual keyboard"),
-                                 N_("Native"), N_("Backspace unmarked"));
+                                 N_("Native"), N_("Backspace unmarked"),
+                                 N_("I Love Wayland"));
 
 inline PresentationMode
 presentationModeForAppSetting(AppBackendMode mode, PresentationMode fallback) {
@@ -106,6 +110,7 @@ presentationModeForAppSetting(AppBackendMode mode, PresentationMode fallback) {
   case AppBackendMode::VirtualKeyboard:
   case AppBackendMode::Native:
   case AppBackendMode::BackspaceUnmarked:
+  case AppBackendMode::ForwardFull:
     return PresentationMode::Rewrite;
   case AppBackendMode::Auto:
     return fallback;

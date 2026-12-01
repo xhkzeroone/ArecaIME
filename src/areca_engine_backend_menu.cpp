@@ -107,6 +107,7 @@ void ArecaEngine::showBackendSelectionMenu(fcitx::InputContext &inputContext) {
       {AppBackendMode::ShiftSelect, shiftTitle},
       {AppBackendMode::Backspace, backspaceTitle},
       {AppBackendMode::BackspaceUnmarked, backspaceUnmarkedTitle},
+      {AppBackendMode::ForwardFull, "I Love Wayland"},
   };
   // Mục chỉ có trên một số máy được ẩn khi máy không hỗ trợ.
   if (isBackendModeOffered(AppBackendMode::VirtualKeyboard)) {
@@ -228,6 +229,9 @@ void ArecaEngine::selectBackendForApp(fcitx::InputContext &inputContext,
     break;
   case AppBackendMode::Native:
     modeDesc = "Native (libei)";
+    break;
+  case AppBackendMode::ForwardFull:
+    modeDesc = "I Love Wayland";
     break;
   }
 

@@ -19,6 +19,7 @@
 #include "forward_backspace_backend.h"
 #include "input_scheduler.h"
 #include "input_type_detector.h"
+#include "forward_full_backend.h"
 #include "native_backspace_backend.h"
 #include "native_device.h"
 #include "native_shift_select_backend.h"
@@ -185,6 +186,7 @@ private:
   NativeShiftSelectBackend nativeShiftSelectBackend_;
   VirtualKeyboardDevice virtualKeyboardDevice_;
   VirtualKeyboardBackspaceBackend virtualKeyboardBackspaceBackend_;
+  ForwardFullBackend forwardFullBackend_;
   // Cùng backend Backspace nhưng không marker, cho mục "Backspace không
   // marker". Bọc đúng instance gốc để Backspace uinput quay lại vẫn khớp
   // transaction.
