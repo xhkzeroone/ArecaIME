@@ -36,8 +36,8 @@ ForwardFullBackend::ForwardFullBackend(DebugProvider debugProvider)
     : debugProvider_(std::move(debugProvider)) {}
 
 ApplyStatus ForwardFullBackend::apply(fcitx::InputContext &inputContext,
-                                       const RewritePlan &plan,
-                                       RewriteDone /*onDone*/) {
+                                      const RewritePlan &plan,
+                                      RewriteDone /*onDone*/) {
   if (!plan.transactionId || !fcitx::utf8::validate(plan.commitText)) {
     return ApplyStatus::Failed;
   }
