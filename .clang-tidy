@@ -1,0 +1,99 @@
+---
+# Cấu hình clang-tidy cho addon trong src/, tests/ và tools/. Code bên thứ ba
+# (bamboo/bamboo-core, bamboo-bridge) viết bằng Go nên không bị quét.
+#
+# Các check bị tắt và lý do:
+# - bugprone-easily-swappable-parameters: API fcitx và hàm tiện ích của dự án
+#   nhận nhiều tham số cùng kiểu (int, string_view), báo ở hầu hết hàm.
+# - bugprone-narrowing-conversions: báo các phép đổi int/size_t/char khi xử
+#   lý UTF-8 và mã phím vốn đã kiểm tra biên.
+# - bugprone-exception-escape: hàm gọi fcitx (log, signal) bị coi là có thể
+#   ném, báo ở destructor và callback dù dự án không dùng exception để báo lỗi.
+# - modernize-use-trailing-return-type: dự án viết kiểu trả về ở đầu.
+# - modernize-use-nodiscard: thêm [[nodiscard]] khắp nơi chỉ gây nhiễu.
+# - modernize-avoid-c-arrays: bảng hằng nhỏ và ioctl uinput dùng mảng C.
+# - modernize-use-designated-initializers: struct C của kernel và libei khởi
+#   tạo theo kiểu hiện có, đổi hàng loạt không lợi gì.
+# - readability-magic-numbers: keycode, mã evdev, giới hạn ms là hằng có
+#   nghĩa ngay tại chỗ.
+# - readability-identifier-length: i, n, ic, tx là tên quen thuộc trong repo.
+# - readability-function-cognitive-complexity: keyEvent và bộ chọn backend
+#   cố ý gom nhánh vào một chỗ để đọc theo luồng phím.
+# - readability-braces-around-statements: style hiện có cho phép if một dòng
+#   không ngoặc nhọn.
+# - readability-implicit-bool-conversion: kiểm tra con trỏ và cờ bằng if (p)
+#   là cách viết chung của repo và fcitx.
+# - readability-convert-member-functions-to-static: báo cả hàm sẽ đọc member
+#   khi thêm tính năng, đổi qua lại gây nhiễu diff.
+# - readability-uppercase-literal-suffix: style không yêu cầu hậu tố hoa.
+# - readability-math-missing-parentheses: báo cả biểu thức số học đơn giản.
+# - readability-redundant-lambda-parameter-list: repo viết lambda không tham
+#   số là [this]() { ... }.
+# - readability-trailing-comma: dấu phẩy cuối đổi cách clang-format xếp dòng
+#   của enum và initializer list.
+# - readability-named-parameter: tham số không dùng trong override được để
+#   trống tên thay vì đặt tên rồi bỏ qua.
+# - performance-enum-size: enum nhỏ không ảnh hưởng hiệu năng ở đây.
+Checks: >
+  -*,
+  bugprone-*,
+  performance-*,
+  modernize-*,
+  readability-*,
+  -bugprone-easily-swappable-parameters,
+  -bugprone-narrowing-conversions,
+  -bugprone-exception-escape,
+  -modernize-use-trailing-return-type,
+  -modernize-use-nodiscard,
+  -modernize-avoid-c-arrays,
+  -modernize-use-designated-initializers,
+  -readability-magic-numbers,
+  -readability-identifier-length,
+  -readability-function-cognitive-complexity,
+  -readability-braces-around-statements,
+  -readability-implicit-bool-conversion,
+  -readability-convert-member-functions-to-static,
+  -readability-uppercase-literal-suffix,
+  -readability-math-missing-parentheses,
+  -readability-redundant-lambda-parameter-list,
+  -readability-trailing-comma,
+  -readability-named-parameter,
+  -performance-enum-size
+WarningsAsErrors: ''
+# GCC 16 mặc định đã là C++20 nên CMake không ghi -std vào lệnh compile,
+# còn clang mặc định C++17. Đặt trước để -std có sẵn trong lệnh vẫn thắng.
+ExtraArgsBefore: ['-std=gnu++20']
+# Chỉ báo header của dự án, bỏ qua header fcitx, hệ thống và file sinh ra
+# trong thư mục build.
+HeaderFilterRegex: '.*/(src|tests|tools)/.*\.h$'
+FormatStyle: file
+CheckOptions:
+  # Quy ước đặt tên trong skill areca-code.
+  - key: readability-identifier-naming.NamespaceCase
+    value: lower_case
+  - key: readability-identifier-naming.ClassCase
+    value: CamelCase
+  - key: readability-identifier-naming.StructCase
+    value: CamelCase
+  - key: readability-identifier-naming.EnumCase
+    value: CamelCase
+  - key: readability-identifier-naming.FunctionCase
+    value: camelBack
+  # Hàm cgo export từ bamboo-bridge giữ tên Go.
+  - key: readability-identifier-naming.FunctionIgnoredRegexp
+    value: '^ArecaBamboo.*'
+  # Struct sinh từ FCITX_ADDON_DECLARE_FUNCTION mang tên hàm của addon khác.
+  - key: readability-identifier-naming.StructIgnoredRegexp
+    value: '^(bus|query|prefix|sendNotification)$'
+  - key: readability-identifier-naming.PrivateMemberSuffix
+    value: _
+  - key: readability-identifier-naming.ProtectedMemberSuffix
+    value: _
+  - key: readability-identifier-naming.LocalVariableCase
+    value: camelBack
+  - key: readability-identifier-naming.ParameterCase
+    value: camelBack
+  # Provider std::function truyền theo giá trị rồi move vào member là chủ ý.
+  - key: performance-unnecessary-value-param.AllowedTypes
+    value: 'std::function'
+...

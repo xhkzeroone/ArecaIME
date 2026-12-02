@@ -5,6 +5,17 @@ project(fcitx5-areca VERSION 8.3.29 LANGUAGES C CXX)
 include(GNUInstallDirs)
 include(CTest)
 
+# compile_commands.json cho clang-tidy và editor; đặt trước mọi target.
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
+# Tắt mặc định để build thường không chậm đi. Bật thì clang-tidy chạy kèm
+# mỗi file C++ khi compile, theo .clang-tidy ở gốc repo.
+option(ARECA_CLANG_TIDY "Run clang-tidy on C++ sources while building" OFF)
+if(ARECA_CLANG_TIDY)
+    find_program(CLANG_TIDY_EXECUTABLE NAMES clang-tidy REQUIRED)
+    set(CMAKE_CXX_CLANG_TIDY "${CLANG_TIDY_EXECUTABLE}")
+endif()
+
 find_package(Fcitx5Core REQUIRED)
 find_package(Fcitx5Config REQUIRED)
 find_package(Fcitx5Utils REQUIRED)
@@ -26,7 +37,6 @@ target_link_libraries(areca-mouse-monitor PRIVATE PkgConfig::LIBINPUT PkgConfig:
 install(TARGETS areca-mouse-monitor DESTINATION "${CMAKE_INSTALL_LIBEXECDIR}")
 install(FILES data/70-areca-pointer.rules DESTINATION "lib/udev/rules.d")
 
-set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 set(BAMBOO_BRIDGE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/bamboo-bridge")
 set(BAMBOO_ARCHIVE "${CMAKE_CURRENT_BINARY_DIR}/libareca-bamboo.a")
 file(GLOB BAMBOO_CORE_SOURCES CONFIGURE_DEPENDS
@@ -490,4 +500,19 @@ if(BUILD_TESTING)
     target_link_libraries(areca-rewrite-marker-test PRIVATE
         Fcitx5::Core Fcitx5::Utils)
     add_test(NAME rewrite-marker COMMAND areca-rewrite-marker-test)
+endif()
+
+# Chạy clang-tidy một lượt trên toàn bộ src/, tests/, tools/:
+#   cmake --build build --target clang-tidy
+find_program(RUN_CLANG_TIDY_EXECUTABLE NAMES run-clang-tidy run-clang-tidy.py)
+if(RUN_CLANG_TIDY_EXECUTABLE)
+    add_custom_target(clang-tidy
+        COMMAND "${RUN_CLANG_TIDY_EXECUTABLE}" -quiet
+                -p "${CMAKE_CURRENT_BINARY_DIR}"
+                "/(src|tests|tools)/.*\\.cpp$"
+        WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+        # Header sinh ra phải có trước khi phân tích file include chúng.
+        DEPENDS ${ARECA_VK_HEADER}
+        USES_TERMINAL
+        VERBATIM)
 endif()
