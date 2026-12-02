@@ -45,6 +45,67 @@ jobs:
           fi
           echo "value=$version" >> "$GITHUB_OUTPUT"
 
+  clang-tidy:
+    name: clang-tidy
+    runs-on: ubuntu-26.04
+    env:
+      DEBIAN_FRONTEND: noninteractive
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install dependencies
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y \
+            build-essential \
+            cmake \
+            ninja-build \
+            pkg-config \
+            clang-tidy \
+            golang-go \
+            libdbus-1-dev \
+            libei-dev \
+            libinput-dev \
+            libportal-dev \
+            libudev-dev \
+            libfcitx5core-dev \
+            libfcitx5config-dev \
+            libfcitx5utils-dev \
+            libwayland-dev \
+            libwayland-bin
+          clang-tidy --version
+
+      # Chỉ báo cáo, không làm fail workflow: code hiện còn cảnh báo cũ.
+      - name: Run clang-tidy
+        run: |
+          set -uo pipefail
+          cmake -S . -B build-tidy -G Ninja -DBUILD_TESTING=ON
+          cmake --build build-tidy --target clang-tidy 2>&1 \
+            | tee clang-tidy.log || true
+          grep -oE '^/[^ ]+:[0-9]+:[0-9]+: (warning|error): .*\[[a-z0-9.,-]+\]$' \
+            clang-tidy.log | sort -u > clang-tidy-unique.log || true
+          {
+            echo "## clang-tidy"
+            echo
+            echo "Tổng: $(wc -l < clang-tidy-unique.log) cảnh báo"
+            echo
+            echo '```'
+            grep -oE '\[[^]]+\]$' clang-tidy-unique.log \
+              | sort | uniq -c | sort -rn || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: clang-tidy-log
+          path: |
+            clang-tidy.log
+            clang-tidy-unique.log
+          if-no-files-found: warn
+
   ubuntu:
     name: ${{ matrix.name }}
     runs-on: ${{ matrix.runner }}
