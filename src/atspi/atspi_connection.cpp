@@ -30,8 +30,11 @@ std::string AtspiConnection::x11BusAddress() {
   const char *display = getenv("DISPLAY");
   if (!display || !display[0])
     return {};
+  // Lệnh cố định, không chứa dữ liệu từ ngoài.
+  // NOLINTBEGIN(bugprone-command-processor)
   FILE *file =
       popen("xprop -root AT_SPI_BUS 2>/dev/null | cut -d'\"' -f2", "r");
+  // NOLINTEND(bugprone-command-processor)
   if (file) {
     char buffer[512] = {};
     if (fgets(buffer, sizeof(buffer), file)) {

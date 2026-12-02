@@ -17,7 +17,7 @@
 namespace areca {
 namespace {
 
-constexpr uint64_t kPostCommitResetProtectionUsec = 20 * 1000;
+constexpr uint64_t kPostCommitResetProtectionUsec = 20ULL * 1000;
 
 fcitx::KeySym normalizePreeditKeypadSym(fcitx::KeySym sym) {
   if (sym >= FcitxKey_KP_0 && sym <= FcitxKey_KP_9) {

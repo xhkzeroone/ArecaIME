@@ -127,6 +127,8 @@ bool VirtualKeyboardBackspaceBackend::sendNextBurst() {
 
 bool VirtualKeyboardBackspaceBackend::tapKey(uint32_t evdevKeycode) {
   // Keycode XKB = mã evdev + 8, đúng mã fcitx5 nhận lại.
+  // Vòng lặp gửi phím có tác dụng phụ, viết bằng all_of khó đọc hơn.
+  // NOLINTNEXTLINE(readability-use-anyofallof)
   for (const bool press : {true, false}) {
     const uint32_t timeMs = nextKeyTimeMs_++;
     if (!device_.sendKey(evdevKeycode, press, timeMs)) {
@@ -245,10 +247,9 @@ bool VirtualKeyboardBackspaceBackend::handleKeyEvent(fcitx::KeyEvent &event) {
   if (event.inputContext() != echoContext_.get()) {
     return false;
   }
-  const auto echo =
-      std::find(pendingEcho_.begin(), pendingEcho_.end(),
-                std::make_pair(static_cast<uint32_t>(event.rawKey().code()),
-                               static_cast<uint32_t>(event.time())));
+  const auto echo = std::ranges::find(
+      pendingEcho_, std::make_pair(static_cast<uint32_t>(event.rawKey().code()),
+                                   static_cast<uint32_t>(event.time())));
   if (echo == pendingEcho_.end()) {
     return false;
   }

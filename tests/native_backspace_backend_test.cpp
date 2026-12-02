@@ -49,7 +49,7 @@ public:
     if (!sendResults.empty()) {
       sendResults.erase(sendResults.begin());
     }
-    events_.push_back(succeeds ? "backspace" : "backspace-failed");
+    events_.emplace_back(succeeds ? "backspace" : "backspace-failed");
     ++sendCalls;
     return succeeds;
   }
@@ -93,7 +93,7 @@ void testSuccessfulRewrite() {
                     [&](uint64_t transactionId, areca::RewriteOutcome outcome) {
                       assert(transactionId == 42);
                       assert(outcome == areca::RewriteOutcome::Succeeded);
-                      events.push_back("done");
+                      events.emplace_back("done");
                       doneCalled = true;
                       eventLoop.exit();
                     });
@@ -175,7 +175,7 @@ void testAsynchronousSendFailure() {
                     [&](uint64_t transactionId, areca::RewriteOutcome outcome) {
                       assert(transactionId == 102);
                       assert(outcome == areca::RewriteOutcome::Failed);
-                      events.push_back("failed");
+                      events.emplace_back("failed");
                       doneCalled = true;
                       eventLoop.exit();
                     });

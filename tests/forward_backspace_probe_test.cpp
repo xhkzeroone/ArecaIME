@@ -25,7 +25,7 @@ public:
   }
   void deleteSurroundingTextImpl(int, unsigned int) override {}
   void forwardKeyImpl(const fcitx::ForwardKeyEvent &event) override {
-    events_.push_back(event.isRelease() ? "backspace-up" : "backspace-down");
+    events_.emplace_back(event.isRelease() ? "backspace-up" : "backspace-down");
   }
   void updatePreeditImpl() override {}
 

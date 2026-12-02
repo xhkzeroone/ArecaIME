@@ -1,6 +1,7 @@
 #include "uinput_backspace_backend.h"
 
 #include <linux/input.h>
+#include <memory>
 #include <string_view>
 #include <utility>
 
@@ -260,23 +261,26 @@ void UinputBackspaceBackend::schedule(uint32_t delayMs, TimerDispatch dispatch,
   timer.reset();
   const uint64_t deadline =
       fcitx::now(CLOCK_MONOTONIC) + static_cast<uint64_t>(delayMs) * 1000;
+  // Lambda và nhánh dự phòng khi không tạo được timer cùng giữ callback,
+  // nên không move thẳng vào lambda.
+  auto task = std::make_shared<std::function<void()>>(std::move(callback));
   timer = eventLoop_.addTimeEvent(
       CLOCK_MONOTONIC, deadline, timerAccuracyUsec_,
-      [this, deadline, dispatch, sending, callback = std::move(callback)](
-          fcitx::EventSourceTime *, uint64_t) mutable {
+      [this, deadline, dispatch, sending, task](fcitx::EventSourceTime *,
+                                                uint64_t) mutable {
         auto completedTimer = std::move(sending ? sendTimer_ : timer_);
         if (dispatch == TimerDispatch::PostEvent) {
-          dispatchPostEvent(deadline, std::move(callback));
+          dispatchPostEvent(deadline, std::move(*task));
         } else {
-          observeAndRun(deadline, std::move(callback));
+          observeAndRun(deadline, std::move(*task));
         }
         return false;
       });
   if (!timer) {
     if (dispatch == TimerDispatch::PostEvent) {
-      dispatchPostEvent(deadline, std::move(callback));
+      dispatchPostEvent(deadline, std::move(*task));
     } else {
-      observeAndRun(deadline, std::move(callback));
+      observeAndRun(deadline, std::move(*task));
     }
     return;
   }

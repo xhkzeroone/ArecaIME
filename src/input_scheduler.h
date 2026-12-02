@@ -76,7 +76,7 @@ private:
   // Trình duyệt thường gửi reset vài chục ms sau khi chữ trong ô đổi. Reset đó
   // lọt qua sẽ xoá từ đang gõ dở và bắt restore đọc lại snapshot có thể còn
   // trễ, gây lặp chữ.
-  static constexpr uint64_t kResetRejectWindowUsec = 50 * 1000;
+  static constexpr uint64_t kResetRejectWindowUsec = 50ULL * 1000;
 
   void scheduleNext();
   void processNext();

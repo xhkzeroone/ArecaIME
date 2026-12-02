@@ -1,5 +1,7 @@
 #include <libinput.h>
 #include <libudev.h>
+#include <algorithm>
+#include <array>
 #include <cerrno>
 #include <cstdio>
 #include <cstdlib>
@@ -19,11 +21,11 @@ bool isPointerDevice(udev *devices, const char *path) {
   std::unique_ptr<udev_device, decltype(&udev_device_unref)> device(
       udev_device_new_from_devnum(devices, 'c', info.st_rdev), udev_device_unref);
   if (!device) return false;
-  for (const char *property : {"ID_INPUT_MOUSE", "ID_INPUT_TOUCHPAD", "ID_INPUT_POINTINGSTICK"}) {
+  constexpr std::array<const char *, 3> properties{"ID_INPUT_MOUSE", "ID_INPUT_TOUCHPAD", "ID_INPUT_POINTINGSTICK"};
+  return std::ranges::any_of(properties, [&device](const char *property) {
     const char *value = udev_device_get_property_value(device.get(), property);
-    if (value && std::strcmp(value, "1") == 0) return true;
-  }
-  return false;
+    return value && std::strcmp(value, "1") == 0;
+  });
 }
 // Mở thiết bị bằng quyền user/ACL udev hiện có; helper không tự nâng quyền.
 // libinput cần mã lỗi âm, giữ errno trước khi ghi log vì log có thể đổi errno.

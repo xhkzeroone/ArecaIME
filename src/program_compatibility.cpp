@@ -13,9 +13,9 @@ std::string normalizedProgramName(std::string program) {
   if (slash != std::string::npos) {
     program.erase(0, slash + 1);
   }
-  std::transform(
-      program.begin(), program.end(), program.begin(),
-      [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
+  std::ranges::transform(program, program.begin(), [](unsigned char c) {
+    return static_cast<char>(std::tolower(c));
+  });
   constexpr std::string_view desktopSuffix = ".desktop";
   if (program.ends_with(desktopSuffix)) {
     program.resize(program.size() - desktopSuffix.size());
@@ -168,10 +168,9 @@ bool isProgrammingProgram(const std::string &rawProgram) {
                                        "docker-desktop-",
                                        "podman-desktop-",
                                        "rancher-desktop-"});
-  return std::any_of(prefixes.begin(), prefixes.end(),
-                     [&program](std::string_view prefix) {
-                       return program.starts_with(prefix);
-                     });
+  return std::ranges::any_of(prefixes, [&program](std::string_view prefix) {
+    return program.starts_with(prefix);
+  });
 }
 
 bool isOfficeProgram(const std::string &rawProgram) {
@@ -283,10 +282,10 @@ bool isVSCodeBasedProgram(const std::string &rawProgram) {
   static constexpr std::array<std::string_view, 10> markers = {
       "visual-studio-code", "visualstudio.code", "vscode",   "codium", "cursor",
       "windsurf",           "antigravity",       "positron", "pearai", "trae"};
-  return std::any_of(markers.begin(), markers.end(),
-                     [&program](std::string_view marker) {
-                       return program.find(marker) != std::string::npos;
-                     }) ||
+  return std::ranges::any_of(markers,
+                             [&program](std::string_view marker) {
+                               return program.find(marker) != std::string::npos;
+                             }) ||
          program == "kiro" || program.starts_with("kiro-") ||
          program == "void" || program.starts_with("void-");
 }
@@ -301,7 +300,7 @@ bool requiresShiftSelectBackend(const std::string &rawProgram) {
   static constexpr auto programs = std::to_array<std::string_view>(
       {"discord", "discordcanary", "discordptb", "com.discordapp.discord",
        "signal", "signal-desktop", "signal-desktop-beta", "org.signal.signal"});
-  return std::find(programs.begin(), programs.end(), program) != programs.end();
+  return std::ranges::find(programs, program) != programs.end();
 }
 
 bool isFirefoxFamilyProgram(const std::string &rawProgram) {
@@ -309,10 +308,9 @@ bool isFirefoxFamilyProgram(const std::string &rawProgram) {
   static constexpr auto patterns = std::to_array<std::string_view>(
       {"firefox", "librewolf", "waterfox", "floorp", "zen", "tor-browser",
        "torbrowser", "mullvad", "icecat", "seamonkey", "palemoon", "basilisk"});
-  return std::any_of(patterns.begin(), patterns.end(),
-                     [&program](std::string_view pattern) {
-                       return program.find(pattern) != std::string::npos;
-                     });
+  return std::ranges::any_of(patterns, [&program](std::string_view pattern) {
+    return program.find(pattern) != std::string::npos;
+  });
 }
 
 bool isBrowserLikeProgram(const std::string &rawProgram) {
@@ -367,10 +365,9 @@ bool isBrowserLikeProgram(const std::string &rawProgram) {
                                        "vieb",
                                        "netsurf",
                                        "window:"});
-  return std::any_of(patterns.begin(), patterns.end(),
-                     [&program](std::string_view pattern) {
-                       return program.find(pattern) != std::string::npos;
-                     });
+  return std::ranges::any_of(patterns, [&program](std::string_view pattern) {
+    return program.find(pattern) != std::string::npos;
+  });
 }
 
 } // namespace areca

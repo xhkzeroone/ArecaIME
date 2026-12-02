@@ -122,7 +122,9 @@ bool queryParent(DBusConnection *bus, const char *sender, const char *path,
   if (!reply)
     return false;
 
-  DBusMessageIter iter, variant, structure;
+  DBusMessageIter iter;
+  DBusMessageIter variant;
+  DBusMessageIter structure;
   bool found = false;
   if (dbus_message_iter_init(reply.get(), &iter) &&
       dbus_message_iter_get_arg_type(&iter) == DBUS_TYPE_VARIANT) {
@@ -132,11 +134,12 @@ bool queryParent(DBusConnection *bus, const char *sender, const char *path,
       const char *busName = nullptr;
       const char *objectPath = nullptr;
       if (dbus_message_iter_get_arg_type(&structure) == DBUS_TYPE_STRING) {
-        dbus_message_iter_get_basic(&structure, &busName);
+        dbus_message_iter_get_basic(&structure, static_cast<void *>(&busName));
         dbus_message_iter_next(&structure);
         if (dbus_message_iter_get_arg_type(&structure) ==
             DBUS_TYPE_OBJECT_PATH) {
-          dbus_message_iter_get_basic(&structure, &objectPath);
+          dbus_message_iter_get_basic(&structure,
+                                      static_cast<void *>(&objectPath));
         }
       }
       if (busName && objectPath && objectPath[0] == '/') {
@@ -200,13 +203,14 @@ std::string queryName(DBusConnection *bus, const char *sender,
     return {};
 
   std::string name;
-  DBusMessageIter iter, variant;
+  DBusMessageIter iter;
+  DBusMessageIter variant;
   if (dbus_message_iter_init(reply.get(), &iter) &&
       dbus_message_iter_get_arg_type(&iter) == DBUS_TYPE_VARIANT) {
     dbus_message_iter_recurse(&iter, &variant);
     if (dbus_message_iter_get_arg_type(&variant) == DBUS_TYPE_STRING) {
       const char *value = nullptr;
-      dbus_message_iter_get_basic(&variant, &value);
+      dbus_message_iter_get_basic(&variant, static_cast<void *>(&value));
       if (value)
         name = value;
     }
@@ -222,7 +226,8 @@ bool queryAttributesHasXterm(DBusConnection *bus, const char *sender,
     return false;
 
   bool found = false;
-  DBusMessageIter iter, attributes;
+  DBusMessageIter iter;
+  DBusMessageIter attributes;
   if (dbus_message_iter_init(reply.get(), &iter) &&
       dbus_message_iter_get_arg_type(&iter) == DBUS_TYPE_ARRAY) {
     dbus_message_iter_recurse(&iter, &attributes);
@@ -233,10 +238,10 @@ bool queryAttributesHasXterm(DBusConnection *bus, const char *sender,
       const char *key = nullptr;
       const char *value = nullptr;
       if (dbus_message_iter_get_arg_type(&entry) == DBUS_TYPE_STRING) {
-        dbus_message_iter_get_basic(&entry, &key);
+        dbus_message_iter_get_basic(&entry, static_cast<void *>(&key));
         dbus_message_iter_next(&entry);
         if (dbus_message_iter_get_arg_type(&entry) == DBUS_TYPE_STRING) {
-          dbus_message_iter_get_basic(&entry, &value);
+          dbus_message_iter_get_basic(&entry, static_cast<void *>(&value));
         }
       }
       if (value && value[0]) {
@@ -351,11 +356,12 @@ void AtspiAccessible::pokeApps() const {
     const char *appBus = nullptr;
     const char *appPath = nullptr;
     if (dbus_message_iter_get_arg_type(&application) == DBUS_TYPE_STRING) {
-      dbus_message_iter_get_basic(&application, &appBus);
+      dbus_message_iter_get_basic(&application, static_cast<void *>(&appBus));
       dbus_message_iter_next(&application);
       if (dbus_message_iter_get_arg_type(&application) ==
           DBUS_TYPE_OBJECT_PATH) {
-        dbus_message_iter_get_basic(&application, &appPath);
+        dbus_message_iter_get_basic(&application,
+                                    static_cast<void *>(&appPath));
       }
     }
 

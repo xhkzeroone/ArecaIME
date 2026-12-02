@@ -1,5 +1,6 @@
 #include "forward_backspace_backend.h"
 
+#include <memory>
 #include <string_view>
 #include <utility>
 
@@ -171,23 +172,26 @@ void ForwardBackspaceBackend::schedule(uint32_t delayMs, TimerDispatch dispatch,
   timer_.reset();
   const uint64_t deadline =
       fcitx::now(CLOCK_MONOTONIC) + static_cast<uint64_t>(delayMs) * 1000;
-  timer_ = eventLoop_.addTimeEvent(
-      CLOCK_MONOTONIC, deadline, timerAccuracyUsec_,
-      [this, deadline, dispatch, callback = std::move(callback)](
-          fcitx::EventSourceTime *, uint64_t) mutable {
-        auto completedTimer = std::move(timer_);
-        if (dispatch == TimerDispatch::PostEvent) {
-          dispatchPostEvent(deadline, std::move(callback));
-        } else {
-          observeAndRun(deadline, std::move(callback));
-        }
-        return false;
-      });
+  // Lambda và nhánh dự phòng khi không tạo được timer cùng giữ callback,
+  // nên không move thẳng vào lambda.
+  auto task = std::make_shared<std::function<void()>>(std::move(callback));
+  timer_ =
+      eventLoop_.addTimeEvent(CLOCK_MONOTONIC, deadline, timerAccuracyUsec_,
+                              [this, deadline, dispatch, task](
+                                  fcitx::EventSourceTime *, uint64_t) mutable {
+                                auto completedTimer = std::move(timer_);
+                                if (dispatch == TimerDispatch::PostEvent) {
+                                  dispatchPostEvent(deadline, std::move(*task));
+                                } else {
+                                  observeAndRun(deadline, std::move(*task));
+                                }
+                                return false;
+                              });
   if (!timer_) {
     if (dispatch == TimerDispatch::PostEvent) {
-      dispatchPostEvent(deadline, std::move(callback));
+      dispatchPostEvent(deadline, std::move(*task));
     } else {
-      observeAndRun(deadline, std::move(callback));
+      observeAndRun(deadline, std::move(*task));
     }
     return;
   }

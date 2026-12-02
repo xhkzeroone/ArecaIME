@@ -57,7 +57,7 @@ public:
   // Compositor không trả lời trong khoảng này thì coi như hỏng.
   static constexpr uint32_t SyncTimeoutMs = 3000;
   // Phím dội về muộn vẫn được nhận trong khoảng này sau khi xong.
-  static constexpr uint64_t EchoGraceUsec = 1000 * 1000;
+  static constexpr uint64_t EchoGraceUsec = 1000ULL * 1000;
 
 private:
   bool sendNextBurst();

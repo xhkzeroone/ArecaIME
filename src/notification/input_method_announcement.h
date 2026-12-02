@@ -23,7 +23,7 @@ protected:
   virtual void announce(const InputMethodIdentity &identity) = 0;
 
 private:
-  void handleSwitch(const fcitx::InputContextSwitchInputMethodEvent &event);
+  void handleSwitch(const fcitx::InputContextSwitchInputMethodEvent &switched);
 
   fcitx::Instance &instance_;
   InputMethodIdentity identity_;

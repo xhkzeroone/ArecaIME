@@ -119,7 +119,7 @@ RewriteModeHandler::RewriteModeHandler(
           std::move(restoreSurroundingTextProvider)),
       macroBypassMatcher_(std::move(macroBypassMatcher)) {}
 
-RewriteModeHandler::~RewriteModeHandler() {}
+RewriteModeHandler::~RewriteModeHandler() = default;
 
 RewriteInputState *
 RewriteModeHandler::stateFor(fcitx::InputContext &inputContext) const {
@@ -247,7 +247,7 @@ void RewriteModeHandler::forwardSyncedBackspace(fcitx::KeyEvent &event,
                                                 RewriteInputState &state) {
   // Bắt đầu: Giữ snapshot Bamboo qua reset/deactivate của Edge X11
   if (syncEngineBackspace(state)) {
-    state.resetProtectedUntilUsec = fcitx::now(CLOCK_MONOTONIC) + 20 * 1000;
+    state.resetProtectedUntilUsec = fcitx::now(CLOCK_MONOTONIC) + 20ULL * 1000;
   }
   // Kết thúc: Giữ snapshot Bamboo qua reset/deactivate của Edge X11
   state.backspaceReplay.forwarded(event.time(), event.rawKey().code(),

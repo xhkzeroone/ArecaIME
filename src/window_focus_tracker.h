@@ -5,8 +5,8 @@
 #include <string>
 #include <thread>
 
-typedef struct DBusConnection DBusConnection;
-typedef struct DBusMessage DBusMessage;
+struct DBusConnection;
+struct DBusMessage;
 
 namespace areca {
 
@@ -34,7 +34,7 @@ public:
   }
 
   std::string focusProgram() const {
-    std::lock_guard<std::mutex> lock(focusProgramMutex_);
+    std::scoped_lock lock(focusProgramMutex_);
     return focusProgram_;
   }
 

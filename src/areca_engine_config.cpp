@@ -21,7 +21,7 @@ namespace {
 constexpr const char *kMacroConfigPath = "conf/areca-macro-table.conf";
 constexpr const char *kAppsConfigPath = "conf/areca-apps.conf";
 constexpr const char *kAdvancedConfigPath = "conf/areca-advanced.conf";
-#if defined(ARECA_HAS_STANDARD_PATHS)
+#ifdef ARECA_HAS_STANDARD_PATHS
 constexpr auto kPkgConfigPath = fcitx::StandardPathsType::PkgConfig;
 #else
 constexpr auto kPkgConfigPath = fcitx::StandardPath::Type::PkgConfig;

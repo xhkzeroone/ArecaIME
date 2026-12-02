@@ -11,16 +11,14 @@
 #include <sys/wait.h>
 #include <unistd.h>
 
-extern char **environ;
-
 namespace areca {
 
 namespace {
 
-constexpr uint64_t kReapRetryUsec = 20 * 1000;
-constexpr uint64_t kFirstRetryDelayUsec = 1000 * 1000;
-constexpr uint64_t kMaxRetryDelayUsec = 5 * 60 * 1000 * 1000ULL;
-constexpr uint64_t kStableUptimeUsec = 60 * 1000 * 1000ULL;
+constexpr uint64_t kReapRetryUsec = 20ULL * 1000;
+constexpr uint64_t kFirstRetryDelayUsec = 1000ULL * 1000;
+constexpr uint64_t kMaxRetryDelayUsec = 5ULL * 60 * 1000 * 1000;
+constexpr uint64_t kStableUptimeUsec = 60ULL * 1000 * 1000;
 
 bool reaped(pid_t pid) {
   int result;

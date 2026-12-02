@@ -189,11 +189,14 @@ void InputScheduler::processNext() {
 
   processing_ = true;
   if (debugProvider_()) {
-    FCITX_INFO() << "areca: scheduler process seq=" << key.sequence << " kind="
-                 << (key.replacedText  ? "replace"
-                     : key.isBackspace ? "backspace"
-                                       : "text")
-                 << " depth_after=" << queue_.size();
+    const char *kind = "text";
+    if (key.replacedText) {
+      kind = "replace";
+    } else if (key.isBackspace) {
+      kind = "backspace";
+    }
+    FCITX_INFO() << "areca: scheduler process seq=" << key.sequence
+                 << " kind=" << kind << " depth_after=" << queue_.size();
   }
   try {
     if (key.replacedText) {

@@ -49,8 +49,11 @@ public:
     if (!shiftResults.empty()) {
       shiftResults.erase(shiftResults.begin());
     }
-    events_.push_back(press ? (succeeds ? "shift:down" : "shift:down-failed")
-                            : (succeeds ? "shift:up" : "shift:up-failed"));
+    std::string event = press ? "shift:down" : "shift:up";
+    if (!succeeds) {
+      event += "-failed";
+    }
+    events_.push_back(std::move(event));
     return succeeds;
   }
 
@@ -59,13 +62,13 @@ public:
     if (!leftResults.empty()) {
       leftResults.erase(leftResults.begin());
     }
-    events_.push_back(succeeds ? "left" : "left-failed");
+    events_.emplace_back(succeeds ? "left" : "left-failed");
     ++leftCalls;
     return succeeds;
   }
 
   bool sendBackspace() override {
-    events_.push_back("backspace");
+    events_.emplace_back("backspace");
     ++backspaceCalls;
     return true;
   }
@@ -110,7 +113,7 @@ void testSuccessfulShiftSelect() {
                     [&](uint64_t transactionId, areca::RewriteOutcome outcome) {
                       assert(transactionId == 42);
                       assert(outcome == areca::RewriteOutcome::Succeeded);
-                      events.push_back("done");
+                      events.emplace_back("done");
                       doneCalled = true;
                       eventLoop.exit();
                     });
@@ -144,7 +147,7 @@ void testEmptyCommitTextErasesWithBackspace() {
                     [&](uint64_t transactionId, areca::RewriteOutcome outcome) {
                       assert(transactionId == 43);
                       assert(outcome == areca::RewriteOutcome::Succeeded);
-                      events.push_back("done");
+                      events.emplace_back("done");
                       doneCalled = true;
                       eventLoop.exit();
                     });
@@ -178,7 +181,7 @@ void testZeroBackspaceDirectCommit() {
                     [&](uint64_t transactionId, areca::RewriteOutcome outcome) {
                       assert(transactionId == 44);
                       assert(outcome == areca::RewriteOutcome::Succeeded);
-                      events.push_back("done");
+                      events.emplace_back("done");
                       doneCalled = true;
                       eventLoop.exit();
                     });
@@ -260,7 +263,7 @@ void testAsynchronousLeftFailure() {
                     [&](uint64_t transactionId, areca::RewriteOutcome outcome) {
                       assert(transactionId == 102);
                       assert(outcome == areca::RewriteOutcome::Failed);
-                      events.push_back("failed");
+                      events.emplace_back("failed");
                       doneCalled = true;
                       eventLoop.exit();
                     });

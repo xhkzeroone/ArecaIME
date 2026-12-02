@@ -115,10 +115,9 @@ private:
   void noteRewriteBackendChoice(fcitx::InputContext &inputContext,
                                 const RewriteBackend *backend);
   bool backspaceRecoveryEnabled() const;
-  bool
-  eraseFinalizedPreeditWord(fcitx::InputContext &inputContext,
-                            uint32_t backspaceCount,
-                            PreeditModeHandler::FinalizedWordEraseDone onDone);
+  bool eraseFinalizedPreeditWord(
+      fcitx::InputContext &inputContext, uint32_t backspaceCount,
+      const PreeditModeHandler::FinalizedWordEraseDone &onDone);
   void notifyUinputUnavailable();
   void scheduleDeviceWarmup();
   void applyConfig();

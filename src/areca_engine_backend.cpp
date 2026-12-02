@@ -26,9 +26,8 @@ constexpr std::array<SurroundingRule, 3> kInvalidSurroundingRules = {
     [](const auto &s) { return s.text().empty(); }};
 
 bool isInvalidSurrounding(const fcitx::SurroundingText &surrounding) {
-  return std::any_of(kInvalidSurroundingRules.begin(),
-                     kInvalidSurroundingRules.end(),
-                     [&](auto rule) { return rule(surrounding); });
+  return std::ranges::any_of(kInvalidSurroundingRules,
+                             [&](auto rule) { return rule(surrounding); });
 }
 
 bool isGnomeShellProxyProgram(std::string_view program) {
@@ -112,7 +111,7 @@ void ArecaEngine::clearBackendVerdictForLifecycle(
 
 std::string ArecaEngine::resolveProgram(fcitx::InputContext &inputContext,
                                         RewriteInputState *state) {
-  const std::string reportedProgram = inputContext.program();
+  const std::string &reportedProgram = inputContext.program();
   const bool needsTrackedProgram =
       reportedProgram.empty() || isGnomeShellProxyProgram(reportedProgram);
   if (!needsTrackedProgram) {
@@ -239,7 +238,6 @@ std::string ArecaEngine::describeAutoBackend(const std::string &appName) {
       return "Tự động (Backspace không marker)";
     case AppBackendMode::Preedit:
     case AppBackendMode::Redirect:
-      break;
     default:
       break;
     }
@@ -448,7 +446,6 @@ ArecaEngine::selectRewriteBackend(fcitx::InputContext &inputContext,
         // Mode routing happens before key handling, so these entries must not
         // normally reach the rewrite scheduler. Fall through to auto as a
         // safe fallback if an already queued transaction outlives a switch.
-        break;
       case AppBackendMode::Auto:
         break;
       }

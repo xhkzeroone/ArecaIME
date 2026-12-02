@@ -214,7 +214,7 @@ void testWaylandHeldBackspaceRepeat() {
     assert(state->engine->currentText() == "đúng");
     // Phím lặp đầu tới sau độ trễ lặp phím, quá cửa sổ gửi lại.
     std::this_thread::sleep_for(std::chrono::microseconds(
-        areca::BackspaceReplayGuard::ReplayWindowUsec + 20 * 1000));
+        areca::BackspaceReplayGuard::ReplayWindowUsec + 20ULL * 1000));
     press(true);
     assert(state->engine->currentText() == "đún");
     press(true);
@@ -241,17 +241,17 @@ void testBackspaceReplayGuard() {
   assert(!guard.takeReplay(1000, 22, window + 1));
   // Phím lặp cùng timestamp đã chuyển tiếp không mở cửa sổ mới.
   guard.forwarded(1000, 22, window + 1);
-  assert(!guard.takeReplay(1000, 22, window + 20 * 1000));
+  assert(!guard.takeReplay(1000, 22, window + 20ULL * 1000));
 
   // Press mới (timestamp khác) mở cửa sổ mới; keycode khác thì không khớp.
-  guard.forwarded(1001, 22, 100 * 1000);
-  assert(!guard.takeReplay(1001, 23, 101 * 1000));
-  guard.forwarded(1002, 22, 200 * 1000);
-  assert(guard.takeReplay(1002, 22, 201 * 1000));
+  guard.forwarded(1001, 22, 100ULL * 1000);
+  assert(!guard.takeReplay(1001, 23, 101ULL * 1000));
+  guard.forwarded(1002, 22, 200ULL * 1000);
+  assert(guard.takeReplay(1002, 22, 201ULL * 1000));
 
   // Timestamp 0 không đáng tin để so khớp.
-  guard.forwarded(0, 22, 300 * 1000);
-  assert(!guard.takeReplay(0, 22, 300 * 1000));
+  guard.forwarded(0, 22, 300ULL * 1000);
+  assert(!guard.takeReplay(0, 22, 300ULL * 1000));
 
   guard.clear();
   assert(!guard.holding());

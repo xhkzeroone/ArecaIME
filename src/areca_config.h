@@ -61,6 +61,9 @@ inline bool isMacroBypassSpace(const fcitx::Key &key,
 struct StringListAnnotation : public fcitx::EnumAnnotation {
   void setList(std::vector<std::string> list) { list_ = std::move(list); }
 
+  // fcitx::Option gọi annotation theo kiểu tĩnh nên che hàm của lớp cha là
+  // chủ ý, không cần virtual.
+  // NOLINTNEXTLINE(bugprone-derived-method-shadowing-base-method)
   void dumpDescription(fcitx::RawConfig &config) const {
     fcitx::EnumAnnotation::dumpDescription(config);
     for (size_t i = 0; i < list_.size(); ++i) {

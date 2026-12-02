@@ -15,7 +15,7 @@
 
 namespace {
 
-const std::string kMarker(areca::kRewriteMarker);
+std::string marker() { return std::string(areca::kRewriteMarker); }
 
 class TestInputContext final : public fcitx::InputContext {
 public:
@@ -160,13 +160,13 @@ void testKeysDeliveryWaitsForMarker() {
   const uint64_t startUsec = fcitx::now(CLOCK_MONOTONIC);
   h.scheduler.enqueue(h.context, 'r', "r");
   // Phím xoá đi kênh khác commit nên chưa được phát ngay.
-  assert((h.context.events == std::vector<std::string>{"commit:" + kMarker}));
+  assert((h.context.events == std::vector<std::string>{"commit:" + marker()}));
   assert(h.scheduler.rewritePending());
-  h.runFor(60 * 1000);
+  h.runFor(60ULL * 1000);
   assert(
       (h.context.events ==
-       std::vector<std::string>{"commit:" + kMarker, "delete:2", "commit:ê"}));
-  assert(h.backend.appliedAtUsec >= startUsec + 10 * 1000);
+       std::vector<std::string>{"commit:" + marker(), "delete:2", "commit:ê"}));
+  assert(h.backend.appliedAtUsec >= startUsec + 10ULL * 1000);
   assert(!h.scheduler.rewritePending());
   assert((h.observed == std::vector<std::string>{"1:ê"}));
 
@@ -181,7 +181,7 @@ void testKeysDeliveryWithoutWaitAppliesImmediately() {
   h.scheduler.enqueue(h.context, 'r', "r");
   assert(
       (h.context.events ==
-       std::vector<std::string>{"commit:" + kMarker, "delete:2", "commit:ê"}));
+       std::vector<std::string>{"commit:" + marker(), "delete:2", "commit:ê"}));
 }
 
 void testTypedDeliveryLeavesMarkerToBackend() {
@@ -198,7 +198,7 @@ void testKeysDeliveryStartsOnMarkerEcho() {
   h.context.surroundingText().setText("go", 2, 2);
   h.scheduler.enqueue(h.context, 'r', "r");
   // Ứng dụng chưa báo marker đã vào ô: chưa được xoá.
-  assert((h.context.events == std::vector<std::string>{"commit:" + kMarker}));
+  assert((h.context.events == std::vector<std::string>{"commit:" + marker()}));
 
   // Update cũ từ trước marker không đủ.
   h.context.surroundingText().setText("go", 2, 2);
@@ -206,11 +206,11 @@ void testKeysDeliveryStartsOnMarkerEcho() {
   assert(h.context.events.size() == 1);
 
   // Ứng dụng báo "go·": bắt đầu xoá ngay, không đợi hết giờ.
-  h.context.surroundingText().setText("go" + kMarker, 3, 3);
+  h.context.surroundingText().setText("go" + marker(), 3, 3);
   h.scheduler.notifySurroundingTextUpdated(h.context);
   assert(
       (h.context.events ==
-       std::vector<std::string>{"commit:" + kMarker, "delete:2", "commit:ê"}));
+       std::vector<std::string>{"commit:" + marker(), "delete:2", "commit:ê"}));
   assert((h.observed == std::vector<std::string>{"1:ê"}));
 }
 
@@ -218,7 +218,7 @@ void testQueuedBackspaceForwardsWithoutComposition() {
   Harness h(areca::MarkerDelivery::Keys);
   // Từ đang gõ đã trống: Backspace thật xếp hàng sau phím ảo vẫn tới ứng dụng.
   h.scheduler.enqueueBackspace(h.context, true);
-  h.runFor(60 * 1000);
+  h.runFor(60ULL * 1000);
   assert(
       (h.context.events ==
        std::vector<std::string>{"forward:BackSpace", "forward:BackSpace:up"}));
@@ -258,10 +258,10 @@ void testNeedsFallbackRetriesWithMarker() {
   h.scheduler.enqueue(h.context, 'r', "r");
   assert(h.context.events.empty());
   assert(primary.backspaceCount == 1);
-  h.runFor(80 * 1000);
+  h.runFor(80ULL * 1000);
   assert(
       (h.context.events ==
-       std::vector<std::string>{"commit:" + kMarker, "delete:2", "commit:ê"}));
+       std::vector<std::string>{"commit:" + marker(), "delete:2", "commit:ê"}));
   assert(!h.scheduler.rewritePending());
   assert((h.observed == std::vector<std::string>{"1:ê"}));
 }

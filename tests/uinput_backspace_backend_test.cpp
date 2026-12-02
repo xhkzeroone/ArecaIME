@@ -74,12 +74,13 @@ void run(bool earlyAck, uint32_t waitMs, uint32_t count) {
     assert(backend.handleBackspace(event));
     assert(!event.filtered() && !event.accepted());
   };
-  assert(backend.apply(
-             context, plan, [&](uint64_t id, areca::RewriteOutcome result) {
-               assert(id == 1 && result == areca::RewriteOutcome::Succeeded);
-               ++completed;
-               loop.exit();
-             }) == areca::ApplyStatus::Pending);
+  const areca::ApplyStatus status = backend.apply(
+      context, plan, [&](uint64_t id, areca::RewriteOutcome result) {
+        assert(id == 1 && result == areca::RewriteOutcome::Succeeded);
+        ++completed;
+        loop.exit();
+      });
+  assert(status == areca::ApplyStatus::Pending);
   std::unique_ptr<fcitx::EventSourceTime> ackTimer;
   if (earlyAck) {
     // Đã phát một Backspace, nhưng hai press cùng time/code làm đủ ngưỡng.
@@ -109,7 +110,7 @@ void run(bool earlyAck, uint32_t waitMs, uint32_t count) {
   loop.exec();
   assert(completed == 1 && !backend.hasPending());
   assert(context.commits == "X");
-  assert(device.keys.size() == count * 2);
+  assert(device.keys.size() == static_cast<size_t>(count) * 2);
   for (size_t i = 0; i < device.keys.size(); ++i) {
     assert(device.keys[i].code == KEY_BACKSPACE);
     assert(device.keys[i].value == (i % 2 == 0 ? 1 : 0));
@@ -117,7 +118,8 @@ void run(bool earlyAck, uint32_t waitMs, uint32_t count) {
   if (count) {
     assert(context.commitTime >= device.keys.back().time);
     if (earlyAck) {
-      assert(context.commitTime >= ackTime + waitMs * 1000);
+      assert(context.commitTime >=
+             ackTime + static_cast<uint64_t>(waitMs) * 1000);
     } else {
       assert(context.commitTime >= device.keys.back().time + 40000);
     }

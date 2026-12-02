@@ -33,6 +33,13 @@
 #   của enum và initializer list.
 # - readability-named-parameter: tham số không dùng trong override được để
 #   trống tên thay vì đặt tên rồi bỏ qua.
+# - readability-make-member-function-const: các hàm được gợi ý vẫn đổi state
+#   qua con trỏ, input context hay thiết bị, đánh const sẽ gây hiểu nhầm.
+# - readability-ambiguous-smartptr-reset-call: engine->reset() của Bamboo gọi
+#   qua unique_ptr ở khắp nơi, viết (*engine).reset() khó đọc hơn.
+# - modernize-use-string-view: các hàm describe...() trả chuỗi để ghép bằng
+#   toán tử +, string_view không ghép được với chuỗi literal.
+# - bugprone-signed-bitwise: cờ POSIX (open, poll) có kiểu int theo API.
 # - performance-enum-size: enum nhỏ không ảnh hưởng hiệu năng ở đây.
 Checks: >
   -*,
@@ -58,6 +65,10 @@ Checks: >
   -readability-redundant-lambda-parameter-list,
   -readability-trailing-comma,
   -readability-named-parameter,
+  -readability-make-member-function-const,
+  -readability-ambiguous-smartptr-reset-call,
+  -modernize-use-string-view,
+  -bugprone-signed-bitwise,
   -performance-enum-size
 WarningsAsErrors: ''
 # GCC 16 mặc định đã là C++20 nên CMake không ghi -std vào lệnh compile,
@@ -93,7 +104,7 @@ CheckOptions:
     value: camelBack
   - key: readability-identifier-naming.ParameterCase
     value: camelBack
-  # Provider std::function truyền theo giá trị rồi move vào member là chủ ý.
+  # Hàm schedule/dispatch nhận std::function theo giá trị, nơi gọi move vào.
   - key: performance-unnecessary-value-param.AllowedTypes
     value: 'std::function'
 ...

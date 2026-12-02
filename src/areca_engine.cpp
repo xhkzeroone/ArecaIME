@@ -155,9 +155,9 @@ ArecaEngine::ArecaEngine(fcitx::Instance *instance)
             return isMacroBypassSpace(key, config_.macroBypassModifier.value());
           },
           [this](fcitx::InputContext &inputContext, uint32_t backspaceCount,
-                 PreeditModeHandler::FinalizedWordEraseDone onDone) {
+                 const PreeditModeHandler::FinalizedWordEraseDone &onDone) {
             return eraseFinalizedPreeditWord(inputContext, backspaceCount,
-                                             std::move(onDone));
+                                             onDone);
           }) {
   rewriteHandler_.setVirtualKeyboardBusyProvider(
       [this]() { return virtualKeyboardBackspaceBackend_.expectsEcho(); });
@@ -214,7 +214,7 @@ ArecaEngine::~ArecaEngine() {
 
 bool ArecaEngine::eraseFinalizedPreeditWord(
     fcitx::InputContext &inputContext, uint32_t backspaceCount,
-    PreeditModeHandler::FinalizedWordEraseDone onDone) {
+    const PreeditModeHandler::FinalizedWordEraseDone &onDone) {
   const std::string program = resolveProgram(inputContext, nullptr);
   const bool preferHardware =
       inputTypeDetector_.isTerminal(program, inputContext.frontend()) ||

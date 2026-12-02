@@ -128,7 +128,7 @@ inline void appendEmojiMatch(std::vector<EmojiMatch> &out,
                              std::string_view emoji, std::string_view name,
                              std::size_t limit) {
   if (out.size() >= limit ||
-      std::any_of(out.begin(), out.end(), [emoji](const EmojiMatch &match) {
+      std::ranges::any_of(out, [emoji](const EmojiMatch &match) {
         return match.emoji == emoji;
       })) {
     return;

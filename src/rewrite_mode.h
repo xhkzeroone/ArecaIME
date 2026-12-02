@@ -74,7 +74,7 @@ public:
                      ContextBoolProvider forwardFirstCharacterProvider,
                      ContextBoolProvider restoreSurroundingTextProvider,
                      MacroBypassMatcher macroBypassMatcher);
-  ~RewriteModeHandler();
+  ~RewriteModeHandler() override;
 
   RewriteInputState *stateFor(fcitx::InputContext &inputContext) const;
   void activate(fcitx::InputContext &inputContext) override;

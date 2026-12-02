@@ -17,7 +17,7 @@ namespace areca {
 class BackspaceReplayGuard {
 public:
   // Ngắn hơn mọi độ trễ lặp phím thực tế, dài hơn độ trễ gửi lại của GNOME.
-  static constexpr uint64_t ReplayWindowUsec = 50 * 1000;
+  static constexpr uint64_t ReplayWindowUsec = 50ULL * 1000;
 
   // Areca vừa chuyển tiếp một press Backspace cho ứng dụng.
   void forwarded(int time, uint32_t keycode, uint64_t nowUsec) {

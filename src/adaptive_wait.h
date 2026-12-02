@@ -57,7 +57,7 @@ public:
 
   Adjustment observeAckRoundtrip(uint64_t roundtripUsec) {
     if (roundtripUsec >= AckRoundtripLagThresholdUsec) {
-      const uint32_t latenessMs = static_cast<uint32_t>(roundtripUsec / 1000);
+      const auto latenessMs = static_cast<uint32_t>(roundtripUsec / 1000);
       return applyLag(latenessMs);
     }
     return Adjustment::None;

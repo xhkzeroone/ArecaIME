@@ -1,5 +1,6 @@
 #include "areca_engine.h"
 
+#include <algorithm>
 #include <functional>
 #include <string>
 #include <utility>
@@ -52,7 +53,7 @@ private:
 bool ArecaEngine::isBackendSelecting(fcitx::InputContext &inputContext) const {
   auto *candList = inputContext.inputPanel().candidateList().get();
   auto *commonList = dynamic_cast<fcitx::CommonCandidateList *>(candList);
-  return commonList && commonList->size() > 0 &&
+  return commonList && !commonList->empty() &&
          dynamic_cast<const BackendCandidateWord *>(
              &commonList->candidate(0)) != nullptr;
 }
@@ -114,13 +115,14 @@ void ArecaEngine::showBackendSelectionMenu(fcitx::InputContext &inputContext) {
         {AppBackendMode::VirtualKeyboard, "Virtual keyboard (Wayland)"});
   }
   std::vector<std::string> labels;
+  labels.reserve(options.size());
   for (size_t i = 0; i < options.size(); ++i) {
     labels.push_back(std::to_string(i + 1) + ". ");
   }
   options.push_back({AppBackendMode::Preedit, "Preedit"});
-  labels.push_back("A. ");
+  labels.emplace_back("A. ");
   options.push_back({AppBackendMode::Redirect, "Redirect (EN)"});
-  labels.push_back("E. ");
+  labels.emplace_back("E. ");
   candList->setLabels(labels);
   candList->setPageSize(static_cast<int>(options.size()));
 
@@ -161,10 +163,10 @@ void ArecaEngine::selectBackendForApp(fcitx::InputContext &inputContext,
       effectivePresentationMode(inputContext);
 
   auto &overrides = *appProfiles_.appOverrides.mutableValue();
-  auto it = std::find_if(overrides.begin(), overrides.end(),
-                         [&appName](const AppBackendOverrideEntry &entry) {
-                           return entry.appName.value() == appName;
-                         });
+  auto it = std::ranges::find_if(
+      overrides, [&appName](const AppBackendOverrideEntry &entry) {
+        return entry.appName.value() == appName;
+      });
 
   if (it != overrides.end()) {
     it->mode.setValue(mode);

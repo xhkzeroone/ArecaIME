@@ -63,13 +63,13 @@ bool isCollapsedFirefoxAutocomplete(const std::string &program,
   const size_t textLength = fcitx::utf8::length(text);
   const size_t shownLength = fcitx::utf8::length(shownText);
   if (cursor != shownLength || cursor >= textLength ||
-      text.compare(0, shownText.size(), shownText) != 0) {
+      !text.starts_with(shownText)) {
     return false;
   }
 
   const size_t suffixByte = utf8ByteOffsetForCharIndex(text, cursor);
   return std::all_of(text.begin() + suffixByte, text.end(), [](char c) {
-    const unsigned char ch = static_cast<unsigned char>(c);
+    const auto ch = static_cast<unsigned char>(c);
     return (ch >= '0' && ch <= '9') || (ch >= 'a' && ch <= 'z') ||
            (ch >= 'A' && ch <= 'Z') ||
            std::strchr("-._~:/?#[]@!$&'()*+,;=%", ch) != nullptr;

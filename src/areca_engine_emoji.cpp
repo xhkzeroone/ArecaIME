@@ -55,7 +55,7 @@ void appendUnique(std::vector<EmojiMatch> &out, const std::string &name,
 bool ArecaEngine::isEmojiSuggesting(fcitx::InputContext &inputContext) const {
   auto *candList = inputContext.inputPanel().candidateList().get();
   auto *commonList = dynamic_cast<fcitx::CommonCandidateList *>(candList);
-  return commonList && commonList->size() > 0 &&
+  return commonList && !commonList->empty() &&
          dynamic_cast<const EmojiCandidateWord *>(&commonList->candidate(0)) !=
              nullptr;
 }

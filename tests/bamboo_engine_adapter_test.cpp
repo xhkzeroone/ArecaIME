@@ -221,18 +221,15 @@ int main() {
   assert(traditionalTone.newText == "hòa");
 
   const auto inputMethods = areca::BambooEngineAdapter::inputMethodNames();
-  assert(std::find(inputMethods.begin(), inputMethods.end(), "VNI") !=
-         inputMethods.end());
-  assert(std::find(inputMethods.begin(), inputMethods.end(), "VIQR") !=
-         inputMethods.end());
+  assert(std::ranges::find(inputMethods, "VNI") != inputMethods.end());
+  assert(std::ranges::find(inputMethods, "VIQR") != inputMethods.end());
   for (const auto &inputMethod : inputMethods) {
     areca::BambooEngineAdapter availableMethod(inputMethod);
     assert(availableMethod.valid());
   }
   const auto charsets = areca::BambooEngineAdapter::charsetNames();
   assert(!charsets.empty() && charsets.front() == "Unicode");
-  assert(std::find(charsets.begin(), charsets.end(), "Unicode tổ hợp") !=
-         charsets.end());
+  assert(std::ranges::find(charsets, "Unicode tổ hợp") != charsets.end());
   const auto offered = areca::BambooEngineAdapter::offeredCharsetNames();
   assert((offered == std::vector<std::string>{"Unicode", "TCVN3 (ABC)",
                                               "VNI Windows", "VIQR"}));

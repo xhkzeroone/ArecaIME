@@ -89,9 +89,8 @@ private:
 fcitx::KeyEvent echoOf(fcitx::InputContext &context,
                        const FakeVirtualKeyboardDevice::SentKey &key,
                        FcitxKeySym sym) {
-  return fcitx::KeyEvent(&context,
-                         fcitx::Key(sym, fcitx::KeyStates(), key.evdev + 8),
-                         !key.press, static_cast<int>(key.timeMs));
+  return {&context, fcitx::Key(sym, fcitx::KeyStates(), key.evdev + 8),
+          !key.press, static_cast<int>(key.timeMs)};
 }
 
 areca::RewritePlan makePlan(uint64_t id, uint32_t backspaces,
@@ -205,9 +204,9 @@ void testTypedMarkerGoesFirst() {
   auto plan = makePlan(4, 2, "ê");
   plan.typeMarker = true;
   bool done = false;
-  assert(backend.apply(context, plan, [&](uint64_t, areca::RewriteOutcome) {
-    done = true;
-  }) == areca::ApplyStatus::Pending);
+  const areca::ApplyStatus status = backend.apply(
+      context, plan, [&](uint64_t, areca::RewriteOutcome) { done = true; });
+  assert(status == areca::ApplyStatus::Pending);
   // Đợt đầu chỉ có marker: gõ marker rồi xoá cả marker lẫn ký tự cũ.
   assert(device.keymaps.size() == 1);
   assert(device.keymaps.front().find("0x10000b7") != std::string::npos);
@@ -244,9 +243,9 @@ void testKeepsLockAndHeldModifiers() {
   plan.typeMarker = true;
   bool done = false;
   assert(!backend.expectsEcho());
-  assert(backend.apply(context, plan, [&](uint64_t, areca::RewriteOutcome) {
-    done = true;
-  }) == areca::ApplyStatus::Pending);
+  const areca::ApplyStatus status = backend.apply(
+      context, plan, [&](uint64_t, areca::RewriteOutcome) { done = true; });
+  assert(status == areca::ApplyStatus::Pending);
   // Engine bỏ qua cờ phím bổ trợ của phím dội về trong khoảng này.
   assert(backend.expectsEcho());
   // Chỉ bit khoá đi kèm keymap; Shift đang giữ không được kèm phím xoá, gõ.
@@ -266,9 +265,10 @@ void testKeepsLockAndHeldModifiers() {
       fcitx::KeyStates{fcitx::KeyState::NumLock, fcitx::KeyState::Shift});
   device.held.clear();
   done = false;
-  assert(backend.apply(context, makePlan(7, 1, "a"),
-                       [&](uint64_t, areca::RewriteOutcome) { done = true; }) ==
-         areca::ApplyStatus::Pending);
+  const areca::ApplyStatus heldStatus =
+      backend.apply(context, makePlan(7, 1, "a"),
+                    [&](uint64_t, areca::RewriteOutcome) { done = true; });
+  assert(heldStatus == areca::ApplyStatus::Pending);
   assert((device.held == std::vector<uint32_t>{
                              static_cast<uint32_t>(fcitx::KeyState::Shift)}));
   device.finish(true);
@@ -285,9 +285,10 @@ void testLongTextUsesSeveralBursts() {
 
   const std::string text(areca::kVirtualKeyboardCarrierKeys + 2, 'a');
   bool done = false;
-  assert(backend.apply(context, makePlan(5, 1, text),
-                       [&](uint64_t, areca::RewriteOutcome) { done = true; }) ==
-         areca::ApplyStatus::Pending);
+  const areca::ApplyStatus status =
+      backend.apply(context, makePlan(5, 1, text),
+                    [&](uint64_t, areca::RewriteOutcome) { done = true; });
+  assert(status == areca::ApplyStatus::Pending);
   assert(device.keymaps.size() == 1);
   // Đợt sau chỉ gửi khi compositor đã nhận hết đợt trước.
   device.finish(true);
@@ -313,10 +314,10 @@ void testSyncFailureFailsTransaction() {
                                                  [] { return false; });
 
   areca::RewriteOutcome outcome = areca::RewriteOutcome::Succeeded;
-  assert(backend.apply(context, makePlan(9, 0, "a"),
-                       [&](uint64_t, areca::RewriteOutcome result) {
-                         outcome = result;
-                       }) == areca::ApplyStatus::Pending);
+  const areca::ApplyStatus status = backend.apply(
+      context, makePlan(9, 0, "a"),
+      [&](uint64_t, areca::RewriteOutcome result) { outcome = result; });
+  assert(status == areca::ApplyStatus::Pending);
   device.finish(false);
   assert(outcome == areca::RewriteOutcome::Failed);
   assert(!backend.hasPending());

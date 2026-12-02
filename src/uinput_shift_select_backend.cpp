@@ -1,6 +1,7 @@
 #include "uinput_shift_select_backend.h"
 
 #include <linux/input.h>
+#include <memory>
 #include <utility>
 
 #include <fcitx-utils/log.h>
@@ -27,7 +28,7 @@ UinputShiftSelectBackend::UinputShiftSelectBackend(fcitx::EventLoop &eventLoop,
                                                    UinputDevice &device,
                                                    DebugProvider debugProvider)
     : eventLoop_(eventLoop), device_(device), commitPost_(eventLoop),
-      adaptiveWait_(nullptr), debugProvider_(std::move(debugProvider)) {}
+      debugProvider_(std::move(debugProvider)) {}
 
 UinputShiftSelectBackend::~UinputShiftSelectBackend() { clearPending(); }
 
@@ -263,23 +264,25 @@ void UinputShiftSelectBackend::schedule(uint32_t delayMs,
   timer_.reset();
   const uint64_t deadline =
       fcitx::now(CLOCK_MONOTONIC) + static_cast<uint64_t>(delayMs) * 1000;
-  timer_ =
-      eventLoop_.addTimeEvent(CLOCK_MONOTONIC, deadline, timerAccuracyUsec_,
-                              [this, dispatch, callback = std::move(callback)](
-                                  fcitx::EventSourceTime *, uint64_t) mutable {
-                                auto completedTimer = std::move(timer_);
-                                if (dispatch == TimerDispatch::PostEvent) {
-                                  commitPost_.schedule(std::move(callback));
-                                } else {
-                                  callback();
-                                }
-                                return false;
-                              });
+  // Lambda và nhánh dự phòng khi không tạo được timer cùng giữ callback,
+  // nên không move thẳng vào lambda.
+  auto task = std::make_shared<std::function<void()>>(std::move(callback));
+  timer_ = eventLoop_.addTimeEvent(
+      CLOCK_MONOTONIC, deadline, timerAccuracyUsec_,
+      [this, dispatch, task](fcitx::EventSourceTime *, uint64_t) mutable {
+        auto completedTimer = std::move(timer_);
+        if (dispatch == TimerDispatch::PostEvent) {
+          commitPost_.schedule(std::move(*task));
+        } else {
+          (*task)();
+        }
+        return false;
+      });
   if (!timer_) {
     if (dispatch == TimerDispatch::PostEvent) {
-      commitPost_.schedule(std::move(callback));
+      commitPost_.schedule(std::move(*task));
     } else {
-      callback();
+      (*task)();
     }
     return;
   }

@@ -331,6 +331,8 @@ bool VirtualKeyboardDevice::sendKey(uint32_t evdevKeycode, bool press,
 #endif
 }
 
+// Bản build không có Wayland bỏ qua callback, nhưng bản có Wayland move nó.
+// NOLINTNEXTLINE(performance-unnecessary-value-param)
 bool VirtualKeyboardDevice::sync(SyncCallback callback) {
 #ifdef ARECA_HAVE_WAYLAND_VK
   if (impl_->state != Impl::State::Ready) {

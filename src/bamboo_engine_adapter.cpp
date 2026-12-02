@@ -344,8 +344,7 @@ std::vector<std::string> BambooEngineAdapter::offeredCharsetNames() {
   const auto available = charsetNames();
   std::vector<std::string> offered;
   for (const auto name : kOffered) {
-    if (std::find(available.begin(), available.end(), name) !=
-        available.end()) {
+    if (std::ranges::find(available, name) != available.end()) {
       offered.emplace_back(name);
     }
   }
