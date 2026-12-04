@@ -1,5 +1,7 @@
-# Areca IME
-![ArecaIME Logo](https://github.com/xhkzeroone/ArecaIME/blob/main/icons/hicolor/symbolic/apps/fcitx-areca-symbolic.svg)
+<h1 align="center">ArecaIME</h1>
+<p align="center">
+  <img src="https://github.com/xhkzeroone/ArecaIME/blob/main/icons/hicolor/symbolic/apps/fcitx-areca-symbolic.svg" width="128" alt="ArecaIME Logo">
+</p>
 
 [![GitHub stars](https://img.shields.io/github/stars/xhkzeroone/ArecaIME?style=flat&logo=github)](https://github.com/xhkzeroone/ArecaIME/stargazers)
 [![GitHub release](https://img.shields.io/github/v/release/xhkzeroone/ArecaIME)](https://github.com/xhkzeroone/ArecaIME/releases/latest)
