@@ -626,5 +626,7 @@ jobs:
           else
             gh release create "$tag" --title "$tag" --notes-file release-notes.md --prerelease="$prerelease"
           fi
-          find artifacts -type f -print0 | \
+          # Chỉ đưa gói lên release. Log clang-tidy là artifact để xem trong CI,
+          # và log rỗng khi không có cảnh báo làm GitHub từ chối cả lượt upload.
+          find artifacts -type f -size +0 ! -path 'artifacts/clang-tidy-log/*' -print0 | \
             xargs -0 gh release upload "$tag" --clobber
