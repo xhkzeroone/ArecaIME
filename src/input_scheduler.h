@@ -59,6 +59,8 @@ public:
   // rewrite backend như phím thường. Trả về rỗng thì bỏ qua.
   void enqueueReplacement(fcitx::InputContext &inputContext, std::string text,
                           ReplacedTextResolver replaced);
+  // Chèn `text` ở con trỏ sau các phím đang xếp hàng.
+  void enqueueInsertion(fcitx::InputContext &inputContext, std::string text);
   void resetContext(fcitx::InputContext &inputContext);
   // Frontend báo surrounding mới: rewrite đang đợi marker vào ô thì bắt đầu
   // xoá.

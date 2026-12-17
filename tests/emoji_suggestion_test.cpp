@@ -177,12 +177,49 @@ void testSchedulerReplacement() {
   assert(context.commits.size() == 2);
 }
 
+// Chọn cụm từ gợi ý chỉ chèn phần đuôi sau các phím đang chờ, không xoá gì và
+// không qua rewrite backend.
+void testSchedulerInsertion() {
+  fcitx::EventLoop loop;
+  fcitx::InputContextManager manager;
+  TestInputContext context(manager);
+  TestEngine engine;
+  RecordingBackend backend;
+  areca::InputScheduler scheduler(
+      loop, [&](fcitx::InputContext &) { return &engine; },
+      [](fcitx::InputContext &) {
+        areca::SchedulerTiming timing;
+        timing.postCommitDelayMs = 0;
+        return timing;
+      },
+      [] { return false; },
+      [&](fcitx::InputContext &, const areca::BambooResult &) {
+        return areca::RewriteBackendSelection{&backend};
+      });
+  std::vector<std::string> observed;
+  scheduler.setCommitObserver([&](fcitx::InputContext &, uint32_t deleteCount,
+                                  const std::string &text) {
+    assert(deleteCount == 0);
+    observed.push_back(text);
+  });
+
+  engine.process('a', "a");
+  scheduler.enqueueInsertion(context, "xã hội chủ nghĩa Việt Nam");
+  assert((context.commits ==
+          std::vector<std::string>{"xã hội chủ nghĩa Việt Nam"}));
+  assert(observed == context.commits);
+  assert(backend.backspaces.empty());
+  assert(engine.resetCount == 1);
+  assert(engine.currentText().empty());
+}
+
 } // namespace
 
 int main() {
   testQueryParsing();
   testShortcodes();
   testSchedulerReplacement();
+  testSchedulerInsertion();
   std::cout << "Emoji suggestion test passed successfully\n";
   return 0;
 }

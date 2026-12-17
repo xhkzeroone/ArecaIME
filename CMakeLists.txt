@@ -67,6 +67,7 @@ add_library(areca MODULE
     src/areca_engine_backend_menu.cpp
     src/areca_engine_config.cpp
     src/areca_engine_emoji.cpp
+    src/areca_engine_phrase.cpp
     src/bamboo_engine_adapter.cpp
     src/browser_autocomplete.cpp
     src/forward_backspace_backend.cpp
@@ -95,9 +96,11 @@ add_library(areca MODULE
     src/native_device.cpp
     src/word_segment.cpp
     src/native_backspace_backend.cpp
-    src/native_shift_select_backend.cpp)
+    src/native_shift_select_backend.cpp
+    src/phrase_suggestion.cpp)
 target_compile_definitions(areca PRIVATE
     ARECA_MOUSE_HELPER_PATH="${CMAKE_INSTALL_FULL_LIBEXECDIR}/areca-mouse-monitor"
+    ARECA_PHRASE_DATA_PATH="${CMAKE_INSTALL_FULL_DATADIR}/areca/phrase-suggestions.tsv"
     ARECA_SETTINGS_PATH="${CMAKE_INSTALL_FULL_BINDIR}/areca-settings")
 if(Fcitx5Core_VERSION VERSION_GREATER_EQUAL "5.1.11")
     target_compile_definitions(areca PRIVATE ARECA_HAVE_SHOW_CUSTOM_INFO=1)
@@ -153,6 +156,8 @@ configure_file(data/areca-addon.conf.in areca-addon.conf @ONLY)
 configure_file(data/areca.conf.in areca-inputmethod.conf @ONLY)
 
 install(TARGETS areca DESTINATION "${CMAKE_INSTALL_LIBDIR}/fcitx5")
+install(FILES data/phrase-suggestions.tsv data/phrase-suggestions-sources.md
+        DESTINATION "${CMAKE_INSTALL_DATADIR}/areca")
 install(FILES gtk-settings/areca_settings.py gtk-settings/icon_library.py
         DESTINATION "${CMAKE_INSTALL_DATADIR}/areca/gtk-settings")
 install(DIRECTORY gtk-settings/assets
@@ -490,6 +495,18 @@ if(BUILD_TESTING)
     target_link_libraries(areca-emoji-suggestion-test PRIVATE
         Fcitx5::Core Fcitx5::Utils)
     add_test(NAME emoji-suggestion COMMAND areca-emoji-suggestion-test)
+
+    add_executable(areca-phrase-suggestion-test
+        tests/phrase_suggestion_test.cpp src/phrase_suggestion.cpp)
+    target_compile_features(areca-phrase-suggestion-test PRIVATE cxx_std_20)
+    target_compile_options(areca-phrase-suggestion-test PRIVATE
+        -Wall -Wextra -Wpedantic -UNDEBUG)
+    target_compile_definitions(areca-phrase-suggestion-test PRIVATE
+        ARECA_SOURCE_PHRASE_DATA_PATH="${CMAKE_CURRENT_SOURCE_DIR}/data/phrase-suggestions.tsv")
+    target_include_directories(areca-phrase-suggestion-test PRIVATE src)
+    target_link_libraries(areca-phrase-suggestion-test PRIVATE
+        Fcitx5::Core Fcitx5::Utils)
+    add_test(NAME phrase-suggestion COMMAND areca-phrase-suggestion-test)
 
     add_executable(areca-rewrite-marker-test
         tests/rewrite_marker_test.cpp src/input_scheduler.cpp)

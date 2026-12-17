@@ -1,5 +1,6 @@
 #pragma once
 
+#include <future>
 #include <memory>
 #include <string>
 #include <unordered_map>
@@ -23,6 +24,7 @@
 #include "native_device.h"
 #include "native_shift_select_backend.h"
 #include "notification/input_method_announcement.h"
+#include "phrase_suggestion.h"
 #include "preedit_mode.h"
 #include "redirect_mode.h"
 #include "rewrite_mode.h"
@@ -138,6 +140,29 @@ private:
                                 fcitx::KeyEvent &event);
   void selectEmoji(fcitx::InputContext &inputContext, std::string emoji);
 
+  // Gợi ý phần còn lại của cụm từ sau khi gõ xong một chữ ở chế độ Rewrite.
+  // Tắt option thì không hàm nào chạy tới từ điển hay đổi panel.
+  void refreshPhraseSuggestions(fcitx::InputContext &inputContext);
+  bool isPhraseSuggesting(fcitx::InputContext &inputContext) const;
+  void hidePhraseSuggestions(fcitx::InputContext &inputContext);
+  bool handlePhraseSuggestionKey(fcitx::InputContext &inputContext,
+                                 fcitx::KeyEvent &event);
+  // Danh sách đang hiện thì giữ Space rồi bấm 1..5 để chọn; nhả Space mà không
+  // bấm số mới gõ ra dấu cách.
+  bool handlePhraseSpaceChord(fcitx::InputContext &inputContext,
+                              fcitx::KeyEvent &event);
+  void releasePhraseSpace(fcitx::InputContext &inputContext);
+  const PhraseMatch *phraseCandidate(fcitx::InputContext &inputContext,
+                                     int index) const;
+  // `fromDoubleSpace`: chọn bằng hai lần Space, bỏ bớt dấu cách thừa.
+  void selectPhrase(fcitx::InputContext &inputContext, PhraseMatch match,
+                    bool fromDoubleSpace = false);
+  // Từ điển đọc xong chưa; lần gọi đầu bắt đầu đọc trên thread riêng.
+  bool phraseDictionaryReady();
+  // Ghi nhớ cụm người dùng vừa gõ xong khi bật option học cụm từ.
+  void learnPhrase(fcitx::InputContext &inputContext);
+  void saveLearnedPhrases(bool wait);
+
   void initActions();
   void updateUI(fcitx::InputContext *ic);
   void updateInputMethodAction(fcitx::InputContext *ic);
@@ -193,6 +218,26 @@ private:
   std::unique_ptr<fcitx::EventSourceTime> deviceWarmupTimer_;
   EventLoopPostTask backendSelectionPost_;
   EventLoopPostTask emojiSelectionPost_;
+  EventLoopPostTask phraseSelectionPost_;
+  struct LoadedPhrases {
+    std::unique_ptr<PhraseDictionary> corpus;
+    std::unique_ptr<PhraseDictionary> learned;
+  };
+  std::unique_ptr<PhraseDictionary> phraseDictionary_;
+  std::unique_ptr<PhraseDictionary> learnedPhrases_;
+  std::future<LoadedPhrases> phraseDictionaryLoad_;
+  bool learnedPhrasesDirty_ = false;
+  // Lúc bấm Space gõ xong chữ gần nhất, 0 nếu phím sau đó không phải Space.
+  uint64_t lastPhraseSpaceUsec_ = 0;
+  // Space đang giữ khi danh sách gợi ý hiện, chưa gõ ra.
+  bool phraseSpaceHeld_ = false;
+  bool phraseSpaceChordUsed_ = false;
+  bool replayingPhraseSpace_ = false;
+  fcitx::Key phraseSpaceKey_;
+  int phraseSpaceTime_ = 0;
+  uint64_t phraseSpacePressUsec_ = 0;
+  std::unique_ptr<fcitx::EventSourceTime> learnedPhrasesSaveTimer_;
+  std::future<void> learnedPhrasesSave_;
   InputScheduler scheduler_;
   RewriteModeHandler rewriteHandler_;
   PreeditModeHandler preeditHandler_;

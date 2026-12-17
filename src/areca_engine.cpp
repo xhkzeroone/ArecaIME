@@ -91,6 +91,7 @@ ArecaEngine::ArecaEngine(fcitx::Instance *instance)
                                       "native-backspace-unmarked"),
       backendSelectionPost_(instance_->eventLoop()),
       emojiSelectionPost_(instance_->eventLoop()),
+      phraseSelectionPost_(instance_->eventLoop()),
       scheduler_(
           instance_->eventLoop(),
           [this](fcitx::InputContext &inputContext) -> VietnameseEngine * {
@@ -172,7 +173,13 @@ ArecaEngine::ArecaEngine(fcitx::Instance *instance)
                                       uint32_t deleteCount,
                                       const std::string &text) {
     rewriteHandler_.noteCommitted(inputContext, deleteCount, text);
+    if (config_.phraseSuggestion.value() && config_.phraseLearning.value()) {
+      learnPhrase(inputContext);
+    }
     refreshEmojiSuggestions(inputContext);
+    if (config_.phraseSuggestion.value() || isPhraseSuggesting(inputContext)) {
+      refreshPhraseSuggestions(inputContext);
+    }
   });
   surroundingTextWatcher_ = instance_->watchEvent(
       fcitx::EventType::InputContextSurroundingTextUpdated,
@@ -206,6 +213,7 @@ ArecaEngine::ArecaEngine(fcitx::Instance *instance)
 }
 
 ArecaEngine::~ArecaEngine() {
+  saveLearnedPhrases(true);
   inputTypeDetector_.setFocusTracker(nullptr);
   if (focusTracker_) {
     focusTracker_->stop();
@@ -493,6 +501,7 @@ void ArecaEngine::keyEvent(const fcitx::InputMethodEntry &,
           fcitx::UserInterfaceComponent::InputPanel, true);
     }
     hideEmojiSuggestions(*inputContext);
+    hidePhraseSuggestions(*inputContext);
     handlerFor(*inputContext).handleKeyEvent(event);
     return;
   }
@@ -508,6 +517,7 @@ void ArecaEngine::keyEvent(const fcitx::InputMethodEntry &,
           fcitx::UserInterfaceComponent::InputPanel, true);
     }
     hideEmojiSuggestions(*inputContext);
+    hidePhraseSuggestions(*inputContext);
     if (!event.isRelease()) {
       handlerFor(*inputContext).resetContext(*inputContext);
     }
@@ -544,6 +554,16 @@ void ArecaEngine::keyEvent(const fcitx::InputMethodEntry &,
   // Danh sách emoji chỉ giữ mũi tên, Enter, Tab và Esc; phím khác vẫn gõ tiếp.
   if (isEmojiSuggesting(*inputContext) &&
       handleEmojiSuggestionKey(*inputContext, event)) {
+    event.filterAndAccept();
+    return;
+  }
+  // Danh sách cụm từ chỉ giữ Space (giữ kèm số, hay bấm đúp) và Shift+Space.
+  // Kiểm tra option trước: tắt rồi thì không phím nào bị giữ lại, kể cả khi
+  // danh sách cũ còn hiện tới phím kế tiếp.
+  if (config_.phraseSuggestion.value() &&
+      (handlePhraseSpaceChord(*inputContext, event) ||
+       (isPhraseSuggesting(*inputContext) &&
+        handlePhraseSuggestionKey(*inputContext, event)))) {
     event.filterAndAccept();
     return;
   }
@@ -629,6 +649,17 @@ void ArecaEngine::keyEvent(const fcitx::InputMethodEntry &,
       (config_.emojiSuggestion.value() || isEmojiSuggesting(*inputContext))) {
     refreshEmojiSuggestions(*inputContext);
   }
+  if (!event.isRelease()) {
+    const auto key = event.key().normalize();
+    lastPhraseSpaceUsec_ = config_.phraseSuggestion.value() && !key.states() &&
+                                   key.sym() == FcitxKey_space
+                               ? fcitx::now(CLOCK_MONOTONIC)
+                               : 0;
+  }
+  if (!event.isRelease() &&
+      (config_.phraseSuggestion.value() || isPhraseSuggesting(*inputContext))) {
+    refreshPhraseSuggestions(*inputContext);
+  }
 }
 
 void ArecaEngine::deactivate(const fcitx::InputMethodEntry &,
@@ -640,6 +671,10 @@ void ArecaEngine::deactivate(const fcitx::InputMethodEntry &,
   backendSelectionPost_.cancel();
   emojiSelectionPost_.cancel();
   hideEmojiSuggestions(*inputContext);
+  phraseSelectionPost_.cancel();
+  // Space đang giữ khi rời ô nhập thì bỏ, không gõ vào chỗ khác.
+  phraseSpaceHeld_ = false;
+  hidePhraseSuggestions(*inputContext);
   if (isBackendSelecting(*inputContext)) {
     inputContext->inputPanel().reset();
     inputContext->updateUserInterface(fcitx::UserInterfaceComponent::InputPanel,

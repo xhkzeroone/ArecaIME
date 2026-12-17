@@ -23,6 +23,9 @@ struct QueuedKey {
   // utf8Text, như khi chọn emoji. Đoạn cần thay chỉ biết chắc lúc tới lượt xử
   // lý vì các phím xếp trước có thể còn đổi text.
   std::function<std::string(fcitx::InputContext &)> replacedText;
+  // Chỉ chèn utf8Text, không qua Bamboo và không xoá gì, như khi chọn cụm từ
+  // gợi ý.
+  bool insertOnly = false;
   fcitx::TrackableObjectReference<fcitx::InputContext> inputContext;
 };
 
