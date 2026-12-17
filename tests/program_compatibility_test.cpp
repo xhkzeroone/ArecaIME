@@ -60,6 +60,14 @@ int main() {
   assert(!isProgrammingProgram("firefox"));
   assert(!isProgrammingProgram(""));
 
+  using areca::isLoginScreenProgram;
+  assert(isLoginScreenProgram("/usr/lib/libexec/kscreenlocker_greet"));
+  assert(isLoginScreenProgram("kscreenlocker_g"));
+  assert(isLoginScreenProgram("sddm-greeter-qt6"));
+  assert(isLoginScreenProgram("lightdm-gtk-greeter"));
+  assert(!isLoginScreenProgram("systemsettings"));
+  assert(!isLoginScreenProgram(""));
+
   using areca::isOfficeProgram;
   assert(isOfficeProgram("libreoffice"));
   assert(isOfficeProgram("/usr/bin/soffice"));

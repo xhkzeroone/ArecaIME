@@ -20,6 +20,10 @@ bool isOfficeProgram(const std::string &program);
 // Chat applications that need Shift+Left selection for rewrites.
 bool requiresShiftSelectBackend(const std::string &program);
 
+// Màn hình đăng nhập và khoá máy: chỉ có ô mật khẩu, kể cả khi ô không báo là
+// ô mật khẩu.
+bool isLoginScreenProgram(const std::string &program);
+
 // Known Linux terminal applications, excluding KDE terminals.
 bool isTerminalProgram(const std::string &program);
 

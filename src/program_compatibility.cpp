@@ -182,6 +182,17 @@ bool isOfficeProgram(const std::string &rawProgram) {
   return matchesNameOrVariant(program, names);
 }
 
+bool isLoginScreenProgram(const std::string &rawProgram) {
+  const std::string program = normalizedProgramName(rawProgram);
+  // `kscreenlocker_greet` bị /proc/<pid>/comm cắt còn 15 ký tự nên so tiền tố.
+  static constexpr auto prefixes =
+      std::to_array<std::string_view>({"kscreenlocker", "sddm-greeter",
+                                       "lightdm-gtk-greeter", "slick-greeter"});
+  return std::ranges::any_of(prefixes, [&program](std::string_view prefix) {
+    return program.starts_with(prefix);
+  });
+}
+
 bool isTerminalProgram(const std::string &rawProgram) {
   const std::string program = normalizedProgramName(rawProgram);
   static constexpr auto distroTerminals =
