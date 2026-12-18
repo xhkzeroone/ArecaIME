@@ -101,6 +101,7 @@ add_library(areca MODULE
 target_compile_definitions(areca PRIVATE
     ARECA_MOUSE_HELPER_PATH="${CMAKE_INSTALL_FULL_LIBEXECDIR}/areca-mouse-monitor"
     ARECA_PHRASE_DATA_PATH="${CMAKE_INSTALL_FULL_DATADIR}/areca/phrase-suggestions.tsv"
+    ARECA_PHRASE_EN_DATA_PATH="${CMAKE_INSTALL_FULL_DATADIR}/areca/phrase-suggestions-en.tsv"
     ARECA_SETTINGS_PATH="${CMAKE_INSTALL_FULL_BINDIR}/areca-settings")
 if(Fcitx5Core_VERSION VERSION_GREATER_EQUAL "5.1.11")
     target_compile_definitions(areca PRIVATE ARECA_HAVE_SHOW_CUSTOM_INFO=1)
@@ -156,7 +157,8 @@ configure_file(data/areca-addon.conf.in areca-addon.conf @ONLY)
 configure_file(data/areca.conf.in areca-inputmethod.conf @ONLY)
 
 install(TARGETS areca DESTINATION "${CMAKE_INSTALL_LIBDIR}/fcitx5")
-install(FILES data/phrase-suggestions.tsv data/phrase-suggestions-sources.md
+install(FILES data/phrase-suggestions.tsv data/phrase-suggestions-en.tsv
+        data/phrase-suggestions-sources.md
         DESTINATION "${CMAKE_INSTALL_DATADIR}/areca")
 install(FILES gtk-settings/areca_settings.py gtk-settings/icon_library.py
         DESTINATION "${CMAKE_INSTALL_DATADIR}/areca/gtk-settings")
@@ -502,7 +504,8 @@ if(BUILD_TESTING)
     target_compile_options(areca-phrase-suggestion-test PRIVATE
         -Wall -Wextra -Wpedantic -UNDEBUG)
     target_compile_definitions(areca-phrase-suggestion-test PRIVATE
-        ARECA_SOURCE_PHRASE_DATA_PATH="${CMAKE_CURRENT_SOURCE_DIR}/data/phrase-suggestions.tsv")
+        ARECA_SOURCE_PHRASE_DATA_PATH="${CMAKE_CURRENT_SOURCE_DIR}/data/phrase-suggestions.tsv"
+        ARECA_SOURCE_PHRASE_EN_DATA_PATH="${CMAKE_CURRENT_SOURCE_DIR}/data/phrase-suggestions-en.tsv")
     target_include_directories(areca-phrase-suggestion-test PRIVATE src)
     target_link_libraries(areca-phrase-suggestion-test PRIVATE
         Fcitx5::Core Fcitx5::Utils)

@@ -348,6 +348,8 @@ FCITX_CONFIGURATION(
                                          N_("Gợi ý chữ tiếp theo"), false};
     fcitx::Option<bool> phraseLearning{this, "PhraseLearning",
                                        N_("Học cụm từ hay gõ"), false};
+    fcitx::Option<bool> phraseSuggestionEnglish{
+        this, "PhraseSuggestionEnglish", N_("Gợi ý cả tiếng Anh"), false};
     fcitx::Option<bool> enableMacro{this, "EnableMacro", N_("Bật macro"), true};
     fcitx::Option<bool> capitalizeMacro{
         this, "CapitalizeMacro", N_("Tự đổi hoa/thường cho nội dung macro"),

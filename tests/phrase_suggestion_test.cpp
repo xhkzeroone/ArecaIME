@@ -155,15 +155,50 @@ void testLearn() {
 // Cụm người dùng hay gõ lên trước; bỏ gợi ý trùng hay chỉ nối dài gợi ý khác.
 void testMerge() {
   const auto merged =
-      areca::mergePhraseMatches({{"anh nhớ em", "em", ""}},
-                                {{"anh nhớ em nhiều", "em nhiều", ""},
-                                 {"anh nhớ lại", "lại", ""},
-                                 {"anh nhớ em", "em", ""},
-                                 {"anh nhớ ra", "ra", ""}},
+      areca::mergePhraseMatches({{"anh nhớ em", "em", "", 0}},
+                                {{"anh nhớ em nhiều", "em nhiều", "", 0},
+                                 {"anh nhớ lại", "lại", "", 0},
+                                 {"anh nhớ em", "em", "", 0},
+                                 {"anh nhớ ra", "ra", "", 0}},
                                 2);
   assert(merged.size() == 2);
   assert(merged[0].completion == "em");
   assert(merged[1].completion == "lại");
+}
+
+// Bên nào khớp nhiều chữ đã gõ hơn thì gợi ý bên đó; hoà hay cùng không khớp
+// thì giữ tiếng Việt, tiếng Việt trống mới tới tiếng Anh.
+void testLanguageChoice() {
+  std::istringstream viData("to lớn\t50\ncon đường\t40\nthế giới\t30\n");
+  std::istringstream enData("of the\t90\nto the\t80\nthe world\t70\n"
+                            "thank you very much\t60\none of the\t50\n");
+  areca::PhraseDictionary vi;
+  areca::PhraseDictionary en;
+  vi.load(viData);
+  en.load(enData);
+  const auto choose = [&](const std::string &text) {
+    std::vector<std::string> out;
+    for (const auto &match :
+         areca::choosePhraseLanguage(vi.match(text, 5), en.match(text, 5))) {
+      out.push_back(match.completion);
+    }
+    return out;
+  };
+  assert((choose("one of ") == std::vector<std::string>{"the"}));
+  assert((choose("thank you ") == std::vector<std::string>{"very much"}));
+  // "to" có cả hai bên, khớp một chữ như nhau.
+  assert((choose("rất to ") == std::vector<std::string>{"lớn"}));
+  // Gõ dở không có chữ trước khớp: "th" hợp cả "thế" lẫn "the", "thank".
+  assert((choose("th") == std::vector<std::string>{"thế"}));
+  // Telex gõ "of" ra "ò": so không dấu nên vẫn gợi ý, và thay luôn "ò".
+  const auto telex =
+      areca::choosePhraseLanguage(vi.match("one ò", 5), en.match("one ò", 5));
+  assert(!telex.empty() && telex[0].completion == "of the" &&
+         telex[0].replaced == "ò");
+  const auto after =
+      areca::choosePhraseLanguage(vi.match("to th", 5), en.match("to th", 5));
+  assert(!after.empty() && after[0].completion == "the" &&
+         after[0].replaced == "th" && after[0].matchedWords == 1);
 }
 
 void testPackagedData() {
@@ -173,6 +208,24 @@ void testPackagedData() {
   assert(!dict.match("cảm ơn ", 5).empty());
   assert(!dict.match("Hôm nay bạn có ", 5).empty());
   assert(!dict.loadFile("/nonexistent/phrase-suggestions.tsv"));
+}
+
+void testPackagedEnglishData() {
+  areca::PhraseDictionary vi;
+  areca::PhraseDictionary en;
+  assert(vi.loadFile(ARECA_SOURCE_PHRASE_DATA_PATH));
+  assert(en.loadFile(ARECA_SOURCE_PHRASE_EN_DATA_PATH));
+  assert(en.size() > 50000);
+  // Mẩu câu toàn tiếng Anh đã bỏ khỏi dữ liệu tiếng Việt.
+  assert(vi.match("of ", 5).empty());
+  const auto after = [&](const std::string &text) {
+    return areca::choosePhraseLanguage(vi.match(text, 5), en.match(text, 5));
+  };
+  assert(!after("thank you ").empty());
+  assert(!after("one of ").empty());
+  const auto vietnamese = after("cảm ơn ");
+  assert(!vietnamese.empty() &&
+         vietnamese[0].completion == vi.match("cảm ơn ", 5)[0].completion);
 }
 
 } // namespace
@@ -188,7 +241,9 @@ int main() {
   testLimit();
   testLearn();
   testMerge();
+  testLanguageChoice();
   testPackagedData();
+  testPackagedEnglishData();
   std::cout << "Phrase suggestion tests passed\n";
   return 0;
 }

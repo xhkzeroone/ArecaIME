@@ -362,9 +362,21 @@ PhraseDictionary::match(std::string_view textBeforeCursor, std::size_t limit,
     out.push_back({item.entry->text,
                    capitalize ? capitalizeFirst(item.completion)
                               : std::string(item.completion),
-                   partialWord});
+                   partialWord, item.matched});
   }
   return mergePhraseMatches(std::move(out), {}, limit);
+}
+
+std::vector<PhraseMatch>
+choosePhraseLanguage(std::vector<PhraseMatch> vietnamese,
+                     std::vector<PhraseMatch> english) {
+  // match() xếp cụm khớp nhiều chữ nhất lên đầu.
+  if (english.empty() ||
+      (!vietnamese.empty() &&
+       english.front().matchedWords <= vietnamese.front().matchedWords)) {
+    return vietnamese;
+  }
+  return english;
 }
 
 std::vector<PhraseMatch> mergePhraseMatches(std::vector<PhraseMatch> preferred,

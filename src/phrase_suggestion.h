@@ -18,6 +18,8 @@ struct PhraseMatch {
   std::string phrase;
   std::string completion;
   std::string replaced;
+  // Số chữ đã gõ trước đó khớp đầu cụm; 0 khi chỉ khớp chữ đang gõ dở.
+  std::size_t matchedWords = 0;
 };
 
 // Gõ xong một chữ là đủ để gợi ý chữ tiếp theo.
@@ -75,6 +77,13 @@ private:
   // chưa có chữ nào trước nó khớp.
   std::set<std::pair<std::string, std::string>> firstWordsByBase_;
 };
+
+// Chọn gợi ý tiếng Anh khi chúng khớp nhiều chữ đã gõ hơn gợi ý tiếng Việt,
+// như sau "of" hay "thank you", hoặc khi tiếng Việt không có gợi ý nào. Hoà thì
+// giữ tiếng Việt, vì "to", "can", "an" cũng là chữ tiếng Việt.
+std::vector<PhraseMatch>
+choosePhraseLanguage(std::vector<PhraseMatch> vietnamese,
+                     std::vector<PhraseMatch> english);
 
 // Gộp gợi ý từ cụm người dùng hay gõ, xếp trước, với gợi ý từ kho văn bản. Bỏ
 // gợi ý trùng hay chỉ nối thêm chữ vào gợi ý đã có.

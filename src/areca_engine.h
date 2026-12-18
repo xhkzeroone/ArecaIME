@@ -161,6 +161,8 @@ private:
                     bool fromDoubleSpace = false);
   // Từ điển đọc xong chưa; lần gọi đầu bắt đầu đọc trên thread riêng.
   bool phraseDictionaryReady();
+  // Từ điển tiếng Anh nạp riêng, chỉ khi bật gợi ý tiếng Anh.
+  bool englishPhrasesReady();
   // Ghi nhớ cụm người dùng vừa gõ xong khi bật option học cụm từ.
   void learnPhrase(fcitx::InputContext &inputContext);
   void saveLearnedPhrases(bool wait);
@@ -228,6 +230,8 @@ private:
   std::unique_ptr<PhraseDictionary> phraseDictionary_;
   std::unique_ptr<PhraseDictionary> learnedPhrases_;
   std::future<LoadedPhrases> phraseDictionaryLoad_;
+  std::unique_ptr<PhraseDictionary> englishPhrases_;
+  std::future<std::unique_ptr<PhraseDictionary>> englishPhrasesLoad_;
   bool learnedPhrasesDirty_ = false;
   // Lúc bấm Space gõ xong chữ gần nhất, 0 nếu phím sau đó không phải Space.
   uint64_t lastPhraseSpaceUsec_ = 0;

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Dựng data/phrase-suggestions.tsv từ một file câu tiếng Việt.
+"""Dựng dữ liệu gợi ý cụm từ từ một file câu tiếng Việt hoặc tiếng Anh.
 
 Mỗi dòng đầu vào là một câu, có thể có cột số thứ tự phía trước cách bằng tab
 như file *-sentences.txt của kho Leipzig. Đầu ra là các cụm 2 tới 4 chữ kèm
@@ -7,6 +7,8 @@ số lần gặp, mỗi ngữ cảnh chỉ giữ vài cách viết tiếp phổ 
 
     scripts/build_phrase_ngrams.py vie_news_2022_1M-sentences.txt \
         > data/phrase-suggestions.tsv
+    scripts/build_phrase_ngrams.py --language en \
+        eng_news_2024_1M-sentences.txt > data/phrase-suggestions-en.tsv
 """
 
 import argparse
@@ -19,20 +21,33 @@ VIETNAMESE = (
     "a-zàáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợ"
     "ùúủũụưừứửữựỳýỷỹỵđ"
 )
-WORD = re.compile(f"^[{VIETNAMESE}]+$")
+WORDS = {
+    "vi": re.compile(f"^[{VIETNAMESE}]+$"),
+    "en": re.compile("^[a-z]+$"),
+}
+# Chữ có dấu nháy như "don't": Areca tách chữ ở dấu nháy nên không gợi ý được,
+# coi như dấu câu để không sinh ra cụm cụt như "i don".
+APOSTROPHE_WORD = re.compile(r"\w+['’]\w+")
+# Mẩu câu toàn tiếng Anh trong báo tiếng Việt, như "of the" hay "we are
+# breaking up". Tên riêng như "New York" vẫn giữ vì người Việt vẫn gõ.
+ENGLISH_GLUE = {
+    "the", "of", "and", "is", "for", "on", "with", "that", "this", "are",
+    "from", "at", "as", "or", "was", "it", "will", "you", "we", "all",
+    "about", "your", "has", "our", "its", "which", "their", "by", "me", "my",
+}
 # Dấu câu ngắt cụm: cụm không được nối qua dấu phẩy hay ngoặc.
 BREAK = re.compile(r"[^\w\s]|\d|_")
 
 
-def chunks(sentence):
-    """Các đoạn chữ tiếng Việt liền nhau, giữ nguyên chữ hoa để hiển thị."""
-    sentence = unicodedata.normalize("NFC", sentence)
+def chunks(sentence, word):
+    """Các đoạn chữ đúng ngôn ngữ liền nhau, giữ nguyên chữ hoa để hiển thị."""
+    sentence = APOSTROPHE_WORD.sub(" , ", unicodedata.normalize("NFC", sentence))
     for part in BREAK.split(sentence):
         words = part.split()
         run = []
-        for word in words:
-            if WORD.match(word.lower()):
-                run.append(word)
+        for token in words:
+            if word.match(token.lower()):
+                run.append(token)
             else:
                 if len(run) >= 2:
                     yield run
@@ -47,7 +62,7 @@ def sentences(path):
             yield line.rstrip("\n").split("\t")[-1]
 
 
-def count(path, size, keep):
+def count(path, size, keep, word):
     """Đếm cụm `size` chữ; `keep` lọc theo cụm ngắn hơn để đỡ tốn bộ nhớ."""
     counts = Counter()
     forms = defaultdict(Counter)
@@ -56,7 +71,7 @@ def count(path, size, keep):
         # không lấy cách viết hoa của nó để gợi ý.
         words = sentence.split()
         headline = sum(w[:1].isupper() for w in words) * 2 > len(words)
-        for run in chunks(sentence):
+        for run in chunks(sentence, word):
             for i in range(len(run) - size + 1):
                 words = run[i : i + size]
                 key = " ".join(w.lower() for w in words)
@@ -66,6 +81,11 @@ def count(path, size, keep):
                 if not headline:
                     forms[key][" ".join(words)] += 1
     return counts, forms
+
+
+def english_only(key):
+    words = key.split(" ")
+    return all(w.isascii() for w in words) and any(w in ENGLISH_GLUE for w in words)
 
 
 def display(key, forms):
@@ -92,13 +112,20 @@ def main():
     parser.add_argument("sentences")
     parser.add_argument("--min-count", type=int, default=20)
     parser.add_argument("--per-context", type=int, default=5)
+    parser.add_argument("--language", choices=sorted(WORDS), default="vi")
     args = parser.parse_args()
+    word = WORDS[args.language]
 
     grams = {}
     keep = None
     for size in (2, 3, 4):
-        counts, forms = count(args.sentences, size, keep)
-        counts = {k: c for k, c in counts.items() if c >= args.min_count}
+        counts, forms = count(args.sentences, size, keep, word)
+        counts = {
+            k: c
+            for k, c in counts.items()
+            if c >= args.min_count
+            and not (args.language == "vi" and english_only(k))
+        }
         grams[size] = (counts, {k: forms[k] for k in counts})
         keep = set(counts)
 

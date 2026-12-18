@@ -524,7 +524,7 @@ ngày càng phong phú và tạo điều kiện để các dự án như Areca t
 gốc và sự ghi nhận đối với các tác giả.
 
 Dữ liệu cho tính năng gợi ý chữ tiếp theo được đếm từ kho câu báo chí tiếng
-Việt `vie_news_2022_1M` của
+Việt `vie_news_2022_1M` và tiếng Anh `eng_news_2024_1M` của
 [Leipzig Corpora Collection](https://wortschatz.uni-leipzig.de/en/download/vie),
 Đại học Leipzig. Areca chỉ phát hành số lần xuất hiện của các cụm 2 đến 4 chữ,
 không kèm câu hay bài viết gốc. Cách dựng lại dữ liệu xem trong
@@ -548,6 +548,7 @@ nguồn tham khảo hữu ích trong quá trình phát triển Areca:
 - Areca được phát hành theo giấy phép [MIT](LICENSE).
 - Thư viện [Bamboo Core](https://github.com/BambooEngine/bamboo-core) được phát
   hành theo [giấy phép MIT](https://github.com/BambooEngine/bamboo-core?tab=MIT-1-ov-file).
-- Dữ liệu gợi ý chữ tiếp theo (`data/phrase-suggestions.tsv`) được dựng từ
+- Dữ liệu gợi ý chữ tiếp theo (`data/phrase-suggestions.tsv`,
+  `data/phrase-suggestions-en.tsv`) được dựng từ
   [Leipzig Corpora Collection](https://wortschatz.uni-leipzig.de/en/download/vie)
   và tuân theo điều khoản sử dụng của kho dữ liệu này.
