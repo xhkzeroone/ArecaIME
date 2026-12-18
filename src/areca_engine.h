@@ -144,6 +144,8 @@ private:
   // Tắt option thì không hàm nào chạy tới từ điển hay đổi panel.
   void refreshPhraseSuggestions(fcitx::InputContext &inputContext);
   bool isPhraseSuggesting(fcitx::InputContext &inputContext) const;
+  // Ô mật khẩu, ô bí mật hay terminal: tắt gợi ý và học cụm từ.
+  bool phraseSuggestionBlocked(fcitx::InputContext &inputContext);
   void hidePhraseSuggestions(fcitx::InputContext &inputContext);
   bool handlePhraseSuggestionKey(fcitx::InputContext &inputContext,
                                  fcitx::KeyEvent &event);
@@ -231,6 +233,9 @@ private:
   uint64_t lastPhraseSpaceUsec_ = 0;
   // Space đang giữ khi danh sách gợi ý hiện, chưa gõ ra.
   bool phraseSpaceHeld_ = false;
+  // Enter vừa gõ: không hiện lại gợi ý tới phím kế tiếp, kể cả khi chữ đang gõ
+  // được commit sau Enter.
+  bool phraseDismissedByEnter_ = false;
   bool phraseSpaceChordUsed_ = false;
   bool replayingPhraseSpace_ = false;
   fcitx::Key phraseSpaceKey_;

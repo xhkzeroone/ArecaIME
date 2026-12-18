@@ -122,8 +122,7 @@ bool ArecaEngine::phraseDictionaryReady() {
 }
 
 void ArecaEngine::learnPhrase(fcitx::InputContext &inputContext) {
-  if (inputContext.capabilityFlags().testAny(
-          fcitx::CapabilityFlag::PasswordOrSensitive) ||
+  if (phraseSuggestionBlocked(inputContext) ||
       effectivePresentationMode(inputContext) != PresentationMode::Rewrite ||
       !phraseDictionaryReady()) {
     return;
@@ -165,6 +164,17 @@ void ArecaEngine::saveLearnedPhrases(bool wait) {
   }
 }
 
+bool ArecaEngine::phraseSuggestionBlocked(fcitx::InputContext &inputContext) {
+  // Ô mật khẩu, ô bí mật và terminal: không gợi ý, không học. Terminal gõ lệnh
+  // chứ không gõ câu, và chữ gõ ở đó thường là thứ không nên ghi lại.
+  return inputContext.capabilityFlags().testAny(
+             fcitx::CapabilityFlag::PasswordOrSensitive) ||
+         inputTypeDetector_.isTerminal(
+             resolveProgram(inputContext,
+                            inputContext.propertyFor(&rewriteStateFactory_)),
+             inputContext.frontend());
+}
+
 bool ArecaEngine::isPhraseSuggesting(fcitx::InputContext &inputContext) const {
   auto *candList = inputContext.inputPanel().candidateList().get();
   auto *commonList = dynamic_cast<fcitx::CommonCandidateList *>(candList);
@@ -185,9 +195,8 @@ void ArecaEngine::hidePhraseSuggestions(fcitx::InputContext &inputContext) {
 void ArecaEngine::refreshPhraseSuggestions(fcitx::InputContext &inputContext) {
   // Danh sách emoji đang mở thì để yên, vì người dùng đang chọn emoji.
   if (!config_.phraseSuggestion.value() || isBackendSelecting(inputContext) ||
-      isEmojiSuggesting(inputContext) ||
-      inputContext.capabilityFlags().testAny(
-          fcitx::CapabilityFlag::PasswordOrSensitive) ||
+      isEmojiSuggesting(inputContext) || phraseDismissedByEnter_ ||
+      phraseSuggestionBlocked(inputContext) ||
       effectivePresentationMode(inputContext) != PresentationMode::Rewrite) {
     hidePhraseSuggestions(inputContext);
     return;
