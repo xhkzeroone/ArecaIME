@@ -11,7 +11,7 @@ import gi
 
 gi.require_version("Gtk", "4.0")
 gi.require_version("GdkPixbuf", "2.0")
-from gi.repository import GdkPixbuf, Gio, Gtk
+from gi.repository import GdkPixbuf, Gio, GLib, Gtk
 
 ASSETS = Path(__file__).resolve().parent / "assets"
 ORIGINAL_ICON = Path(__file__).resolve().parent.parent / "icons/hicolor/scalable/apps/areca-settings.svg"
@@ -89,6 +89,8 @@ def prepare_icon(source: Path, target: str) -> tuple[str, Path]:
         if not success:
             raise ValueError("Không tạo được kích thước biểu tượng")
         atomic_write(data_home() / f"icons/hicolor/{size}x{size}/apps/{name}.png", data)
+    if target == "Tray":
+        write_en_variants(canvas, name)
     return name, data_home() / f"icons/hicolor/256x256/apps/{name}.png"
 
 
@@ -122,3 +124,41 @@ def refresh_launcher_name() -> None:
             atomic_write(path, updated.encode("utf-8"))
         except OSError:
             pass
+
+
+EN_BADGE = ASSETS / "ui/en-badge.svg"
+
+
+def write_en_variants(canvas: GdkPixbuf.Pixbuf, name: str) -> None:
+    """Ghi bản `<name>-en` có nhãn EN để khay báo đang ở chế độ Redirect."""
+    size = canvas.get_width()
+    badged = canvas.copy()
+    badge = GdkPixbuf.Pixbuf.new_from_file_at_scale(str(EN_BADGE), size, size, True)
+    badge.composite(badged, 0, 0, size, size, 0, 0, 1, 1, GdkPixbuf.InterpType.BILINEAR, 255)
+    english = f"{name}-en"
+    success, payload = badged.save_to_bufferv("png", [], [])
+    if not success:
+        raise ValueError("Không tạo được biểu tượng EN")
+    atomic_write(data_home() / f"icons/{english}.png", payload)
+    for target_size in (32, 64, 128, 256):
+        scaled = badged if target_size == size else badged.scale_simple(
+            target_size, target_size, GdkPixbuf.InterpType.BILINEAR)
+        success, data = scaled.save_to_bufferv("png", [], [])
+        if not success:
+            raise ValueError("Không tạo được kích thước biểu tượng EN")
+        atomic_write(data_home() / f"icons/hicolor/{target_size}x{target_size}/apps/{english}.png", data)
+
+
+def ensure_en_icon(name: str) -> bool:
+    """Tạo bản EN cho icon khay đã chọn từ trước khi có tính năng này."""
+    if not name or name.endswith("-en"):
+        return False
+    source = data_home() / f"icons/hicolor/256x256/apps/{name}.png"
+    target = data_home() / f"icons/{name}-en.png"
+    if target.exists() or not source.is_file():
+        return False
+    try:
+        write_en_variants(GdkPixbuf.Pixbuf.new_from_file(str(source)), name)
+    except (OSError, GLib.Error, ValueError):
+        return False
+    return True

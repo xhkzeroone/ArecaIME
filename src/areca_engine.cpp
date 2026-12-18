@@ -10,6 +10,7 @@
 #include <utility>
 
 #include "fcitx_notifications_compat.h"
+#include "icon_lookup.h"
 #include "program_compatibility.h"
 #include <fcitx-utils/dbus/bus.h>
 #include <fcitx-utils/keysym.h>
@@ -368,8 +369,15 @@ std::string ArecaEngine::subMode(const fcitx::InputMethodEntry &,
 }
 
 std::string ArecaEngine::subModeIconImpl(const fcitx::InputMethodEntry &entry,
-                                         fcitx::InputContext &) {
-  return overrideIcon(entry);
+                                         fcitx::InputContext &inputContext) {
+  std::string icon = overrideIcon(entry);
+  // Khay đổi sang bản gắn EN để biết đang ở Redirect; icon tự chọn từ bản cũ
+  // chưa có bản EN thì giữ nguyên.
+  if (effectivePresentationMode(inputContext) == PresentationMode::Redirect &&
+      iconExists(icon + "-en")) {
+    icon += "-en";
+  }
+  return icon;
 }
 
 std::string ArecaEngine::overrideIcon(const fcitx::InputMethodEntry &) {
@@ -405,6 +413,31 @@ void ArecaEngine::switchPresentationMode(fcitx::InputContext &inputContext) {
     break;
   }
 
+  setPresentationMode(inputContext, next);
+}
+
+void ArecaEngine::toggleRedirectMode(fcitx::InputContext &inputContext) {
+  if (scheduler_.rewritePending()) {
+    if (debugEnabled()) {
+      FCITX_INFO() << "areca: redirect hotkey ignored while rewrite pending";
+    }
+    return;
+  }
+  const auto current = activePresentationMode_;
+  PresentationMode next = PresentationMode::Redirect;
+  if (current == PresentationMode::Redirect) {
+    next = config_.lastTypingMode.value();
+    if (next == PresentationMode::Redirect) {
+      next = PresentationMode::Rewrite;
+    }
+  } else {
+    config_.lastTypingMode.setValue(current);
+  }
+  setPresentationMode(inputContext, next);
+}
+
+void ArecaEngine::setPresentationMode(fcitx::InputContext &inputContext,
+                                      PresentationMode next) {
   rewriteHandler_.resetContext(inputContext);
   preeditHandler_.resetContext(inputContext);
   config_.presentationMode.setValue(next);
@@ -569,6 +602,14 @@ void ArecaEngine::keyEvent(const fcitx::InputMethodEntry &,
   // Phím ảo vừa gõ quay lại fcitx5: chuyển thẳng cho ứng dụng.
   if (virtualKeyboardBackspaceBackend_.handleKeyEvent(event)) {
     return;
+  }
+  // Nhấn rồi nhả Ctrl và Shift, không kèm phím nào khác: chuyển qua lại
+  // Redirect. Phím bổ trợ vẫn tới ứng dụng như thường, nên Ctrl+Shift+T hay
+  // Ctrl+Shift+C không bị ảnh hưởng.
+  if (ctrlShiftChord_.feed(event.rawKey().sym(), event.rawKey().states(),
+                           event.isRelease()) &&
+      config_.ctrlShiftRedirect.value()) {
+    toggleRedirectMode(*inputContext);
   }
   if (!event.isRelease() && !replayingPhraseSpace_) {
     const auto sym = event.key().normalize().sym();

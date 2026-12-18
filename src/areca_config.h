@@ -312,6 +312,11 @@ FCITX_CONFIGURATION(
     fcitx::HiddenOption<PresentationMode> presentationMode{
         this, "PresentationMode", N_("Chế độ hiển thị"),
         PresentationMode::Rewrite};
+    // Chế độ gõ trước khi Ctrl+Shift chuyển sang Redirect, để chuyển về đúng
+    // nó.
+    fcitx::HiddenOption<PresentationMode> lastTypingMode{
+        this, "LastTypingMode", N_("Chế độ gõ trước Redirect"),
+        PresentationMode::Rewrite};
     fcitx::HiddenOption<fcitx::KeyList,
                         fcitx::ListConstrain<fcitx::KeyConstrain>>
         switchModeKey{this,
@@ -344,6 +349,9 @@ FCITX_CONFIGURATION(
         N_("Tự viết hoa sau dấu kết câu (. ! ?)"), false};
     fcitx::Option<bool> emojiSuggestion{this, "EmojiSuggestion",
                                         N_("Gợi ý emoji khi gõ :từ"), false};
+    fcitx::Option<bool> ctrlShiftRedirect{
+        this, "CtrlShiftRedirect",
+        N_("Ctrl+Shift chuyển qua lại tiếng Việt và EN"), false};
     fcitx::Option<bool> phraseSuggestion{this, "PhraseSuggestion",
                                          N_("Gợi ý chữ tiếp theo"), false};
     fcitx::Option<bool> phraseLearning{this, "PhraseLearning",

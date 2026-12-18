@@ -191,6 +191,16 @@ foreach(ARECA_ICON_NAME
             RENAME "${ARECA_ICON_NAME}.svg")
 endforeach()
 
+# Bản gắn EN để khay báo đang ở chế độ Redirect.
+foreach(ARECA_ICON_NAME
+        fcitx-areca
+        areca
+        org.fcitx.Fcitx5.fcitx-areca)
+    install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/icons/hicolor/scalable/apps/fcitx-areca-en.svg"
+            DESTINATION "${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps"
+            RENAME "${ARECA_ICON_NAME}-en.svg")
+endforeach()
+
 # Icon riêng cho areca-settings — DE dùng tên này theo desktop file.
 set(ARECA_SETTINGS_ICON
     "${CMAKE_CURRENT_SOURCE_DIR}/icons/hicolor/scalable/apps/areca-settings.svg")
@@ -497,6 +507,14 @@ if(BUILD_TESTING)
     target_link_libraries(areca-emoji-suggestion-test PRIVATE
         Fcitx5::Core Fcitx5::Utils)
     add_test(NAME emoji-suggestion COMMAND areca-emoji-suggestion-test)
+
+    add_executable(areca-ctrl-shift-chord-test tests/ctrl_shift_chord_test.cpp)
+    target_compile_features(areca-ctrl-shift-chord-test PRIVATE cxx_std_20)
+    target_compile_options(areca-ctrl-shift-chord-test PRIVATE
+        -Wall -Wextra -Wpedantic -UNDEBUG)
+    target_include_directories(areca-ctrl-shift-chord-test PRIVATE src)
+    target_link_libraries(areca-ctrl-shift-chord-test PRIVATE Fcitx5::Utils)
+    add_test(NAME ctrl-shift-chord COMMAND areca-ctrl-shift-chord-test)
 
     add_executable(areca-phrase-suggestion-test
         tests/phrase_suggestion_test.cpp src/phrase_suggestion.cpp)

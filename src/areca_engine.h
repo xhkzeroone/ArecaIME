@@ -16,6 +16,7 @@
 #include "adaptive_wait.h"
 #include "areca_config.h"
 #include "bamboo_engine_adapter.h"
+#include "ctrl_shift_chord.h"
 #include "event_loop_post.h"
 #include "forward_backspace_backend.h"
 #include "input_scheduler.h"
@@ -82,6 +83,10 @@ private:
   PresentationMode effectivePresentationMode(fcitx::InputContext &inputContext);
   static const char *presentationModeName(PresentationMode mode);
   void switchPresentationMode(fcitx::InputContext &inputContext);
+  // Chuyển qua lại giữa chế độ gõ đang dùng và Redirect.
+  void toggleRedirectMode(fcitx::InputContext &inputContext);
+  void setPresentationMode(fcitx::InputContext &inputContext,
+                           PresentationMode next);
   SchedulerTiming timing(fcitx::InputContext &inputContext);
   bool debugEnabled() const { return config_.debug.value(); }
   RewriteBackendSelection
@@ -240,6 +245,7 @@ private:
   // Enter vừa gõ: không hiện lại gợi ý tới phím kế tiếp, kể cả khi chữ đang gõ
   // được commit sau Enter.
   bool phraseDismissedByEnter_ = false;
+  CtrlShiftChord ctrlShiftChord_;
   bool phraseSpaceChordUsed_ = false;
   bool replayingPhraseSpace_ = false;
   fcitx::Key phraseSpaceKey_;
