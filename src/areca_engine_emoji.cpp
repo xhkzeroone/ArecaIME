@@ -71,8 +71,6 @@ void ArecaEngine::hideEmojiSuggestions(fcitx::InputContext &inputContext) {
 
 void ArecaEngine::refreshEmojiSuggestions(fcitx::InputContext &inputContext) {
   if (!config_.emojiSuggestion.value() || isBackendSelecting(inputContext) ||
-      inputContext.capabilityFlags().testAny(
-          fcitx::CapabilityFlag::PasswordOrSensitive) ||
       effectivePresentationMode(inputContext) != PresentationMode::Rewrite) {
     hideEmojiSuggestions(inputContext);
     return;
