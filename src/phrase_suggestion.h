@@ -57,11 +57,18 @@ public:
   std::vector<PhraseMatch> match(std::string_view textBeforeCursor,
                                  std::size_t limit, int minPriority = 0) const;
 
+  // Chữ đang gõ dở là nhiều chữ không dấu viết liền, như "anhyeuem": tách
+  // thành các chữ có thật rồi thêm dấu theo cụm hay gặp nhất, ra "anh yêu em".
+  // Rỗng khi không tách được hay chữ đó vốn là một chữ.
+  std::vector<PhraseMatch> splitJoined(std::string_view textBeforeCursor) const;
+
 private:
   struct Entry {
     // Cụm giữ nguyên chữ hoa để gõ ra, và bản chữ thường để so.
     std::string text;
     std::string key;
+    // Bản không dấu của `key`, để tra cụm theo chữ viết liền không dấu.
+    std::string baseKey;
     std::size_t wordCount = 0;
     int priority = 0;
   };
@@ -76,6 +83,10 @@ private:
   // Chữ đầu của các cụm, bỏ dấu rồi xếp thứ tự, để tìm chữ đang gõ dở khi
   // chưa có chữ nào trước nó khớp.
   std::set<std::pair<std::string, std::string>> firstWordsByBase_;
+  // Mọi chữ không dấu có trong từ điển, kèm các cách viết có dấu và tổng độ
+  // ưu tiên của các cụm chứa nó, để tách chữ viết liền.
+  std::unordered_map<std::string, std::unordered_map<std::string, int>>
+      wordsByBase_;
 };
 
 // Chọn gợi ý tiếng Anh khi chúng khớp nhiều chữ đã gõ hơn gợi ý tiếng Việt,

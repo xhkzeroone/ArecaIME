@@ -536,6 +536,12 @@ dẫn kho dữ liệu:
 > the Eighth International Conference on Language Resources and Evaluation
 > (LREC'12), 2012.
 
+Thành ngữ, tục ngữ và câu nói thường ngày trong `data/phrase-idioms.tsv` gồm
+phần Areca tự soạn, phần chọn từ [VIVID](https://github.com/ReML-AI/VIVID)
+(giấy phép MIT) và phần chọn từ
+[danh sách thành ngữ Việt Nam trên Wikiquote](https://vi.wikiquote.org/wiki/Th%C3%A0nh_ng%E1%BB%AF_Vi%E1%BB%87t_Nam)
+(CC BY-SA 4.0).
+
 Xin cảm ơn các dự án bộ gõ tiếng Việt cho Fcitx5 đã cung cấp nhiều ý tưởng và
 nguồn tham khảo hữu ích trong quá trình phát triển Areca:
 
@@ -552,3 +558,7 @@ nguồn tham khảo hữu ích trong quá trình phát triển Areca:
   `data/phrase-suggestions-en.tsv`) được dựng từ
   [Leipzig Corpora Collection](https://wortschatz.uni-leipzig.de/en/download/vie)
   và tuân theo điều khoản sử dụng của kho dữ liệu này.
+- Dữ liệu thành ngữ, tục ngữ (`data/phrase-idioms.tsv`) là dữ liệu nhiều nguồn:
+  phần lấy từ Wikiquote tuân theo CC BY-SA 4.0, phần từ VIVID theo giấy phép
+  MIT, phần còn lại do Areca soạn. Chi tiết xem
+  [data/phrase-suggestions-sources.md](data/phrase-suggestions-sources.md).

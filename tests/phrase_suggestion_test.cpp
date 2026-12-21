@@ -201,6 +201,31 @@ void testLanguageChoice() {
          after[0].replaced == "th" && after[0].matchedWords == 1);
 }
 
+void testSplitJoined() {
+  std::istringstream data("anh yêu em\t30\n"
+                          "anh ấy\t50\n"
+                          "đi học\t40\n"
+                          "tôi đi\t10\n"
+                          "tôi là\t60\n");
+  areca::PhraseDictionary dict;
+  dict.load(data);
+  const auto joined = dict.splitJoined("nói anhyeuem");
+  assert(joined.size() == 1);
+  assert(joined[0].completion == "anh yêu em");
+  assert(joined[0].replaced == "anhyeuem");
+  // "tôi đi" + "học" và "tôi" + "đi học" cùng số mảnh: lấy cách có chữ và
+  // cụm hay gặp hơn.
+  assert(dict.splitJoined("toidihoc")[0].completion == "tôi đi học");
+  // Viết hoa chữ đầu như chữ đã gõ.
+  assert(dict.splitJoined("Anhyeuem")[0].completion == "Anh yêu em");
+  // Chữ vốn có thật, chữ không tách được, hay đã gõ xong thì không gợi ý.
+  assert(dict.splitJoined("anh").empty());
+  assert(dict.splitJoined("anhyeuemz").empty());
+  assert(dict.splitJoined("anhyeuem ").empty());
+  // Toàn chữ lẻ, không cụm nào khớp, thì không đoán dấu.
+  assert(dict.splitJoined("emanh").empty());
+}
+
 void testPackagedData() {
   areca::PhraseDictionary dict;
   assert(dict.loadFile(ARECA_SOURCE_PHRASE_DATA_PATH));
@@ -208,6 +233,12 @@ void testPackagedData() {
   assert(!dict.match("cảm ơn ", 5).empty());
   assert(!dict.match("Hôm nay bạn có ", 5).empty());
   assert(!dict.loadFile("/nonexistent/phrase-suggestions.tsv"));
+  const auto joined = dict.splitJoined("anhyeuem");
+  assert(!joined.empty() && joined[0].completion == "anh yêu em");
+  // Thành ngữ nạp thêm sau kho báo chí: gõ nửa đầu ra nửa sau.
+  assert(dict.loadFile(ARECA_SOURCE_PHRASE_IDIOM_DATA_PATH));
+  const auto proverb = dict.match("có công mài sắt ", 5);
+  assert(!proverb.empty() && proverb[0].completion == "có ngày nên kim");
 }
 
 void testPackagedEnglishData() {
@@ -242,6 +273,7 @@ int main() {
   testLearn();
   testMerge();
   testLanguageChoice();
+  testSplitJoined();
   testPackagedData();
   testPackagedEnglishData();
   std::cout << "Phrase suggestion tests passed\n";

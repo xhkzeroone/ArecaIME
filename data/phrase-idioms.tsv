@@ -1,0 +1,3374 @@
+# Cụm từ<TAB>độ ưu tiên: thành ngữ, tục ngữ, câu nói thường ngày và tên riêng
+# chọn tay. Nguồn và điều khoản xem data/phrase-suggestions-sources.md.
+cộng hòa xã hội chủ nghĩa Việt Nam	50
+cộng hoà xã hội chủ nghĩa Việt Nam	50
+độc lập tự do hạnh phúc	45
+thành phố Hồ Chí Minh	45
+thủ đô Hà Nội	40
+thành phố Hà Nội	35
+thành phố Đà Nẵng	35
+thành phố Hải Phòng	35
+thành phố Cần Thơ	35
+thành phố Huế	30
+thành phố Huế trực thuộc Trung ương	35
+Vịnh Hạ Long	45
+vườn quốc gia Cúc Phương	35
+vườn quốc gia Phong Nha Kẻ Bàng	40
+quần thể di tích Cố đô Huế	30
+phố cổ Hội An	40
+đồng bằng sông Cửu Long	45
+Tây Nguyên đại ngàn	25
+Biển Đông Việt Nam	35
+quần đảo Hoàng Sa	40
+quần đảo Trường Sa	40
+Sông Hồng Hà Nội	25
+Sông Cửu Long	35
+Sông Sài Gòn	25
+Núi Fansipan cao nhất	30
+đất nước Việt Nam ta	25
+Người Việt Nam chúng ta	25
+Tiếng Việt giàu đẹp	30
+Tiếng Việt của chúng ta	20
+mặt trận Tổ quốc Việt Nam	35
+Đảng Cộng sản Việt Nam	30
+quốc hội nước Cộng hòa xã hội chủ nghĩa Việt Nam	35
+chính phủ nước Cộng hòa xã hội chủ nghĩa Việt Nam	35
+ủy ban nhân dân thành phố	25
+ủy ban nhân dân tỉnh	25
+Trường Đại học Quốc gia	25
+đại học Bách khoa Hà Nội	30
+đại học Quốc gia Thành phố Hồ Chí Minh	30
+học viện Chính trị Quốc gia	25
+tổ chức Y tế Thế giới	35
+Liên Hợp Quốc Việt Nam	25
+hiệp hội các quốc gia Đông Nam Á	30
+tổ chức Giáo dục Khoa học và Văn hóa Liên Hợp Quốc	25
+ngân hàng Nhà nước Việt Nam	30
+tập đoàn Điện lực Việt Nam	25
+tổng công ty Đường sắt Việt Nam	25
+sân bay quốc tế Nội Bài	30
+sân bay quốc tế Tân Sơn Nhất	35
+nhà hát lớn Hà Nội	25
+bảo tàng Lịch sử Việt Nam	25
+thành nhà Hồ Thanh Hóa	25
+Đền Hùng Phú Thọ	30
+Chợ Bến Thành Sài Gòn	30
+Cầu Long Biên Hà Nội	25
+Cầu Rồng Đà Nẵng	25
+Thác Bản Giốc Cao Bằng	30
+Mũi Cà Mau Việt Nam	30
+rừng quốc gia U Minh	25
+nông nghiệp nông thôn Việt Nam	20
+khoa học công nghệ hiện đại	20
+văn hóa xã hội Việt Nam	20
+kinh tế thị trường định hướng xã hội chủ nghĩa	35
+an ninh quốc phòng toàn dân	20
+giáo dục đào tạo Việt Nam	20
+chăm sóc sức khỏe cộng đồng	20
+phòng chống thiên tai bão lũ	20
+phát triển bền vững đất nước	25
+hòa bình hợp tác và phát triển	25
+hòa bình độc lập tự do	25
+tình đoàn kết hữu nghị	20
+tình hữu nghị Việt Nam Lào	20
+tình hữu nghị Việt Nam Campuchia	20
+quan hệ Việt Nam Nhật Bản	20
+quan hệ Việt Nam Hàn Quốc	20
+quan hệ Việt Nam Trung Quốc	20
+quan hệ Việt Nam Hoa Kỳ	20
+Tỉnh Cao Bằng	30
+Tỉnh Điện Biên	30
+Tỉnh Hà Tĩnh	30
+Tỉnh Lai Châu	30
+Tỉnh Lạng Sơn	30
+Tỉnh Nghệ An	30
+Tỉnh Quảng Ninh	30
+Tỉnh Sơn La	30
+Tỉnh Thanh Hóa	30
+Tỉnh Tuyên Quang	30
+Tỉnh Lào Cai	30
+Tỉnh Thái Nguyên	30
+Tỉnh Bắc Ninh	30
+Tỉnh Phú Thọ	30
+Tỉnh Hưng Yên	30
+Tỉnh Ninh Bình	30
+Tỉnh Quảng Trị	30
+Tỉnh Quảng Ngãi	30
+Tỉnh Gia Lai	30
+Tỉnh Khánh Hòa	30
+Tỉnh Đắk Lắk	30
+Tỉnh Lâm Đồng	30
+Tỉnh Đồng Nai	30
+Tỉnh Tây Ninh	30
+Tỉnh Đồng Tháp	30
+Tỉnh Vĩnh Long	30
+Tỉnh An Giang	30
+Tỉnh Cà Mau	30
+cá voi xanh đại dương	30
+cá voi xanh Nam Cực	25
+cá heo mũi chai	30
+cá heo trắng Trung Quốc	25
+cá mập trắng lớn	30
+cá mập voi khổng lồ	25
+cá sấu nước mặn	25
+cá sấu Xiêm quý hiếm	25
+cá ngựa vằn biển	20
+cá hề Nemo nhỏ	20
+cá kiếm đại dương	20
+cá mặt trăng khổng lồ	20
+cá tra dầu khổng lồ	20
+cá basa sông Mekong	20
+cá chép vượt vũ môn	25
+voi châu Á hoang dã	30
+voi châu Phi khổng lồ	25
+hổ Đông Dương quý hiếm	30
+hổ Bengal hoang dã	25
+sư tử châu Phi hoang dã	25
+báo hoa mai săn mồi	25
+báo tuyết vùng núi	25
+gấu trúc lớn Trung Quốc	30
+gấu Bắc Cực trắng	25
+gấu ngựa châu Á	20
+khỉ đột núi rừng	25
+đười ươi Borneo hoang dã	20
+vượn cáo đuôi vòng	20
+chó sói xám Bắc Mỹ	25
+chó nhà trung thành	20
+mèo rừng châu Á	20
+mèo nhà lông ngắn	20
+thỏ trắng mắt đỏ	20
+chuột túi kangaroo đỏ	25
+ngựa vằn đồng cỏ	25
+hươu cao cổ châu Phi	25
+tê giác trắng phương Nam	25
+tê giác Java quý hiếm	25
+linh dương đầu bò	20
+rái cá vuốt bé	20
+rái cá biển California	20
+chồn hương Việt Nam	20
+chồn bay Sunda	20
+nhím đuôi dài	20
+dơi quạ khổng lồ	20
+chim đại bàng vàng	25
+chim công xanh Ấn Độ	25
+chim hồng hạc lớn	20
+chim cánh cụt hoàng đế	30
+chim cánh cụt châu Phi	20
+chim thiên đường lộng lẫy	20
+chim bói cá sông	20
+chim én báo xuân	20
+chim sơn ca đồng ruộng	20
+chim cú mèo đêm	20
+chim gõ kiến đầu đỏ	20
+chim sẻ đồng quê	20
+chim bồ câu trắng	20
+chim trĩ đỏ Việt Nam	20
+chim yến phụng nhiều màu	20
+ếch cây mắt đỏ	20
+ếch giun châu Á	20
+rùa biển xanh đại dương	25
+rùa Hồ Gươm Hà Nội	25
+trăn gấm Đông Nam Á	20
+thằn lằn bay Draco	20
+bướm phượng cánh chim	20
+ong mật chăm chỉ	20
+kiến lửa nhiệt đới	20
+ve sầu mùa hạ	20
+đom đóm lập lòe đêm	20
+cây tre Việt Nam	30
+cây lúa nước Việt Nam	25
+cây hoa sen Việt Nam	25
+cây cà phê Tây Nguyên	25
+cây chè Thái Nguyên	20
+cây dừa Bến Tre	20
+cây cao su Đông Nam Á	20
+cây xương rồng sa mạc	20
+cây phong lá đỏ	20
+cây bao báp châu Phi	20
+có công mài sắt có ngày nên kim	50
+có chí thì nên	45
+có thực mới vực được đạo	40
+có đi mới đến có học mới hay	35
+có làm thì mới có ăn	30
+có thờ có thiêng có kiêng có lành	40
+có mới nới cũ	35
+có tiền mua tiên cũng được	30
+có bột mới gột nên hồ	30
+có lửa mới có khói	30
+có qua có lại mới toại lòng nhau	35
+có cây mới có rừng	25
+có danh có vọng có người	20
+ăn quả nhớ kẻ trồng cây	50
+ăn cây nào rào cây ấy	40
+ăn vóc học hay	30
+ăn trông nồi ngồi trông hướng	40
+ăn chắc mặc bền	30
+ăn quả nhớ người trồng cây	35
+ăn không ngồi rồi	20
+ăn một bát cháo chạy ba quãng đồng	25
+ăn mặn nói ngay còn hơn ăn chay nói dối	25
+uống nước nhớ nguồn	50
+uống nước nhớ người đào giếng	35
+đi một ngày đàng học một sàng khôn	50
+đi với bụt mặc áo cà sa đi với ma mặc áo giấy	35
+đi hỏi già về nhà hỏi trẻ	35
+đi đâu mà vội mà vàng	25
+đi cho biết đó biết đây	30
+ở hiền gặp lành	45
+ở bầu thì tròn ở ống thì dài	35
+ở chọn nơi chơi chọn bạn	35
+ở nhà nhất mẹ nhì con	25
+ở có đức mặc sức mà ăn	30
+một con ngựa đau cả tàu bỏ cỏ	50
+một cây làm chẳng nên non ba cây chụm lại nên hòn núi cao	50
+một giọt máu đào hơn ao nước lã	45
+một mặt người bằng mười mặt của	35
+một miếng khi đói bằng một gói khi no	45
+một chữ cũng là thầy nửa chữ cũng là thầy	35
+một sự nhịn chín sự lành	35
+một nghề cho chín còn hơn chín nghề	35
+một lời nói dối sám hối bảy ngày	25
+một lần bất tín vạn lần bất tin	30
+nước chảy đá mòn	45
+nước đến chân mới nhảy	35
+nước đổ lá khoai	30
+nước trong quá thì không có cá	30
+nước mắt cá sấu	25
+lửa thử vàng gian nan thử sức	45
+lửa gần rơm lâu ngày cũng bén	35
+lửa cháy đổ thêm dầu	25
+gần mực thì đen gần đèn thì sáng	50
+gần nhà xa ngõ	25
+gần mặt cách lòng	30
+xa mặt cách lòng	35
+xa thơm gần thối	25
+lá lành đùm lá rách	50
+lá rụng về cội	40
+lá vàng còn ở trên cây lá xanh rụng xuống trời hay chăng trời	25
+chớ thấy sóng cả mà ngã tay chèo	45
+chớ thấy đỏ mà ngỡ chín	25
+chớ thấy người sang bắt quàng làm họ	25
+chim khôn kêu tiếng rảnh rang người khôn nói tiếng dịu dàng dễ nghe	40
+chim có tổ người có tông	35
+chim trời cá nước	25
+chim sa cá lặn	25
+trăm nghe không bằng một thấy	45
+trăm hay không bằng tay quen	40
+trăm bó đuốc cũng bắt được con ếch	30
+trăm trận trăm thắng	25
+trăm năm bia đá thì mòn ngàn năm bia miệng vẫn còn trơ trơ	35
+tốt gỗ hơn tốt nước sơn	45
+tốt danh hơn lành áo	35
+tốt đời đẹp đạo	25
+tốt mã rã đám	25
+khôn ngoan đối đáp người ngoài gà cùng một mẹ chớ hoài đá nhau	40
+khôn nhà dại chợ	30
+khôn ba năm dại một giờ	35
+khôn đâu đến trẻ khỏe đâu đến già	30
+khôn ngoan chẳng lọ thật thà	35
+thương người như thể thương thân	50
+thương nhau củ ấu cũng tròn ghét nhau quả bồ hòn cũng méo	45
+thương cho roi cho vọt ghét cho ngọt cho bùi	30
+thương người người lại thương ta ghét người người lại hóa ra ghét mình	30
+thương nhau mấy núi cũng trèo mấy sông cũng lội mấy đèo cũng qua	35
+thật thà là cha quỷ quái	35
+thật thà thường thua thiệt	25
+thẳng như ruột ngựa	25
+thẳng mực tàu đau lòng gỗ	25
+thua keo này bày keo khác	40
+thất bại là mẹ thành công	45
+thời gian là vàng	35
+thức khuya mới biết đêm dài ở lâu mới biết lòng người có nhân	30
+tiên học lễ hậu học văn	40
+tiên trách kỷ hậu trách nhân	35
+tiếng lành đồn xa tiếng dữ đồn xa	25
+tiền nào của nấy	35
+tiền trao cháo múc	35
+tiền mất tật mang	35
+tai vách mạch rừng	30
+tay làm hàm nhai tay quai miệng trễ	40
+tay trắng làm nên	25
+tấc đất tấc vàng	40
+tấc đất tấc vàng tấc người tấc của	25
+trâu buộc ghét trâu ăn	35
+trâu chậm uống nước đục	35
+trâu bò húc nhau ruồi muỗi chết	35
+trâu ta ăn cỏ đồng ta	25
+tre già măng mọc	40
+tre non dễ uốn	30
+đói cho sạch rách cho thơm	50
+đói ăn vụng túng làm càn	30
+đói thì đầu gối phải bò	30
+đói lòng ăn nửa trái sim uống lưng bát nước đi tìm người thương	25
+đói bụng thì đầu gối phải bò	25
+đầu xuôi đuôi lọt	35
+đầu voi đuôi chuột	35
+đầu tắt mặt tối	30
+đầu xuôi đuôi lọt việc gì cũng suôn sẻ	20
+đẽo cày giữa đường	40
+đèn nhà ai nấy rạng	35
+đèn nào cũng có dầu ấy	20
+đất lành chim đậu	45
+đất có thổ công sông có hà bá	35
+đất khách quê người	25
+đánh kẻ chạy đi không ai đánh người chạy lại	35
+đánh chó phải ngó chủ nhà	25
+đánh trống bỏ dùi	30
+đời cha ăn mặn đời con khát nước	40
+đời người có một gang tay ai hay ngủ ngày còn được nửa gang	30
+đường dài mới biết ngựa hay	40
+đường đi khó không khó vì ngăn sông cách núi mà khó vì lòng người ngại núi e sông	25
+người tính không bằng trời tính	40
+người đẹp vì lụa lúa tốt vì phân	35
+người sống đống vàng	35
+người khôn của khó	25
+người ta là hoa đất	30
+người dưng có ngãi ta đãi người dưng anh em không ngãi ta đừng anh em	25
+người có lúc vinh lúc nhục nước có lúc đục lúc trong	25
+ngày lành tháng tốt	30
+ngày tháng mười chưa cười đã tối	30
+ngày vui ngắn chẳng tày gang	25
+non xanh nước biếc	30
+non sông gấm vóc	35
+non cao cũng có đường trèo	25
+nói có sách mách có chứng	45
+nói lời phải giữ lấy lời đừng như con bướm đậu rồi lại bay	40
+nói trước bước không qua	35
+nói ngọt lọt đến xương	35
+nói một đằng làm một nẻo	30
+nói phải củ cải cũng nghe	25
+nói dối như cuội	25
+nói gần nói xa chẳng qua nói thật	30
+mất bò mới lo làm chuồng	40
+mất lòng trước được lòng sau	35
+mất cả chì lẫn chài	30
+mưa dầm thấm lâu	40
+mưa tháng bảy gãy cành trám nắng tháng tám rám trái bưởi	25
+mưa thuận gió hòa	35
+mưa to gió lớn	25
+mèo khen mèo dài đuôi	40
+mèo mả gà đồng	30
+mèo nhỏ bắt chuột con	25
+mèo nào cũng là mèo	20
+mèo tha miếng thịt xôn xao cả làng	25
+mèo già hóa cáo	35
+may hơn khôn	25
+máu chảy ruột mềm	40
+máu loãng hơn nước lã	30
+lời nói gói vàng	45
+lời nói chẳng mất tiền mua lựa lời mà nói cho vừa lòng nhau	50
+lời chào cao hơn mâm cỗ	40
+lời thật mất lòng	35
+lời nói đi đôi với việc làm	35
+lắm mối tối nằm không	35
+lắm thầy thối ma nhiều cha con khó lấy chồng	20
+lắm thóc nhọc xay	25
+làm phúc phải tội	25
+làm ơn mắc oán	35
+làm khi lành để dành khi đau	35
+làm ngày không đủ tranh thủ làm đêm	30
+làm việc có đầu có đuôi	25
+lên thác xuống ghềnh	30
+lên voi xuống chó	30
+lấy vợ xem tông lấy chồng xem giống	35
+lấy độc trị độc	30
+lấy ngắn nuôi dài	30
+lấy vải thưa che mắt thánh	30
+lợn lành chữa thành lợn què	25
+lợn cưới áo mới	30
+không thầy đố mày làm nên	50
+không có lửa làm sao có khói	35
+không vào hang cọp sao bắt được cọp con	40
+không ai giàu ba họ không ai khó ba đời	40
+không biết thì dựa cột mà nghe	35
+không có gì quý hơn độc lập tự do	35
+khéo ăn thì no khéo co thì ấm	40
+khéo tay hay làm	30
+khéo ăn nói sẽ có được thiên hạ	25
+khó người khó ta	25
+khó bó cái khôn	30
+khác máu tanh lòng	30
+kính trên nhường dưới	35
+kính già yêu trẻ	35
+kiến tha lâu cũng đầy tổ	45
+kiến bò miệng chén	25
+kẻ tám lạng người nửa cân	30
+kẻ cắp gặp bà già	30
+kẻ ăn không hết người lần chẳng ra	25
+khi yêu củ ấu cũng tròn khi ghét quả bồ hòn cũng méo	35
+khi nên trời cũng chiều người	25
+khi vui muốn khóc buồn tênh lại cười	20
+gieo gió gặt bão	45
+gieo nhân nào gặt quả nấy	45
+gừng càng già càng cay	40
+giận cá chém thớt	30
+giấy rách phải giữ lấy lề	40
+giàu vì bạn sang vì vợ	35
+giàu đổi bạn sang đổi vợ	25
+giàu nứt đố đổ vách	25
+giặc đến nhà đàn bà cũng đánh	40
+gan vàng dạ sắt	30
+góp gió thành bão	30
+góp công góp sức xây dựng quê hương	20
+gạn đục khơi trong	30
+gạo chợ nước sông	25
+gà cùng một mẹ chớ hoài đá nhau	35
+gà què ăn quẩn cối xay	30
+gà trống nuôi con	25
+gái có công chồng chẳng phụ	25
+gái thương chồng đương đông buổi chợ trai thương vợ nắng quái chiều hôm	25
+em ngã chị nâng	40
+em thuận anh hòa là nhà có phúc	30
+ếch ngồi đáy giếng	40
+ếch chết tại miệng	30
+ếch tháng mười người tháng giêng	25
+ếch kêu uôm uôm ao chuôm đầy nước	25
+đừng thấy người sang bắt quàng làm họ	25
+đừng trông mặt mà bắt hình dong	40
+đừng ham nhà ngói ba tòa ham vì một nỗi mẹ cha hiền lành	25
+đừng như con bướm đậu rồi lại bay	20
+được voi đòi tiên	35
+được mùa chớ phụ ngô khoai đến khi thất bát lấy ai bạn cùng	30
+được làm vua thua làm giặc	30
+được ăn cả ngã về không	35
+được lòng ta xót xa lòng người	25
+đẹp nết hơn đẹp người	35
+đẹp như tiên	20
+đêm tháng năm chưa nằm đã sáng ngày tháng mười chưa cười đã tối	30
+đêm nằm năm ở	20
+đá mòn nhưng dạ chẳng mòn tình dân nghĩa nước một lòng sắt son	30
+đá ném ao bèo	25
+đá thử vàng vàng thử lửa	30
+đánh rắn động cỏ	35
+đánh trống ghi tên	25
+đàn gảy tai trâu	40
+đàn ông xây nhà đàn bà xây tổ ấm	35
+đàn ông miệng rộng thì sang đàn bà miệng rộng tan hoang cửa nhà	20
+đã nghèo còn mắc cái eo	30
+đã sinh ra kiếp ở đời trai thời trung hiếu đôi vai cho tròn	25
+đã thương thì thương cho chắc đã trục trặc thì trục trặc cho luôn	20
+đã quyết thì hành đã đánh thì thắng	25
+đã có chí thì nên	30
+đã chót thì phải trét	30
+đã biết thì thưa thốt chưa biết thì dựa cột mà nghe	40
+đầu năm mua muối cuối năm mua vôi	30
+đầu cua tai nheo	25
+đầu đội trời chân đạp đất	30
+đầu bạc răng long	30
+đầu chày đít thớt	20
+đạo nào cũng có đường tu	20
+đại đoàn kết toàn dân tộc	25
+an cư lạc nghiệp	35
+bầu ơi thương lấy bí cùng tuy rằng khác giống nhưng chung một giàn	50
+bán anh em xa mua láng giềng gần	45
+bán mặt cho đất bán lưng cho trời	35
+bắt cá hai tay	30
+bắt phong trần phải phong trần cho thanh cao mới được phần thanh cao	25
+bệnh từ miệng vào họa từ miệng ra	40
+bên trọng bên khinh	25
+bền người bền của	25
+bút sa gà chết	35
+bụt chùa nhà không thiêng	30
+bụng làm dạ chịu	30
+bụng đói đầu gối phải bò	30
+bụng bảo dạ	20
+bảy nổi ba chìm	35
+bão táp mưa sa	25
+bới lông tìm vết	30
+bóng câu qua cửa sổ	25
+bóng chim tăm cá	25
+bới bèo ra bọ	25
+bao giờ cho đến tháng mười	20
+bao giờ dân nổi can qua con vua thất thế lại ra quét chùa	20
+bạn bè là nghĩa tương tri	25
+bạn cũ bạn mới	20
+bạn vàng bạn bạc	20
+buôn có bạn bán có phường	40
+buôn tàu bán bè không bằng ăn dè hà tiện	30
+buôn may bán đắt	30
+buồn ngủ gặp chiếu manh	35
+buồn như chó cắn	20
+buồn tình cha chả buồn tình	20
+bao giờ cho đến ngày xưa	20
+bao giờ cây cải làm đình gỗ lim làm ghém thì mình lấy ta	20
+bao giờ cho chuối có cành cho sung có nụ cho hành có hoa	20
+bao giờ cho cá bò lên cây	20
+bao giờ cho đến tháng ba hoa gạo rụng xuống bà già cất chăn	20
+bao giờ Ngàn Hống hết cây sông Rum hết nước họ này hết quan	20
+bao giờ lúa chín đầy đồng cho quê em gặt cho lòng anh vui	20
+bao giờ cho đến bao giờ	20
+bao giờ cho đến mùa đông thiếp đi lấy chồng chàng ở vậy không	20
+bao giờ cho đến tháng tư ếch cắn cổ rắn tha ra ngoài đồng	20
+ăn không nói có	45
+ngựa quen đường cũ	45
+đèn nhà ai nấy sáng	35
+vua chúa cũng chỉ sướng đến thế là cùng	35
+lời ăn tiếng nói	45
+vào ba ra bảy	35
+ai làm nấy chịu	30
+ăn cướp còn la làng	35
+ăn nhờ ở đậu	30
+ăn cháo đá bát	40
+ăn cây táo rào cây sung	35
+ăn tục nói phét	35
+ăn xổi ở thì	30
+ăn cơm nhà vác tù và hàng tổng	35
+ăn một miếng trả một miếng	30
+ăn no vác nặng	25
+ăn ngay nói thật	40
+ăn ngay nói thẳng	35
+ăn nói có đầu có đuôi	35
+ăn nói nhỏ nhẹ	30
+ăn nói vô duyên	30
+ăn nói hàm hồ	30
+ăn nói cộc lốc	30
+ăn nói trước sau	25
+ăn không nên đọi nói không nên lời	30
+ăn vụng không biết chùi mép	35
+ba mặt một lời	30
+ba đầu sáu tay	30
+ba chìm bảy nổi	35
+biết đâu ma ăn cỗ	30
+biết người biết ta trăm trận trăm thắng	40
+bỏ bóng đá người	30
+cái nết đánh chết cái đẹp	40
+cá trê chui ống	25
+cạp đất mà ăn	30
+chạy trời không khỏi nắng	40
+chân ướt chân ráo	35
+chân đất mắt toét	30
+chuyện bé xé ra to	40
+con sâu làm rầu nồi canh	40
+cười không nhặt được mồm	30
+dễ như ăn cháo	35
+đánh lận con đen	35
+đâm lao phải theo lao	35
+đứng núi này trông núi nọ	40
+gà chết vì tiếng gáy	30
+gạo đã thành cơm	35
+giang sơn dễ đổi bản tính khó dời	40
+giặc bên Ngô không bằng bà cô bên chồng	35
+gương tày liếp	30
+kén cá chọn canh	35
+khôn sống mống chết	30
+lạ trước quen sau	30
+lanh chanh như hành không muối	30
+lòng người dạ thú	35
+lọt sàng xuống nia	30
+lợn nhà gà chợ	25
+miệng nam mô bụng một bồ dao găm	45
+miệng ăn núi lở	35
+miệng nói tay làm	35
+miệng nhà quan có gang có thép	25
+mỗi người một nết	25
+nói như rồng leo làm như mèo mửa	45
+nói như đinh đóng cột	35
+nói toạc móng heo	35
+nói bóng nói gió	35
+nói trước quên sau	30
+nói không thành câu	25
+không nói nên lời	30
+nói năng lỗ mãng	30
+nói năng mất lòng	30
+nói năng nhỏ nhẹ	30
+nói năng trước sau	25
+nói năng có duyên	25
+lời nói gió bay	40
+chim khôn thử tiếng người ngoan thử lời	30
+chơi thì chơi cho tới	20
+chuyện đâu còn có đó	35
+chuyện trong nhà chưa rõ ngoài ngõ đã tường	35
+có đầu có đuôi	25
+có trước có sau	35
+của đâu mà dễ ăn không	25
+đi đến nơi về đến chốn	35
+đi guốc trong bụng	40
+đèn nhà ai nhà nấy rạng	30
+đúng người đúng việc	20
+há miệng mắc quai	35
+học ăn học nói học gói học mở	45
+im như thóc	30
+im thin thít như thịt nấu đông	30
+khéo ăn khéo nói có được thiên hạ	30
+làm trước quên sau	25
+làm đâu chắc đấy	25
+làm thì láo báo cáo thì hay	25
+mạnh vì gạo bạo vì tiền	35
+nắng chóng trưa mưa chóng tối	25
+nắng tốt dưa mưa tốt lúa	25
+ném đá giấu tay	35
+ngậm đắng nuốt cay	30
+ngậm máu phun người	35
+ngựa non háu đá	30
+người sống hơn đống vàng	35
+nhà sạch thì mát bát sạch ngon cơm	35
+nhất cử lưỡng tiện	25
+nhất bên trọng nhất bên khinh	25
+nói đi đôi với làm	35
+nói lời phải giữ lấy lời	35
+nước đổ đầu vịt	30
+phép vua thua lệ làng	35
+ra vào có phép	25
+sáng nắng chiều mưa	30
+sống chết có số	25
+tham thì thâm	40
+tránh vỏ dưa gặp vỏ dừa	40
+trên trời dưới đất	25
+trước sau như một	35
+vui như Tết	30
+vắng như chùa Bà Đanh	35
+vào sinh ra tử	30
+vạch áo cho người xem lưng	40
+việc nhà thì nhác việc chú bác thì siêng	30
+xấu hay làm tốt dốt hay nói chữ	30
+yêu cho roi cho vọt ghét cho ngọt cho bùi	30
+cơm nhà áo vợ	35
+cơm ngon canh ngọt	35
+rau nào sâu nấy	30
+cơm sôi nhỏ lửa	25
+ăn bữa nay lo bữa mai	30
+ăn sáng đầy đủ năng lượng	25
+mâm cao cỗ đầy	30
+một nắng hai sương	35
+bữa cơm gia đình	40
+bữa cơm sum họp	35
+chén chú chén anh	30
+no cơm ấm cật	30
+khách đến nhà không trà thì rượu	25
+của ngon vật lạ	30
+thức khuya dậy sớm	30
+nhà cao cửa rộng	30
+nhà cửa gọn gàng sạch sẽ	30
+trong ấm ngoài êm	35
+gia đình hòa thuận êm ấm	40
+anh em thuận hòa	35
+con cháu đầy nhà	30
+cha mẹ sinh con trời sinh tính	35
+công cha như núi Thái Sơn	45
+nghĩa mẹ như nước trong nguồn chảy ra	45
+con hơn cha là nhà có phúc	35
+con cái khỏe mạnh ngoan ngoãn	35
+vợ chồng đồng lòng tát biển Đông cũng cạn	40
+một mái nhà chung	30
+tối lửa tắt đèn có nhau	40
+đầu xuôi việc thuận	30
+học thầy không tày học bạn	40
+học đi đôi với hành	40
+học tài thi phận	35
+văn ôn võ luyện	35
+chăm chỉ cần cù chịu khó	35
+làm việc có kế hoạch	30
+làm hết sức chơi hết mình	30
+nói được làm được	35
+việc hôm nay chớ để ngày mai	35
+một nghề cho chín	30
+tích tiểu thành đại	35
+siêng làm thì có siêng học thì hay	30
+học hỏi không ngừng	30
+làm ra làm chơi ra chơi	25
+thượng lộ bình an	40
+đi xa về gần	30
+đường đi lối lại	25
+đường rộng thênh thang	25
+đi một về hai	25
+lên xe xuống ngựa	25
+qua sông lụy đò	30
+gặp nhau tay bắt mặt mừng	35
+tứ hải giai huynh đệ	30
+láng giềng tối lửa tắt đèn có nhau	40
+ở sao cho vừa lòng người	30
+kết bạn bốn phương	30
+một câu nhịn chín câu lành	40
+trời quang mây tạnh	35
+mây đen kéo đến	25
+nắng như đổ lửa	35
+mưa như trút nước	35
+gió chiều nào theo chiều ấy	35
+gió dập sóng dồi	30
+nước non hữu tình	30
+rừng vàng biển bạc	40
+chim bay cá lặn	25
+cây cao bóng cả	30
+sau cơn mưa trời lại sáng	40
+khỏe như vâm	30
+khỏe mạnh bình an	35
+có sức khỏe là có tất cả	40
+ăn ngon ngủ yên	35
+ăn được ngủ được là tiên	40
+đau đầu chóng mặt	25
+mệt nhoài rã rời	25
+lo ngay ngáy trong lòng	25
+vui vẻ yêu đời	30
+buồn vui lẫn lộn	30
+cười ra nước mắt	35
+khóc dở mếu dở	35
+tâm an vạn sự an	35
+giữ gìn sức khỏe nhé	35
+bệnh nhẹ mau khỏi	30
+thuận mua vừa bán	40
+mua may bán đắt	35
+đắt xắt ra miếng	35
+đồng tiền đi liền khúc ruột	40
+liệu cơm gắp mắm	40
+khéo co thì ấm	35
+tằn tiện dành dụm	30
+của ít lòng nhiều	35
+mua rẻ bán đắt	30
+lời ăn lỗ chịu	25
+làm ăn phát đạt	35
+buôn bán thuận lợi	35
+nhanh như sóc	30
+chậm như rùa	30
+khỏe như trâu	35
+hiền như bụt	30
+dữ như cọp	30
+khôn như cáo	30
+nước đổ lá môn	30
+chó cậy gần nhà	35
+chó treo mèo đậy	35
+cá lớn nuốt cá bé	35
+cá không ăn muối cá ươn	40
+cây ngay không sợ chết đứng	40
+cây có cội nước có nguồn	40
+nói vậy mà không phải vậy	30
+nói đi nói lại	25
+nói có đầu có đuôi	35
+nói gần nói xa	30
+nói qua nói lại	25
+nói nhỏ thôi hàng xóm nghe thấy	25
+biết vậy đã không làm	25
+thôi thì tới đâu hay tới đó	30
+được ngày nào hay ngày ấy	30
+chuyện thường ngày ở huyện	35
+không có gì là không thể	35
+đầu đuôi câu chuyện	25
+chuyện dài nói ngắn	25
+tùy cơ ứng biến	35
+kết nối mạng internet	30
+mất kết nối mạng rồi	30
+gửi tin nhắn cho mình	30
+gọi điện lại sau nhé	30
+chụp ảnh lưu niệm nhé	25
+đăng bài lên mạng xã hội	25
+xem điện thoại một chút	25
+sạc pin điện thoại giúp mình	30
+máy tính đang chạy chậm	30
+lưu lại thành bản nháp	25
+tìm kiếm trên mạng internet	25
+đường truyền mạng không ổn định	30
+cuộc gọi nhỡ từ bạn	25
+thông báo mới vừa gửi đến	25
+tài khoản chưa đăng nhập	25
+ra chợ mua ít rau	30
+đi siêu thị cuối tuần	30
+danh sách đồ cần mua	25
+mua thêm một ít sữa	25
+quên mang theo ví tiền	30
+thanh toán bằng tiền mặt	30
+thanh toán qua điện thoại	30
+gói hàng giao tận nhà	30
+đơn hàng đang được giao	25
+đổi trả trong bảy ngày	25
+mặc cả một chút nhé	25
+hết hàng mất rồi bạn	25
+giá cả phải chăng	30
+mua vừa đủ dùng thôi	25
+nhớ lấy hóa đơn nhé	25
+bạn bè lâu ngày gặp lại	35
+tình bạn quý hơn vàng	40
+bạn tốt lúc khó khăn	40
+có phúc cùng hưởng có họa cùng chia	40
+thêm bạn bớt thù	40
+chọn bạn mà chơi	40
+bạn thân từ thuở nhỏ	30
+giữ liên lạc thường xuyên nhé	25
+hẹn gặp lại hôm nào	25
+chuyện trò rôm rả cả buổi	25
+mỗi người một tính cách	25
+sống chan hòa với mọi người	35
+đối xử chân thành với nhau	35
+giúp nhau lúc hoạn nạn	40
+sáng đi tối về	30
+tan tầm đường đông nghẹt	30
+kẹt xe giữa giờ cao điểm	30
+phố xá lên đèn	25
+hàng xóm láng giềng thân thiện	30
+chung cư có thang máy	25
+gửi xe dưới tầng hầm	25
+rác đem ra đúng giờ	25
+mất điện cả khu phố	30
+nước sinh hoạt bị cúp	30
+tiếng xe ngoài đường	25
+quán quen đầu ngõ	25
+ra đầu ngõ mua đồ	25
+đi bộ quanh khu nhà	25
+cuối tuần dọn dẹp nhà cửa	30
+đồng xanh lúa tốt	30
+lúa chín vàng ngoài đồng	30
+cày sâu cuốc bẫm	35
+mưa nắng thuận mùa	30
+trâu ra đồng cày ruộng	25
+gặt lúa chạy mưa	25
+vườn rau sau nhà	25
+ao cá trước sân	25
+quê hương yên bình	30
+làng trên xóm dưới	30
+tình làng nghĩa xóm	40
+chăn nuôi trồng trọt	25
+được mùa được giá	35
+vui vẻ cả ngày hôm nay	25
+trong lòng thấy nhẹ nhõm	25
+buồn một chút rồi thôi	25
+bình tĩnh giải quyết vấn đề	30
+nóng giận mất khôn	40
+giận quá mất khôn	40
+cả giận mất khôn	40
+nghĩ trước nghĩ sau	30
+cân nhắc thiệt hơn	30
+nói lời dễ nghe	30
+ăn nói thật thà chất phác	30
+giữ lời hứa với nhau	35
+xin lỗi vì đến muộn	25
+cảm ơn đã giúp đỡ	30
+không sao đâu đừng lo	25
+tết đến xuân về	40
+chúc mừng năm mới	45
+vạn sự như ý	40
+an khang thịnh vượng	40
+sức khỏe dồi dào	35
+phát tài phát lộc	40
+sum vầy bên gia đình	35
+đoàn viên ngày Tết	35
+mừng tuổi đầu năm mới	30
+lì xì lấy may đầu năm	30
+cỗ bàn ngày giỗ	25
+đám cưới vui cả xóm	25
+sinh nhật vui vẻ nhé	30
+tiệc tùng gặp mặt bạn bè	25
+chúc hai bạn trăm năm hạnh phúc	35
+con nhà người ta học giỏi lắm	40
+ngày xưa bằng tuổi con mẹ đã biết làm hết rồi	30
+ngày xưa bằng tuổi con bố đã đi làm rồi	30
+mẹ nói có sai đâu	35
+mẹ nói rồi mà không nghe	35
+nói mãi mà vẫn không nhớ	30
+mẹ không nhắc lần thứ hai đâu	30
+đừng để mẹ phải nhắc	30
+có mỗi việc học cũng không xong	30
+học bài xong chưa con	35
+đi học về nhớ ăn cơm	30
+ăn nhanh còn đi học	30
+ăn thêm bát nữa đi con	35
+không ăn thì đói ráng chịu	30
+ăn đi cho chóng lớn	30
+lớn rồi tự lo đi con	30
+con với cái thế đấy	30
+cái gì cũng đến tay mẹ	30
+làm như mẹ rảnh lắm ấy	30
+mẹ có phải người giúp việc đâu	30
+nhà này có nóc nhé con	35
+tiền không phải lá mít đâu	35
+tiền đâu mà lắm thế con	30
+mới sáng ra đã xin tiền	30
+đi đâu giờ này mới về	35
+đi chơi nhớ đúng giờ về	30
+mẹ chờ cửa mãi đây	30
+ra đường nhớ nhìn trước ngó sau	30
+đừng có đi tối về khuya	30
+trời lạnh nhớ mặc thêm áo	30
+mặc thêm áo vào kẻo lạnh	30
+đã bảo mang ô đi rồi	30
+đi đứng cẩn thận nghe chưa	30
+có thế cũng hỏi mẹ	30
+cái này mà cũng không biết	30
+khôn đâu chưa thấy chỉ thấy lì	30
+nói một câu cãi một câu	30
+cấm có cãi mẹ nhé	30
+mẹ nói nhẹ nhàng thôi đấy	30
+chờ đấy rồi biết tay mẹ	30
+liệu hồn mà học hành tử tế	30
+học hành cho tử tế vào	30
+đừng có học trước quên sau	30
+sướng quá hóa hư đấy con	30
+bây giờ sướng hơn ngày xưa nhiều	30
+ngày xưa làm gì có điện thoại	30
+suốt ngày chỉ biết ôm điện thoại	35
+cất điện thoại đi rồi ăn cơm	35
+ngồi ngay ngắn vào mà ăn	30
+về nhà là có cơm ăn ngay	25
+có đói mới biết quý cơm	30
+không ai thương con bằng mẹ đâu	35
+mẹ làm tất cả cũng vì con	30
+lớn rồi mà còn để mẹ lo	30
+bao giờ mới chịu lớn đây con	30
+chú nói thế thôi đừng có tin	25
+lớn lên rồi sẽ biết	30
+ngày xưa chú cũng nghịch như con	30
+cô nói thật chứ không đùa đâu	25
+bố mẹ nói thì cứ để đấy	25
+hỏi bài thì bảo biết rồi	25
+đến lúc kiểm tra lại quên hết	30
+miệng thì bảo con biết rồi	25
+bảo dọn phòng mãi không xong	30
+phòng con mà như bãi chiến trường	35
+quần áo thay ra nhớ bỏ vào giỏ	25
+dép để ngay ngắn vào con	25
+tắm nhanh lên nước nóng sắp hết	25
+rửa bát xong rồi hãy đi chơi	25
+đi ngủ sớm mai còn đi học	30
+sáng gọi mãi vẫn chưa dậy	30
+gọi lần thứ năm mới chịu dậy	30
+chào anh chị buổi sáng	30
+hôm nay mình có cuộc họp	35
+mình xin phép bắt đầu nhé	35
+mọi người nghe rõ không ạ	30
+anh chị xem giúp em	35
+nhờ bạn kiểm tra giúp mình	35
+bạn gửi lại giúp mình nhé	35
+mình gửi bạn tài liệu nhé	35
+mình đã gửi qua email	35
+bạn kiểm tra hộp thư nhé	30
+mình vừa gửi bản cập nhật	30
+mình xin gửi lại file	30
+bạn nhận được email chưa	30
+mình sẽ phản hồi sớm	35
+mình sẽ trả lời trong hôm nay	35
+cho mình xin thêm thông tin	35
+mình cần thêm một chút thời gian	35
+mình đang xử lý việc này	35
+mình đang kiểm tra lại	35
+mình sẽ cập nhật tiến độ	40
+công việc đang đi đúng kế hoạch	35
+phần này đã hoàn thành rồi	35
+phần này vẫn đang xử lý	35
+mình đã hoàn tất phần việc	35
+mình sẽ gửi trước cuối ngày	35
+mình gửi trước giờ nghỉ trưa	30
+mình cần trao đổi thêm	30
+mình xin phép hỏi thêm	30
+cho mình hỏi một chút	35
+mình có một câu hỏi	30
+bạn giải thích thêm giúp mình	30
+ý bạn ở đây là gì	25
+mình hiểu ý bạn rồi	35
+mình đồng ý với đề xuất này	35
+mình xin góp thêm một ý	30
+theo mình thì nên như vậy	30
+mình nghĩ chúng ta nên trao đổi	30
+chúng ta cùng xem lại nhé	35
+mình thống nhất phương án này	35
+mình xin phép bổ sung thêm	30
+để mình kiểm tra lại đã	35
+để mình xác nhận lại thông tin	35
+mình sẽ kiểm tra và phản hồi	35
+có gì mình báo lại nhé	30
+mình sẽ báo lại sau cuộc họp	30
+bạn cho mình xin ý kiến	35
+mọi người có ý kiến gì không	35
+anh chị có góp ý gì thêm	30
+mình xin ghi nhận góp ý	30
+cảm ơn bạn đã góp ý	35
+cảm ơn mọi người đã tham gia	35
+cảm ơn anh chị đã hỗ trợ	40
+cảm ơn bạn đã phản hồi	35
+xin lỗi vì phản hồi muộn	35
+xin lỗi mình đến hơi muộn	30
+xin lỗi vì đã làm phiền	30
+mong bạn thông cảm giúp mình	30
+phiền bạn hỗ trợ việc này	35
+bạn giúp mình việc này nhé	35
+nhờ anh chị hỗ trợ thêm	35
+bạn có thể hỗ trợ mình không	35
+mình có thể giúp gì không	30
+bạn cần mình hỗ trợ gì	30
+mình sẽ phối hợp cùng bạn	35
+mình phối hợp với bộ phận liên quan	30
+mình sẽ liên hệ bộ phận đó	30
+mình chuyển bạn phụ trách nhé	30
+việc này thuộc bộ phận nào	25
+mình cần xác nhận với quản lý	30
+mình sẽ hỏi ý kiến quản lý	30
+mình xin phép báo cáo nhanh	35
+mình xin cập nhật tình hình	35
+tình hình hiện tại như sau	30
+mình xin báo cáo tiến độ	35
+việc này có phát sinh vấn đề	30
+mình đang gặp một chút vướng mắc	30
+có vấn đề cần trao đổi thêm	30
+mình đã xử lý xong vấn đề	30
+mình sẽ tìm hướng giải quyết	35
+chúng ta cần chốt việc này	35
+mình xin chốt lại nội dung	35
+để mình tổng hợp lại nhé	30
+mình gửi biên bản cuộc họp	35
+mình đã ghi nhận nội dung	30
+mình xin nhắc lại thời hạn	30
+hạn chót là cuối tuần này	30
+mình sẽ hoàn thành đúng hạn	35
+xin vui lòng phản hồi trước thứ Sáu	30
+bạn sắp xếp thời gian giúp mình	30
+mình đặt lịch họp chiều nay	30
+mình xin dời lịch cuộc họp	30
+cuộc họp bắt đầu lúc mấy giờ	30
+mình tham gia họp trực tuyến	30
+mình đang vào cuộc họp	30
+mình xin phép chia sẻ màn hình	30
+bạn bật micro giúp mình nhé	25
+mình nghe hơi nhỏ tiếng	25
+mình bị mất kết nối một chút	25
+mình xin phép rời cuộc họp	30
+mình sẽ tham gia sau ít phút	25
+mình đang bận cuộc họp khác	30
+mình có thể trao đổi sau không	30
+mình xin phép nghỉ phép ngày mai	30
+hôm nay mình làm việc từ xa	30
+chúc mọi người một ngày làm việc tốt	30
+chúc anh chị buổi chiều vui vẻ	30
+mình xin phép kết thúc ở đây	30
+gặp em anh thấy vui hơn	30
+hôm nay em đẹp quá	35
+nụ cười của em thật đẹp	35
+nói chuyện với em rất vui	35
+anh thích cách em cười	35
+em có người yêu chưa	35
+cho anh làm quen nhé	35
+mình làm quen được không	35
+anh xin số điện thoại nhé	30
+cho mình xin liên lạc nhé	30
+em có rảnh cuối tuần này không	30
+cuối tuần mình đi cà phê nhé	35
+tối nay mình đi ăn nhé	35
+anh mời em một ly cà phê	35
+đi dạo với anh nhé	35
+mình đi xem phim nhé	35
+anh đưa em về nhé	30
+em về đến nhà chưa	35
+về nhà nhớ nhắn anh nhé	35
+anh đang nhớ em đấy	40
+em có nhớ anh không	35
+nhớ em nhiều lắm đó	35
+anh nhớ nụ cười của em	35
+nói chuyện với em quên cả giờ	35
+gặp em là ngày vui rồi	35
+có em ngày nào cũng vui	35
+ở cạnh em thấy bình yên	35
+ở bên em anh thấy vui	35
+em làm ngày anh đẹp hơn	35
+em khiến anh vui cả ngày	35
+anh thích ở cạnh em	35
+anh muốn gặp em mỗi ngày	35
+anh muốn tìm hiểu về em	35
+mình tìm hiểu nhau nhé	35
+cho anh cơ hội nhé	35
+em cho anh cơ hội nhé	35
+anh có thể tán em không	30
+anh nói thật lòng đó	35
+anh không nói đùa đâu	30
+anh chỉ muốn làm em vui	30
+anh sẽ luôn ở bên em	35
+có anh ở đây rồi	35
+anh luôn lắng nghe em	35
+em cứ kể anh nghe nhé	30
+có chuyện gì cứ nói anh	30
+anh sẽ bên em lúc khó khăn	35
+mình cùng nhau cố gắng nhé	35
+mình nắm tay nhau nhé	35
+cho anh nắm tay em nhé	35
+em làm bạn gái anh nhé	35
+làm người yêu anh nhé	35
+anh muốn ở bên em	35
+mình ở bên nhau nhé	35
+mình yêu nhau nhé em	35
+anh thương em nhiều lắm	40
+em là điều tuyệt vời nhất	35
+em là người đặc biệt	35
+em là ngoại lệ của anh	35
+anh thích em mất rồi	40
+anh lỡ thích em rồi	35
+tim anh đập nhanh quá	30
+tim anh lỡ nhịp rồi	30
+anh say nắng em mất rồi	40
+em làm anh đứng hình	30
+gặp em anh quên mất lời	30
+thấy em anh vui như Tết	35
+em cười một cái anh vui cả ngày	30
+nhìn em một chút cũng vui	25
+em có biết em dễ thương không	30
+dễ thương như em hiếm lắm	30
+em đáng yêu quá đi mất	30
+anh xin phép được nhớ em	30
+cho anh nhớ em một chút	25
+em có biết anh đang nghĩ gì không	30
+anh đang nghĩ về em đó	30
+em có muốn đi cùng anh không	30
+đi với anh một đoạn nhé	25
+mình hẹn hò thử nhé	35
+cho anh một buổi hẹn nhé	30
+anh muốn mời em đi chơi	30
+mình đi ăn món em thích nhé	30
+hôm nay em muốn đi đâu	30
+em thích uống cà phê gì	25
+anh mua trà sữa cho em nhé	30
+anh để dành chỗ cạnh anh	30
+ngồi cạnh em thấy vui ghê	25
+em đến làm ngày vui hơn	30
+anh thấy chúng mình hợp nhau	30
+hai đứa mình nói chuyện hợp ghê	30
+ở với em không thấy chán	30
+mình cứ nói chuyện mãi nhé	25
+anh muốn nghe giọng em	30
+chúc em ngủ ngon nhé	35
+mơ đẹp nhé cô gái	30
+sáng mai nhớ nhắn anh nhé	30
+chúc em một ngày vui vẻ	30
+ngày mới vui vẻ nhé em	30
+ngủ ngon và mơ thấy anh nhé	35
+anh gửi em một cái ôm	30
+ôm em một cái được không	30
+em là người anh thương	35
+yêu em hơn hôm qua	35
+yêu em nhiều hơn mỗi ngày	35
+càng gặp càng thấy thương	35
+thương em từ những điều nhỏ	30
+thích em từ cái nhìn đầu tiên	35
+tình yêu bắt đầu từ tình bạn	35
+từ bạn thân thành người yêu	30
+đúng người đúng thời điểm	35
+mình gặp nhau thật đúng lúc	35
+có duyên thì mình gặp lại	30
+trái tim anh có chủ rồi	30
+anh đã có người thương	30
+người thương của anh đâu rồi	30
+em là cô gái anh thích	30
+anh là chàng trai tốt đó	25
+đừng cười nữa anh rung động mất	30
+em cười nữa là anh thích đó	30
+nói chuyện với em dễ nghiện thật	30
+gặp em xong anh vui cả tối	30
+tán em có cần xếp hàng không	30
+anh đứng đây chờ em gật đầu	25
+cho anh xin một cơ hội yêu	30
+em đồng ý đi chơi với anh nhé	35
+cơm sung, cháo giền	14
+gội gió tắm mưa	4
+võng tía lọng đào	14
+đàn ông là nhà, đàn bà là cửa	4
+năng may hơn dày giẻ	4
+cần ăn cuống, muống ăn lá	4
+phúc đức khán tử tôn	4
+tiếng bấc tiếng chì	14
+giàu hai con mắt, khó hai bàn tay	4
+giàu vẻ vang, sang lịch sự	4
+ngang tai chướng mắt	14
+chạy hộc tốc dốc gan	14
+có trăng, tình phụ lòng đèn	14
+chạy rống Bái công	14
+có đức, mặc sức mà ăn	14
+vô tửu, bất thành lễ	4
+đồng lỗ đồng lãi	4
+hòn đất ném đi, hòn chì ném lại	14
+ngậm ngải tìm trầm	4
+có trăng phụ đèn	14
+co co cỏm cỏm	14
+thẳng như kẻ chỉ	4
+chửa đặt mình nằm	14
+chửa con so làm lo láng giềng	4
+thăng thiên độn thổ	14
+già sinh tật, đất sinh cỏ	4
+chưa lại người	14
+có trông không được cậy	14
+của nhà giàu có nọc	4
+dòm bóng vẽ beo	4
+chồng cưới vợ cheo	14
+cá thìa quen chậu, chồn đèn quen hang	4
+kém phấn thua hương	14
+bán bò tậu ruộng mua dê về cày	4
+ơn làng giấy trắng, ơn vua giấy vàng	14
+bú mớm bù trì	14
+con ông cống, cháu ông nghè	14
+con nuôi cha không bằng bà nuôi ông	4
+chim trời bạt gió	14
+con như con ngô con khoai	4
+ghé đầu chịu báng	4
+con mẹ đẻ con con	14
+rượu cổ be, chè đáy ấm	4
+con gái là cái bòn	4
+con đóng khố, bố cởi truồng	14
+con công cái bán	4
+phải thuốc phải bùa	4
+giàu ăn, khó chịu	4
+có cháo ăn cháo, có rau ăn rau	4
+chùa tranh bụt đất	14
+gạo chợ nước sông, củi đồng trầu miếng	4
+đầu chưa ráo máu	14
+đất có gấu thì gấu lại mọc	4
+đắt may hơn giàu giẻ	4
+chặt to kho nhừ	14
+tiếc lục tham hồng	14
+chết trẻ, khỏe ma	14
+cốt nhục tử sinh	14
+đầu năm buôn muối, cuối năm buôn vôi	4
+của miếng chín là đầu thuốc câm	4
+chén tạc, chén thù	14
+xanh đầu thì bỏ, đỏ đầu thì nuôi	4
+chè ngon ngọt giọng, thuốc ngon quyện đờm	14
+mau tay hơn tày đũa	4
+hồ thỉ tang bồng	14
+chị em nắm nem ba đồng	14
+đánh đòn không so gậy	14
+đánh như đánh dê tế đền	4
+đạo chồng nghĩa vợ	14
+chẳng cơm, chẳng cháo, mạnh bạo gì thầy	14
+kẻ cả thời ngả mặt lên	4
+mất mặn mất nhạt	14
+chảy máu sáu quan, chảy mủ đủ chục	14
+chát ngấm chát ngầm	14
+cá lứa chim đàn	4
+chồng học trò, vợ con hát	4
+chí tang bồng	14
+tưng hửng như mèo bị cắt tai	14
+én bắc nhạn nam	14
+ruột tằm bối rối	14
+chuông già đồng điếu chuông kêu	14
+chạm đến vong linh	14
+chết đường chết chợ	14
+cá nước sum vầy	14
+không bà gia cũng quá cha dì ghẻ	14
+chồng đường, vợ sá	14
+trận đồ tám quẻ	14
+con non hàng nằm	4
+đan thúng giữa đàng	4
+chiền chiện vào rừng xanh	14
+thắm lắm phai nhiều	14
+duyên ưa phận đẹp	4
+đấy quan tổng đốc, đây bà quận công	14
+đỏ như hoa vông, đông như miếng tiết	4
+đôi gáo một chĩnh	14
+sống chỉ mặt, chết chỉ mồ	14
+rát ruột như bào	14
+chìm cá, rơi chim	14
+thỏ lặn, ác tà	14
+ăn gửi nằm nhờ	14
+đánh như đập đất	14
+đào nào kép ấy	14
+duyên ngư thuỷ	14
+đầu mâm đĩa muối, cuối mâm đĩa rau	14
+giọt châu thánh thót	14
+dốt đặc hơn hay chữ lông	14
+làm bỡn ăn thật	14
+đám hội nhà chay	14
+đái tội lập công	14
+đá thúng, đụng nia	14
+gồng nặng gánh nhẹ	4
+dương gian làm sao, âm phủ làm vậy	4
+dở giăng, dở đèn	14
+dông tố phũ phàng	14
+dịp nhặt kịp khoan	14
+chín bỏ làm mười	4
+chồng chúa vợ tôi	14
+bóng nguyệt xế mành	14
+dây oan nghiệt	14
+dây cà ra dây muống	14
+dâu vô nhà, mụ gia ra ngõ	14
+đói đảo ngói mà ăn	4
+dập liễu, vùi hoa	14
+dẫn thủy nhập điền	14
+bé đi câu, lớn đi hầu	4
+dân sinh quốc kế	14
+chuột khôn có mèo hay	14
+ăn chưa sạch, bạch chưa thông	14
+dân chỉ công bộc	14
+đạp tuyết tầm mai	14
+cá có lứa, chim có đàn	4
+bần thanh hơn phú trọc	14
+cơm ngang khách tạm	4
+cơm ba bát, áo ba manh	14
+cơm ăn, tiền lấy, giấy trả quan	14
+cướp quan thì tha, cướp ma thì bắt	14
+bể bạc non vàng	14
+lộn nài bẻ ống	14
+đau thiết, thiệt van	14
+chạy như chó phải lói	4
+đau chóng, đã chầy	4
+trướng rủ màn che	14
+đau bụng lấy bụng mà chườm	14
+đạp sói, giày sành	4
+ăn đưa xuống, uống đưa lên	4
+chạy thầy chạy thợ	4
+chắc như cua gạch	4
+sáng ba chiều bốn	14
+một chốn đôi nơi	4
+bón phân làm cỏ chẳng bỏ đi đâu	4
+đạn đâu bắn sẻ, gươm đâu chém ruồi	14
+chợ trần gian sớm họp chiều tan	14
+dân chỉ phụ mẫu	14
+đạo vợ nghĩa chồng	14
+áo cứ tràng, làng cứ lí trưởng	4
+voi cày chim nhặt	4
+cơm vua, nợ dân	14
+cơm vào dạ như vạ vào miệng	14
+cơm thì chia nhau, rau thì tháo khoán	14
+hải yến hà thanh	14
+cơm lam, muối ống	4
+làm tướng hay quân, làm chồng hay vợ	4
+cơm hầu, cháo dẫn	14
+cơm gạo mùa, thổi đầu: chùa cũng chín	4
+cú kêu cho ma ăn	14
+bụt chẳng thèm ăn mày ma	14
+bè ngổ đi trước, bè dừa đi sau	4
+cờ tiên rượu thánh	14
+cờ cao Đế Thích	14
+cờ bạc về sáng	4
+chẳng thiêng ai gọi là thần	14
+ăn trầu quên vôi, làm tôi quên chúa	4
+ghét đào đất đổ đi	14
+cổ hoặc nhân tâm	14
+cô thân chích ảnh	14
+thua búng quay, xoay đáo lỗ	14
+phỉ chí tang bồng	14
+chọn đá thử vàng	4
+cưa sừng, xẻ tai	14
+dày như mo	14
+lộn nài bẻ ách	14
+ăn cỗ là tổ việc làng	4
+ngành ngọn tiêu hao	14
+giàu ăn, khó nhịn	4
+da nọ ấp da kia	14
+cứu khổ cứu nạn	14
+gió trúc mưa mai	14
+cưới chạy tang	14
+đói rau đau thuốc	4
+cửa Khổng, sân Trình	14
+cửa cấm, lầu son	14
+nói như thánh phán	14
+của anh anh mang, của nàng nàng xách	14
+cút ca cút kít	14
+xong chay, quẳng thầy xuống ao	14
+cùng bất đắc dĩ	14
+cung nga, thể nữ	14
+lông phượng gót lân	14
+của một đồng, công một nén	4
+của mòn, con lớn	14
+của đời muôn sự của chung	14
+của ăn, ngăn để	14
+cây nhà lá vườn	14
+cây cao chẳng quản gió rung	14
+hay ở, dở đi	4
+bẻ đũa cả nắm	14
+bè ngổ đi trước, bè dừa theo sau	14
+hạt gạo cắn đôi	4
+đói không ai tha, giàu ra số phận	4
+khô như ngói	14
+bắt chân chữ ngũ	14
+chết kèn trống, sống dầu đèn	4
+bệnh gấp hay uống thuốc bừa	14
+áo vải khăn thâm	14
+tang bồng hồ thỉ	14
+bạo thiên nghịch địa	14
+bạo hổ, bằng hà	14
+đo đầu thửa mũ	14
+bấm ra sữa	14
+no ba ngày tết, đói ba tháng hè	4
+đóng móng cho ve sầu	14
+đắng như quả bồ hòn	14
+bán sấp bán ngửa	14
+chẳng đẻ chẳng thương	4
+đụt nắng che mưa	14
+bán đồ nhi phế	14
+bàn cứ nhất phương	14
+bắt cua bỏ giỏ	4
+như ma xó	14
+người khôn bởi vị giống dòng mới khôn	4
+vịt giời, hươu sao, gà làng Hồ	14
+tiền lưng gạo bị	4
+cả cây nây buồng	4
+có chuông chùa niệm Phật	14
+rách như tàu lá chuối	4
+bốn chín chửa qua, năm ba đã đến	4
+đắm ngọc chìm hương	14
+bốc tay sốt, đổ tay nguội	14
+bố chồng là lông con lợn	14
+canh chung chẳng ai cho muối	4
+cấy chay, cày gãi, bừa chùi	4
+bồ dục chấm nước mắm cáy	14
+bóng quáng đến loà	14
+dãi nguyệt dầu hoa	14
+câm như thóc trầm ba mùa	4
+bỏ phóng sinh	14
+bỏ đường bỏ xá	14
+bỏ bùn sang ao	14
+bò ăn mạ thì dạ bò hay	14
+kim chưa mài, chưa ai ăn cắp	4
+biết mày ngang mũi dọc	14
+biết sự trời, mười đời chẳng khó	14
+biết đâu là tổ chuồn chuồn	14
+hùm, nhà hướng nam không làm cũng ăn	4
+bí rì rì	14
+bì bà bì bạch	14
+khôn khéo bánh dày, vụng dại chày cối	4
+hạ bút thành chương	14
+hạt châu mắt cá	14
+bạc thì dân, bất nhân thì lính	14
+yểm mục bổ tước	14
+ăn như Nam-Hạ vác đất	14
+khôn làm cột cái, dại làm cột con	4
+xanh nhà, lợn gà người	4
+cổ cong mặt lệnh	14
+có nội hoa hèn	14
+khó bó đến xương	4
+ruột ngựa phổi bò	14
+có nhân nhân nở, vô nhân nhân trẩm	14
+voi chéo ngà, đàn bà một mắt	4
+giải cấu tương phùng	14
+ăn cơm nhà, thổi tù và hàng tổng	14
+ăn chửa no, lo chửa đến	14
+chạy long tóc gáy	4
+ăn cây táo, rào cây xoan dâu	14
+đồng rau đồng muối	4
+con cá, lá rau, chà già, que củi	14
+áo đơn lồng áo kép	14
+đi ngang về tắt	14
+xa chùa vắng tiếng, gần chùa điếc tai	14
+gà nhà lại bới bếp nhà	14
+giàu hay mần, bần hay ăn	4
+khô chân gân mặt, đắt tiền cũng mua	4
+lạy cả nón	14
+ai dám đánh đu với tỉnh	14
+vợ nhà gà chợ	14
+đai vàng hốt ngọc	14
+ai biết mót đái mà hạ võng	14
+tiền vàng xâu lõi lụa	14
+cao ngày dày kén	4
+nhặt che mưa, thưa che gió	14
+thuốc đắng dã tật	4
+áo thô giày cỏ	14
+cái giá cắn làm đôi	14
+ba vua, bảy chúa	14
+ba tháng mười ngày	4
+gió giật mưa tuôn	14
+ba mươi sáu cái nõn nường	14
+ba hồn bảy vía	4
+ba đời bảy họ	14
+hai vợ chồng son đẻ một con	4
+bát cơm phiếu mẫu	14
+bình thi giảng võ, loạn thế độc thi	14
+ăn xưa chừa nay	14
+tháng tám, nắng rám trái bưởi	4
+lỗi tạ, vạ lạy	14
+hương lạnh khói tàn	14
+hồn tinh vệ	14
+đàn bà quạ mổ	14
+vô sừng vô sẹo	4
+ăn tái ăn tam	14
+nể rừng chẳng dám động dây	14
+chim công mồi, mèo công con	4
+ăn sau là đầu cất dọn	14
+ăn no chạy làng	14
+ăn nói một gióng	14
+khăn gấm áo hồng, bế bồng kiếm sắc	14
+của là cuống ruột	4
+mặt tày lệnh, cổ tày cong	14
+giấc mây mưa	14
+con em kèm con chị	4
+buổn tình cháu rể khóc đưa bà	14
+oản chùa cúng bụt	4
+sung ngái một lòng, bưởi bòng một dạ	4
+bụt không thèm ăn mày ma	14
+lớn vú bụ con	4
+nhạt như canh cần nấu suông	14
+cú kêu ra ma	4
+chẻ tre qua đốt	4
+năm ngày ba tật	14
+bụt nhiều oản ít	14
+năm người mười làng	14
+biết mày ngang mắt dọc	14
+ai ăn trầu nấy đó môi	14
+trôn nồi năm cũng bằng cằm niêu mốt	4
+cởi áo thành dân, mặc áo thành quan	14
+ăn trứng thì đừng ăn con	4
+cát lầm ngọc trắng	14
+cá chẳng bén câu	14
+lời nói gói tội	4
+chè ngon khan cổ, thuốc ngon lắm đờm	4
+tóc đuôi gà, mày lá liễu	14
+cưỡi ngựa đầu thềm	14
+cầm vợ đợ con	14
+vặn nài bẻ ống	14
+bương già nhà vững	14
+buồn tình như đĩ về già	14
+sơn ăn tuỳ mặt, ma bắt tuỳ người	4
+buôn chín bán mười	14
+đồng cân thiết cốt	14
+cây cao bóng mát	4
+cơm vua, ngày thợ hoạn	4
+búi tóc củ hành làm anh thiên hạ	14
+câu hào thả rãnh	4
+con tôm nhảy bờ là con tôm lớn	4
+rày trông mai chờ	14
+bụng đói như bò bắt nợ	14
+cất lúa rụng thóc	14
+cái cú, cái cáo cũng nháo về rừng	14
+bảy mươi không bằng đứa lên bảy	14
+đứa ở giống tông chủ nhà	4
+bạt núi ngăn sông	14
+gặp hội rồng mây	14
+ăn trầu không vôi	4
+vênh váo như bố vợ cậu ấm	14
+qua rào vỗ vế	14
+anh hùng liệt nữ	14
+cả sông đông chợ, lắm vợ nhiều con	14
+cần công kiệm học	14
+vật đến keo, trèo đến mái	4
+lão giả an chi	14
+vì cây dây cuốn	4
+chó đen giữ mực	14
+một ngày nên nghĩa, chuyến đò nên quen	14
+ăn cơm làm cỏ chẳng bỏ đi đâu	4
+vắng sao Hôm, có sao Mai	4
+cục đất nặn ra ông Táo	4
+cơm cày cơm cấy	4
+ăn thì dùa, thua thì chịu	4
+con đĩ đánh bồng	14
+ăn chẳng nên, làm chẳng ra	14
+đĩ có tông, ai trồng nên đĩ	4
+thả chà cá mới ở ao	4
+đầu gối dính cằm	14
+trâu he cũng bằng bò khoẻ	4
+trời sinh trời dưỡng, khắc đẻ khắc nuôi	4
+cây tróc lá, cá tróc vây	4
+áo mặc chẳng quá đầu	4
+chim liền cánh, cây liền cành	4
+đi vặn mình xà, mặt sa chữ nãi	14
+trẻ muối cà, già muối dưa	4
+ngựa hươu thay đổi	14
+mạ úa thì lúa chóng xanh	4
+người làm sao, của chiêm bao làm vậy	4
+chẳng ưa dưa khú bầu già	14
+le te như ghe lộn ngược	14
+có rau ăn rau, có cháo ăn cháo	4
+sớm đào tối mận	14
+động chà cá nhảy	4
+được bụng no, còn no cật ấm	14
+dặm liễu sương sa	14
+đi đến đâu chết trâu đến đấy	14
+lao tâm khổ tứ	14
+có máu có xót	4
+áo chân cáy, váy chân sứa	4
+bốn mươi có cháu, sáu mươi có chắt	4
+thả chim thả cá, không khá cũng giàu	4
+buôn mây bán gió	14
+giận con bọ chó, đốt cả đống rấm	14
+cỏ nào chạy tới miệng voi	4
+sáng bể chớ mừng, tối rừng chớ lo	4
+có đầu có đuôi, nuôi lâu cũng lớn	4
+tốt mã mà giã đám	14
+chăn ấm gối êm	14
+to đầu khó chui	4
+trời đánh thánh vật	14
+dứa đầu mít cuối	4
+cắt dài đáp ngắn	4
+cua nhà nọ, rọ nhà kia	14
+bẻ ách lộn nài	4
+lơ láo như chó thấy thóc	14
+chán gà nhà, chuốc cò nội	4
+chiêm se ré rụi	4
+đũa bếp khuấy nồi bung	4
+nấu xáo voi	14
+con biết ngồi, mẹ rời tay	4
+người sống về gạo, cá bạo về nước	4
+sù sì da cóc, lắm thóc thì hơn	4
+chồng như đó, vợ như hom	4
+trai khôn tìm vợ, gái ngoan tìm chồng	4
+chợ chưa họp kẻ cướp đã tới	4
+hà tiện húp cháo hoa	4
+van thay lạy mướn	4
+chớp chằng chớp chão chẳng bão thì mưa	4
+đầu gối còn gần hơn mắt cá chân	4
+miệng ông cai, vai đầy tớ	4
+mua danh ba vạn, bán danh ba đồng	14
+ra ngắm vào vuốt	14
+nhăng nhẳng như chó cắn ma	14
+vảy cá còn hơn lá rau	4
+dương dương đắc ý	14
+năm tao bảy tiết	14
+xôi giả vạ thật	4
+điều nọ tiếng kia	14
+quá mù ra mưa	14
+chê lê chẳng được	14
+quầng hạn tán mưa	4
+tô lục chuốt hồng	14
+rượu cheo, cháo thí, nghe hát nhờ	4
+người sống của còn, người chết của hết	4
+chai da lì đòn	14
+để hòn đất, nặn nên ông bụt	4
+gìn vàng giữ ngọc	14
+chiếc bách sóng đào	14
+rán sành ra mỡ	14
+ác tà, thỏ lặn	14
+lấc láo như quạ vào chuồng lợn	14
+đồng nát lại về Cầu Nôm	4
+võng dù nghênh ngang	14
+gần chùa gọi bụt bằng anh	14
+sân còn gần hơn ngõ	4
+chiêm cấy to tẽ, mùa cấy nhẻ con	4
+duyên hương lửa	14
+cửa chẳng qua, nhà chẳng đến	14
+nhanh như thổi	4
+miệng nhà giàu nói đâu ra đấy	14
+tháng tám, ăn ốc trông trăng	4
+sóng trước bổ sao, sóng sau bổ vậy	4
+cuốn chiếu hết nhân tình	14
+đá đưa đầu lưỡi	14
+của trời trả Phật	4
+phận đẹp duyên may	4
+phong đăng hoà cốc	4
+quan cần dân trễ	14
+phận cua cua máy, phận cáy cáy đào	4
+quen ăn bén mùi	4
+ra tấm ra miếng	4
+quen mặt cắt đau	4
+quen dái dạ, lạ dái áo	4
+tậu ruộng thì gia, làm nhà thì tốn	4
+ăn lấy đặc, mặc lấy dày	4
+ăn như Thuỷ Tề đánh vực	14
+chửi trùm chửi lợp	14
+dao sắc không bằng chắc kê	4
+gá nghĩa Châu Trần	14
+giàu một lọ, khó một niêu	4
+bán gạo tháng tám, mua vải tháng ba	4
+đỉa đeo chân hạc	14
+néo phẳng dệt dày là thầy khôn khéo	4
+chơi thủng trống long dùi	14
+vườn trên ao dưới	4
+áo ngắn giũ chẳng nên dài	4
+vợ cái con cột	4
+cơm nhà chúa, múa tối ngày	4
+Đất Thổ Công, sông Hà Bá	4
+đầu hôm suốt sáng	4
+tha cày cuốc góc, nghỉ nhọc chăn trâu	4
+Bút Nam Tào, dao thày thuốc	4
+ruộng không phân như thân không của	4
+gieo mạ cần phải kén giống	4
+người ba đấng, của ba loài	4
+cóc nghiến răng, đang nắng thì mưa	4
+trăm kẻ bán, vạn người mua	4
+cổ tày cong, mặt tày lệnh	14
+quỳ gối ôm chân	14
+trâu bò cùng đàn	14
+giả mù pha mưa	14
+phong gấm rủ là	14
+thuốc phiện hết nhà, thuốc trà hết phên	4
+quạ tắm thì ráo, sáo tắm thì mưa	4
+cửa miệng có thần	14
+chó nào lại chê cứt	14
+mảng lo khó, bó không chặt	4
+nước mặn đồng chua	14
+giàu làm phúc, khó làm duyên	4
+có của thì rửa trăm dơ	14
+xa sân hơn gần ngõ	4
+bệnh quỷ có thuốc tiên	14
+ở đình quét đình, ở chùa quét chùa	4
+hát khi xay lúa, múa khi tắt đèn	14
+đệm gấm chiếu hoa	14
+hạt gạo trốc sàng	4
+ăn tôm cắn đầu, ăn trầu nhả bã	4
+chùa nát bụt vàng	4
+gà kị hổ mang, lúa kị màng rạp	4
+đàn ông quện nhà, đàn bà quện bếp	4
+rét tháng tư, nắng dư tháng tám	4
+trái duyên trái kiếp như kèo đục vênh	4
+thứ nhất leo rễ, thứ nhì trễ cành	4
+dây lang bò, rau muống cũng bò	14
+ăn cơm với cà là nhà có phúc	4
+ăn cùng chó, nói xó cùng ma	14
+đàn ông như giỏ, đàn bà như hom	4
+ác tắm thì ráo, sáo tắm thì mưa	4
+có tịch thì hay nhúc nhích	14
+phải tội cửa sau, luồn vào cửa trước	4
+năm thìn năm tị, chị chẳng nhìn em	4
+buông mối chỉ hồng	14
+cá kể đầu, rau kể mớ	4
+bắt cóc phú ông	14
+nắng trưa, mưa tối	14
+ngày đàng gang nước	4
+nhà nông cấy cày, ngô lúa bội thu	4
+nước lụt, chó nhảy bàn độc	14
+miệng đọc khoán, tay bẻ măng	14
+một con sa bằng ba con đẻ	4
+cha cầm khoán, con bẻ măng	14
+nhiều con giòn mẹ	4
+cơm kể ngày, cày kể buổi	4
+lợn đầu cau cuối	4
+lưới tay le, te chân gộc	4
+gió sa heo, mía trèo lên ngọn	4
+bào không trơn như hờn không nói	4
+năm trước được cau, năm sau được lúa	4
+ăn trước bước mau, ăn sau bước thưa	4
+nước sông công lính	14
+rậm người hơn rậm của	4
+nóng tay bắt lỗ tai	4
+đá nát vàng phai	14
+Oan Thị Màu	14
+bụng tỉnh mình gầy	4
+đứt tay hay thuốc	4
+đà đao sắp sẵn	14
+ăn cây táo, rào cây bồ quân	14
+năm chắp bảy nối	14
+bắt mạch người trong bong ra người ngoài	14
+bé người chơi trèo	14
+róc ria như cá lòng tong	14
+ba mau sáu cơn	14
+ba ngày béo, bảy ngày gầy	4
+bán thế nhân duyên	14
+bát lưng bát vực	4
+bắc bậc cửa quyền	14
+sống gửi nạc, thác gửi xương	4
+mâm cao đánh ngã bát đầy	4
+phận cải duyên kim	14
+nhờ gió bẻ măng	14
+tháng ba đau máu, tháng sáu đau lưng	4
+rùa dùng cân, trạnh dùng lạng	4
+phách quế hồn mai	14
+cái dò đang tìm chân lợn	4
+uốn gối mềm lưng	14
+chẵn mưa thừa nắng	4
+trọc đầu càng mát	14
+chó ló đuôi hại chủ nhà	4
+chồng bắc vợ đông	4
+chồng cheo vợ cưới	4
+ông thần đi khỏi, ông giỏi cũng dư	14
+con giàu một bó, con khó một nén	4
+chậm miệng khoan chân	14
+huyên cỗi xuân già	14
+Kẻ Tấn người Tần	14
+lụt thì lút cả làng	14
+chùa có đói, rút ngói mà ăn	14
+chưa đánh mõ đã băm thịt	14
+đầu tro mặt muội	4
+hết nhang còn khói	4
+bầu chủ củ rũ trong cùm	4
+kẻ chặt cây người ăn trái	14
+vợ chồng hàng xáo	4
+qua truông trổ bòi vào khái	14
+làm như thịt trâu toi	4
+cán cuốc bằng vai, cán mai bằng đầu	4
+lão bạng sinh châu	14
+lạt tre lại buộc tre	14
+không tuần chay nào thiếu nước mắt	14
+kín tranh hơn lành gió	4
+lành rán sành ra mỡ	14
+sấm ra cà trổ	4
+hổ chết chẳng hết vằn	14
+cầm dầu hòng ướt tay	14
+cầm dầu phòng ướt tay	4
+cầm khoán bẻ măng	14
+hàng bấc thì qua, hàng quà thì nhớ	4
+chen vai thích cánh	14
+chiêm đùa mùa sâu	4
+chiêm khô mo, mùa co chân diều	4
+chiêm trở đôi, mùa dôi trở	4
+cát nóng ngô nở	4
+cha vàng, mẹ bạc, bác đồng đen	14
+nhện đen đắt hàng, nhện vàng đem tin	4
+đắt vàng giả, ế vũng cày	4
+gáo nước lửa thành	14
+gá thổ đổ hồ	14
+cơm ăn tiền lấy	14
+cần tái cải nhừ	4
+trăm hay xoay vào lòng	14
+tin ong sứ điệp	4
+giải chiếu lấy chỗ	4
+đồng bấc thì qua, đồng quà thì nhớ	4
+hoa mùa nhị nở	4
+con mống trống mang	4
+đếm bụt đóng oản	4
+chân ngay bắt cò, chân co bắt chuột	4
+còng lưng uốn gối	14
+trống mồm trống miệng	14
+bồ cu nhân nhện	4
+bè chuối trôi sông	4
+đệm lệch gối nghiêng	14
+đá kêu rêu mọc	14
+dược khổ lợi bệnh	4
+gai ngọn nhọn hơn gai gốc	4
+bọ nẹt có giẻ cùi	4
+ở đâu âu đấy	4
+rày ước mai ao	14
+trai lành chưa vội, trai thối trời mưa	4
+vô thuỷ nghỉ ăn	4
+con chấy cắn đôi	4
+đậu nành là anh nước lã	4
+đầu lâu cuối lấu	14
+đầu công, mình cốc, cánh vỏ trai	4
+đất vua cơm trời	4
+cô loan độc phượng	14
+đa nhân ức quả	14
+gió bắt mưa cầm	14
+đực dài cái vuông	4
+đầu dần cuối dậu	4
+chắp mối xích thằng	14
+cây chạm lá, cá chạm vây	4
+Trên Bộc trong dâu	14
+buôn trầm bán hương	14
+vào cửa tà, ra cửa mạch	14
+vào cửa mạch, ra cửa tà	14
+nhất hồ, nhì hoa, thứ ba dệt	4
+thịt thăn cơm ré	4
+ác khuất non đoài	14
+cao kì bắc bậc	14
+đồng mọc đồng lặn	4
+múa tay trong bị	14
+một đố mấy ngàm	4
+Buôn Sở bán Tần	14
+đi chạ, cái giá cắn đôi	4
+bắn sẻ bình phong	14
+đầu trâu trán khí	4
+cha căng chú kiết	14
+bù trì yêu dấu	4
+người ta là khách vãng lai một thời	14
+sẵn đâu xâu đấy	14
+đâm ba chày củ	14
+nứt đố đổ vách	14
+Gió Sở mưa Tần	14
+hoa nở có thì	4
+trời đánh không chết	14
+ăn mày quen ngõ	4
+chiêm hơn sướng, mùa hơn đêm	4
+ăn bún thang, cả làng đòi cà cuống	4
+bắc bậc cao kì	14
+bắn sẻ chưa thuận giương ná	14
+cái giá cắn đôi	14
+mắt trắng môi thâm	4
+cái tóc cái tội	4
+ruột bỏ ra, da gói vào	4
+tháng năm hơn đêm, tháng mười hơn bữa	4
+tắt nhang còn khói	4
+đắp tai cài trốc	14
+ăn treo hai, ngồi dai treo một	4
+Buôn Tần bán Sở	14
+quai xanh, vành chảo	14
+nằm giá khóc măng	14
+ăn hàng con gái, đái hàng bà lão	14
+nhà trò giữ nhịp	14
+bắt đỉa tôi vôi	14
+lát xát như bát vỡ	14
+cá kể đầu, trầu kể mớ	4
+chân đăm đá chân chiêu	14
+ở lỗ nẻ mà chui lên	14
+có sừng có gạc	4
+chôn sấp liệm ngửa	4
+gẫy góc bánh chưng	14
+chăn tằm ba lứa, làm ruộng ba mùa	4
+chắp mối dây tơ	14
+ngày nắng chóng trưa, ngày mưa chóng tối	4
+mưa tránh chỗ trắng, nắng tránh chỗ đen	4
+đồng quan đồng quách	14
+vàng đỏ nhọ lòng son	14
+lảng vảng như thành hoàng xuất ngoại	14
+khôn làm dại ăn	4
+mua vải bán áo	4
+lòi tĩ mới phải dịt lá vông	4
+vét nồi ba mươi cũng đầy niêu mốt	4
+chân không có rễ, đất không nể ai	4
+ăn như phát tấu, làm như trấu vãi	14
+cao lễ dễ thưa	4
+cầm đã bén dây	14
+cây gẫy chẳng tại gió	14
+sáng mưa trưa nắng	4
+áo rách tày sàng	4
+lót đó luồn đây	14
+chẳng ăn cũng thiệt, chẳng chơi cũng già	14
+cháy như cây đình liệu	14
+mái già đực non	4
+cha lươn chẳng đào mà cho lươn ở	4
+đừng chờm có ngày chấn móng	4
+hăng bọ xít	14
+hiền, cắn tiền cũng vỡ	14
+hơn thóc nhọc xay	4
+đan đi không tày giặm lại	4
+chồng ngày vợ bữa	14
+chồng như cái đăng, vợ như cái đó	4
+ăn chẳng hết, thết chẳng khắp	14
+kết duyên Châu Trần	14
+khách ai nấy bán, bạn ai nấy chào	14
+nước lọ cơm niêu	4
+sóng gầm con bú, sóng hú mẹ ăn	4
+khoai đất lạ, mạ đất quen	4
+gỗ hồng làm vậy, gỗ cậy bỏ đi	4
+chết trẻ càng khoẻ ma	14
+chiêm lùa mùa cuốc	4
+mạ úa cấy lúa chóng xanh	4
+mắt có mắt chọi, răng có răng chọi	14
+chó chạy đường quai	4
+nói như ông Bành Tổ	14
+gió heo may, mía bay lên ngọn	4
+ấu tròn, bồ hòn méo	14
+ăn chẳng có, khó đến mình	4
+có sừng có mỏ thì gõ với nhau	4
+thứ nhất phân ngấu, thứ nhì táu tươi	4
+rủi một ngày, may một giờ	4
+rượu chua bán cho người nhỡ	4
+quyến gió rủ mây	14
+tam quan cao hơn chùa	14
+chiêm hơn chiêm sít, mùa ít mùa nở	4
+khom lưng uốn gối	14
+được vài đấu thóc, khấn trời làm mưa	14
+cú đậu cành mai	14
+lì lì như đì anh hàng thịt	14
+mấy đời sấm trước có mưa	4
+ở goá ba đông, lấy chồng hay ngủ	4
+nhiều no lòng, ít mát ruột	4
+chiêm xấp xới, mùa đợi nhau	4
+ăn ở trần, mần mặc áo	4
+ăn xứ Bắc, mặc xứ Kinh	4
+bò con theo mẹ	14
+gia luỵ viễn du	14
+lưng chữ cụ, vú chữ tâm	4
+chiêm cập cời, mùa đợi nhau	4
+cần xuống muống lên	4
+bắt cóc bỏ nong	14
+người làm sao, chiêm bao làm vậy	14
+mua đầu chợ, bán cuối chợ	4
+bầu leo, dây bí cũng leo	14
+bốc mũi bỏ lái	4
+cọ già bà lim	4
+chiêm thừa cấy nỏ, ré thừa bỏ đi	4
+bán phấn buôn son	14
+bắc đồng cân đồng lạng	4
+trâu già chẳng nệ dao phay	14
+ăn ít no lâu	4
+gọt gáy bôi vôi	4
+có cứt thì có chó	4
+có cơm ăn cơm, có cháo ăn cháo	4
+đá đổ mồ hôi, mưa trôi đầy đồng	4
+đan giậm giật giàm	14
+đực cụp cái xoè	4
+tam khoanh tứ đốm	4
+mài mực ru con, mài son đánh giặc	4
+ấp mận ôm đào	14
+đi đầu ghe đái tè xuống biển	14
+có nơi có chốn	4
+Kẻ Việt người Tần	14
+đất ruộng be bờ	4
+đầu có chấy đầu ngứa	14
+phượng chạ loan chung	14
+đa tài tốn chí	14
+túng nồi đồng chứ không túng nồi đất	4
+cơm quanh rá, mạ quanh bờ	4
+ăn khoai cả vỏ	14
+cua máy cáy đào	4
+voi biết voi, ngựa biết ngựa	4
+vợ ba con, ở chưa hết lòng chồng	4
+vợ tấm cám, vợ tao khang	4
+uống nước chè tàu, ăn trầu cơi thiếc	14
+dâm vô tang, đạo vô tích	14
+chưa đặt trôn đã đặt miệng	14
+động rừng mang tác	4
+khôn khéo chẳng bằng léo bờ	4
+khôn mọc lông trong bụng	14
+thắt lưng bó que	4
+tốt mốc ngon tương	4
+trăm chắp ngàn nối	4
+thóc hoa dâu, trầu lá mặt	4
+đan nia sẩy đá	14
+trâu co bò duỗi	4
+trồng sung ra vả	4
+uốn như sâu đo	14
+cùng nghề đan thúng, túng nghề đan nia	4
+cứt ai vừa mũi người ấy	14
+đường cái ở cửa miệng	4
+con đầu gối, con cánh tay	4
+vợ chồng phường chèo	14
+con đà mọc răng, nói năng gì nữa	4
+sống lâu lên lão làng	14
+như chó cắn ma	14
+giàu lái buôn, khôn thằng dốt	4
+ngỗng ông lễ ông	14
+kết ngãi Châu Trần	14
+mùa bớt ra, chiêm tra vào	4
+bán thỏ buôn hùm	4
+cơm niêu nước lọ	4
+con vua vua dấu, con triều triều yêu	4
+cơm cày cơm cấy, ai thấy thì ăn	4
+cơm sống tại vung	14
+cơm thầy cơm cô	4
+Có Hôm mà chẳng có Mai	14
+giàu làm chay, khó vay thì đừng	4
+giấc kê vàng	14
+được mùa trước, ước mùa sau	4
+đương yên đương lành, đọc canh phải tội	14
+gà người gáy, gà ta sáng	4
+đầu ruồi còn hơn đuôi trâu	4
+con đàn như tre ấm bụi	4
+chớ đánh lửa mà đau lòng khói	4
+chuột chù phải khói	14
+đông đồng vắng chợ	4
+đồ tể đánh nhau nong thịt	14
+cua có óc, cóc có gan	4
+đói năm không ai đói bữa	4
+đông miếng ít tay	4
+chùa đất phật vàng	4
+dai như chão	14
+thơm tay may miệng	4
+rủi tay may vai	4
+ăn cưới chẳng tày lại mặt	4
+đòi nợ tháng ba, đốt nhà tháng tám	4
+đá đổ mồ hôi	4
+đố lại vào ngàm	14
+đau ai nấy khóc, nhọc ai nấy van	4
+đánh chẳng được, tha làm phúc	14
+đánh đu với tinh	14
+đánh nhau vỡ đầu mới nhận họ	14
+dâu vào nhà như gà bỏ rọ	4
+dốt có đuôi	14
+Duyên Châu Trần	14
+đang chuyện nọ, xọ chuyện kia	14
+cá nước duyên ưa	14
+chiêm khô ré rụi	4
+chẳng vò mà rối, chẳng dần mà đau	14
+chân tốt vì hài, tai tốt vì hoãn	14
+chân lấm vảy càn	14
+chân không đến đất, cật chẳng đến giời	14
+chân đi vòng kiểng	14
+chân đi chữ bát	14
+chân co, chân duỗi	14
+chân chỉ hột bột	14
+chẳng-xanh cũng tựa màu chàm	14
+chấp kinh tòng quyền	14
+chẳng cái dại nào giống cái dại nào	14
+chân vòng kiềng	14
+chật chà chật chưỡng	14
+chỉ li từng tí	14
+chiêm gon tìm đòn mà gánh	4
+chiêm cứng, ré mềm	4
+chiêm bóc vỏ, mùa xỏ tay	4
+chiếc bóng song the	14
+chiếc bóng năm canh	14
+chí tái, chí tam	14
+chí cha chí chát	14
+chỉ non, thể bể	14
+chỉ hồ giả dã	14
+châu chấu thấy đỏ lửa thì vào	14
+chất thèm, chết nhạt	14
+chết thằng gian, chẳng chết người ngay	14
+chết cả đống hơn sống một người	4
+chèo bẻo đánh quạ	14
+chém cây sống, trồng cây chết	14
+chẻ vỏ không bằng đồ vận	14
+chạy xợp đầu	14
+cao không với tới, thấp không thông	14
+cau già dao sắc lại non	4
+cát liền tay, thịt chầy ngày	4
+cát dập sóng vùi	14
+cáo giả oai hùm	14
+cáo chẳng chịu mèo, mèo lại hóa cáo	14
+cao thành, nở ngọn	14
+cao tằng tổ khảo	14
+cao lêu đêu như cò hương	14
+cao đan hoàn tán	14
+chạy xoạc móng heo	4
+cạnh tranh sinh tổn	14
+cảnh chiều người	14
+cành la, cành bổng	14
+canh một chưa nằm, canh năm đã dậy	14
+càng treo giá ngọc, càng cao phẩm người	14
+cạn dòng lá thắm, dứt đường chim xanh	14
+cái quan định luận	14
+cày ruộng tháng năm, xem rằm tháng	4
+cày sâu tốt lúa	4
+cắm chông chỗ lội	14
+cắn chẳng vỡ hột cơm	14
+chác dữ mua hờn	14
+cậy thần phải nể cây đa	14
+cấy lúa dược lạ, gieo mạ dược quen	4
+cây khô chưa dễ mọc chổi	14
+cây chọn mất lá, cá chọn mất vảy	4
+cậu lậu bình vôi	14
+câu chuôm, thả ao	4
+cập bà lời	14
+cân quắc anh hùng	14
+cầm đũa tay chiêu, đập niêu không vỡ	14
+cầm cương nảy mực	14
+cầm bằng con trẻ chơi diều đứt dây	14
+câm hầu tắc cổ	14
+cắn rốn lôi ruột	14
+cắn hột cơm chẳng vỡ	14
+cắn rơm cắn có	14
+chiếu miến, chăn đào	14
+chim mắc lưới hồng	14
+đẹp đẽ phô ra, xấu xa đậy lại	14
+có cây, dây mới leo	14
+có ít xít ra nhiều	14
+có hương án, bàn độc	14
+có hàng, có ngũ	14
+có của thời có người làm	14
+có bí chê bầu là hôi	14
+cò kè bớt một thêm hai	14
+cò bợ phải trời mưa	14
+chực như chó chực máu giác	14
+chửa được ăn bánh, bóc lá đã từng	14
+chửa con so, làm cho láng giềng	14
+chưa tối đã vội đi nằm	14
+chưa qua cầu đã cất nhịp	14
+chưa nóng nước đã đó gọng	14
+có mặt, ông sứ; vắng mặt, thằng Ngô	14
+chim ra khỏi lồng, không tròng trở lại	14
+cọ già là bà lim	4
+con chúa, chúa yêu; con triều, triều dấu	14
+con bò cạp có nọc nơi đuôi	14
+coi nhà còn nóc, coi thóc còn nong	14
+coi miếng ăn như cái tàn cái tán	14
+cóc mở mồm	14
+cóc đi quốc, khỉ đeo hoa	14
+có mặt thì cô, vắng mặt thì đĩ	14
+có vàng, vàng nó hay phô	14
+có trăng, quên đèn	14
+có tích mới dịch nên tuổng	14
+có thủy có chung	14
+có thóc mới dốc ra gạo	4
+có thóc mới cho vay gạo	14
+có rế thì đỡ bỏng tay	4
+có nửa tháng gạo khấn trời làm mưa	14
+chữ tốt xem tay, ngựa hay xem xoáy	4
+chuột chù nếm giấm	14
+chó nhảy bàn độc	14
+chồng chắp, vợ nối	14
+chồng chài, vợ lưới, con câu	14
+chồng bát còn có khi xô	4
+chổi cùn, rế rách	14
+chọc bát cơm, đơm bát cháo	14
+choại vỏ dưa, vỏ dừa phải tránh	14
+chó ông thánh cắn ra chữ	14
+chó ngồi bàn độc	14
+chó già, gà non	4
+chó ghẻ có mỡ đằng đuôi	14
+chó cùng rứt giậu	14
+cho xôi không tày đòi đĩa	14
+chín quá hóa nẫu	4
+chín phương trời, mười phương Phật	14
+chuồn chuồn mắc phải nhện vương	14
+chuồn chuồn được mấy hột thịt	14
+chuồn chuồn có cánh thì bay	4
+chú khi ni, mi khi khác	14
+chơi chó, chó liếm mặt	14
+chờ được mã thì rã đám	14
+chống gối quá tai	14
+chồng yêu, xổ chân lỗ mũi	14
+cái lưng thước mốt, cái giò thước hai	14
+cái già sồng sộc nó đi theo sau	14
+cai đầu dài	14
+ăn trầu thì ngỏ trầu ra	4
+ba dãy bảy toà	14
+ba chớp, bảy nhoáng	14
+ba bị chín quai, mười hai con mắt	14
+ẩn bóng cây tùng	14
+ậm à ậm ạch	14
+ắng cổ, ắng họng	14
+ăn vụng chóng no	14
+ăn vặt quen mồm	14
+ăn trắng mặc trơn	14
+ba mươi sáu chước	14
+ăn tại phủ, ngủ tại công đường	14
+ăn tái ăn hồi	14
+ăn se sẻ đẻ con voi	14
+ăn no tắm mát	4
+ăn no giậm chuồng	14
+ăn no dửng mỡ	14
+ba mũi giáp công	14
+ba tấc lưỡi	14
+cách vật trí tri	14
+bạc ba quan tha hồ mở bát	14
+bán ngôi bán thứ	14
+bán ngày làm đêm	14
+bàn dày bàn mồng	14
+bại tục, đổi phong	14
+bạch ốc xuất công khanh	14
+bách tuế vi kỳ	14
+bách tuế chỉ hậu	14
+bách chiết thiên ma	14
+bác xác bác xơ	14
+ba trợn ba trạo	14
+bả vinh hoa	14
+bà vãi chẳng khỏi lần lên chùa	14
+bà tiền, bà thóc, bà cóc gì ai	14
+bà dì xù xì xó bếp	14
+bà cốt ngửi mùi tàn hương	4
+bà cô, ông mãnh	14
+ba vành sơn son	14
+ba vành bảy vẻ	14
+ăn như mồ khoét	14
+ăn như con tằm lại rút ruột ra	14
+anh khố son bòn anh khố nâu	14
+ăn cá, bỏ lờ	14
+ăn bóng nói gió	14
+áo dài, chớ ngại quần thưa	14
+áo buông chùng, quần lá toạ	14
+áo buông chùng, quần đóng gót	14
+anh hùng mạt lộ	14
+ăn mướp bỏ xơ	4
+anh em gạo, đạo nghĩa tiền	14
+áng đào kiểm	14
+ai nói làm sao bào hao làm vậy	14
+ai đội mũ lệch, người ấy xấu	14
+ai chết trước được ấm mồ	14
+ai biết uốn câu cho vừa miệng cá	14
+ăn cáy, bưng tai	14
+ăn chẳng bén mùi	14
+ăn chẳng bõ nhả	14
+ăn cho thủng nổi trôi rế	14
+ăn muối còn hơn ăn chuối chát	4
+ăn mót ăn nhặt	14
+ăn mít bỏ xơ	4
+ăn mặc dở chợ dở quê	14
+ăn mày hoàn bị gậy	14
+ăn mày ăn nhặt	14
+ăn liều, tiêu càn	14
+ăn lại bữa	14
+ăn kiêng ăn khem	4
+ăn hết nhiều, ở hết bao nhiêu	14
+ăn giỗ ăn chạp	14
+ăn gio bọ trấu	14
+ăn giả bữa	14
+ăn đấu trả bồ	14
+ăn dỗ mổi	4
+ăn dỗ ăn dành	14
+bán quạt mùa đông, buôn hồng mùa hè	14
+bán thượng bán hạ	14
+bán tự vi sư	14
+bốn tấm dài hai tấm ngắn	14
+bụng cao dạ dốc	14
+bụng bồ kết	14
+bùa tu bùa túi	4
+bới bát mát mặt	14
+bới tóc củ hành làm anh thiên hạ	14
+bơ thừa sữa cặn	14
+bơ bải chẳng bằng phải thì	14
+bồng bồng bế bế	14
+bốn dài hai ngắn	14
+bói chẳng ra, sờ chẳng thấy	14
+bộc tuệch bộc toạc	14
+bồ trong bịch ngoài	14
+bồ sứt cạp	14
+bổ nông dài mô khó kiếm ăn	14
+bồ dục đâu đến bàn thứ năm	14
+bổ còn, thóc hết	14
+bòn tro đãi sạn	14
+bụng đói miệng khát	14
+bụng như bàn mai	14
+bụng ỏng đít teo	14
+buồn ngủ lại gặp chiếu manh	14
+cá chuối đắm đuối vì con	14
+cả xốc, cả vác	14
+cả vú lấp miệng em	14
+cả sóng ngả tay chèo	14
+cà răng căng tai	4
+cà khẳng cà kheo	14
+bức tranh vân cẩu	14
+bụt trên tòa, gà nào mổ mắt	14
+bụt Nam Sang lại từ oản chiêm	14
+buông rồng, thả dài	14
+bòn nơi khố bện, đãi nơi quần hồng	14
+bóc vỏ bỏ hột	4
+bàng già bà lim	14
+bày đường chuột chạy	14
+bất học vô thuật	14
+bất đắc chí	14
+bất cố lai vãng	14
+bắt chẳng được, tha làm phúc	14
+bắn bụi tre, đè bụi hóp	14
+băm bầu, băm bí, băm chị thằng Ngô	14
+bay la bay chuyền	14
+bóc áo tháo cày	14
+bạt vía kinh hồn	14
+bạt sơn cử đỉnh	14
+bạt ngàn man dã	14
+bảo hoàng hơn nhà vua	14
+bao dung hạt cải, rộng rãi trôn kim	14
+bánh sáp đi, bánh chì lại	14
+bánh giầy nếp cái, con gái họ	4
+bất li tri thù	14
+bầu đoàn thê tử	14
+bấy gan bẩy tiết	14
+bóc áo bụt nọ mặc cho bụt kia	14
+bó mo thì thiếu, bó chiếu thì thừa	14
+bò đàn, rơm mục	14
+bo bo bỏm bỏm	14
+bình công chấm điểm	14
+biệt tịch chi đồ	14
+bi ca khẳng khái	14
+bệnh Tề Tuyên	14
+bên tình, bên hiếu	14
+bên cha cũng kính, bên mẹ cũng vái	14
+bẹp như đầu trê	14
+béo ngầy, gầy tanh	14
+bé người đòi chơi trèo	14
+bé chẳng vin, cả gẫy cành	14
+bẻ hành bẻ tôi	14
+bè lim, sào sậy	14
+con đã mọc răng, nói năng gì nữa	14
+con em đè lên con chị	14
+con gà tốt mã vì lông	14
+nhịn thuốc mua trâu, nhịn trầu mua ruộng	4
+ăn cơm nhà, tuổi tù và hàng tổng	4
+ăn cho sạch, bạch cho thông	4
+ăn chẳng có, khó đến thân	14
+oan oan tương báo	14
+đánh vật phải giữ miếng	4
+giấu gươm đầu lưỡi	14
+im như thóc trầm ba mùa	14
+vú thõng dưa ngang	14
+lù đù có ông Cù độ mạng	14
+rễ si thấy trắng, đương nắng cũng mưa	4
+bùa yêu thuốc dấu	14
+ỏn ẻn như quan thị	14
+ỏn ẻn như cô đồng	14
+ăn dùa, thua chịu	4
+đo chân đóng giày	4
+cầm vàng chịu đói	14
+đi buôn có số, làm ruộng có mùa	4
+oan hồn, hồn hiện	14
+có mồm thì cắp, có nắp thì đậy	4
+đồng tiền bát gạo	4
+đồng nổi trôi gio, đồng bể no lòng	4
+đi lạy quan, về van dân	14
+để là hòn đất, cất là ông bụt	4
+đố nào ngàm ấy	4
+rày trông mai đợi	14
+mũ ni che tai	14
+ba chốn bốn nơi	14
+té nước theo mưa	14
+chợ chưa họp kẻ cắp đã đến	14
+dặn ngọc thề vàng	14
+quỳ gối cúi đầu	14
+đắp đập be bờ	14
+ăn ráy ngứa miệng	4
+bắt khoan bắt nhặt	14
+chì khoe chì nặng hơn đồng	14
+khôn sống, bống chết	14
+bèo mây tan hợp	14
+cỏ gà màu trắng, điềm nắng đã hết	4
+đầu gối tay ấp	14
+tay nem tay chạo	4
+tạc sắt ghi son	14
+cơm chéo áo, gạo chéo khăn	14
+bỉ sắc tư phong	14
+đục vênh chênh kèo	4
+xoan chân chó, bà già bó chăn	4
+cá ngoi mặt nước là trời sắp mưa	4
+của trọng người khinh	14
+mặc áo lính làm việc quan	14
+có bỏng mới mó đến tai	4
+con độc cháu đàn	4
+sống quê cha, ma quê chồng	4
+đường xa cái bánh đa cũng nặng	4
+lọng tía võng đào	14
+chướng mắt ngang tai	14
+trồng cây theo gió, cấy lúa theo mưa	4
+số ăn mày cầm tinh bị gậy	4
+sáp đút miệng voi	14
+rỗ chằng rỗ chịt	14
+giữ tiếng chẳng tày giữ miếng	14
+cơm tấm ổ rơm	4
+lầm rầm như đĩ khấn tiên sư	14
+đến đâu chết trâu đến đó	14
+tháng ba dâu trốn, tháng bốn dâu về	4
+thiên ma bách chiết	14
+rao ngọc bán đá	14
+hà tiện cùng bụt, thế phát cùng ma	14
+lang đuôi thì bán, lang trán thì cày	4
+phật tại tâm	14
+cơn đằng nam vừa làm vừa chơi	4
+nấu sử sôi kinh	14
+buôn tận gốc bán tận ngọn	4
+gắn bó tất giao	14
+sống dầu đèn, chết kèn trống	4
+tay đứt ruột xót	14
+sáng mưa trưa tạnh	4
+nắng đan đó, mưa gió đan gầu	4
+chịu ơn nên tạc vào lòng chớ quên	14
+lời hay lẽ phải	14
+gần thờ cha, xa thờ chúa	14
+chân không đến đất, cật không đến trời	14
+mắt to hơn bụng	4
+có phúc có phận	4
+cá nước duyên may	14
+tượng chết về ngà, điểu chết về lông	14
+chín chữ cao sâu	14
+học khôn đi lính, học tính đi buôn	4
+chạy như cờ lông công	4
+cấy thưa hơn bừa kĩ	4
+chăn loan gối phượng	14
+dấm dẳng như chó cắn ma	14
+chiêm khô ré lụt	4
+tháng hè, đóng bè làm phúc	4
+khoai sợ chìm sâu, gừng sợ lộ thiên	4
+cứt cá hơn lá rau	4
+chùa rách bụt vàng	4
+cậu ấm sứt vòi	14
+con cá, lá rau, cành rào, que củi	14
+hà tiện ăn cháo hoa	4
+lấy thịt đâu cho vừa hổ đói	14
+khôn có nọc	14
+không đẻ không đau	4
+rau muống sâu đen, rau giền sâu trắng	4
+giàu thiên tải vạn ức	14
+đang cái nọ, xọ cái kia	14
+ép như ép giò	14
+lại mặt to hơn đám cưới	4
+mềm nắn rắn buông	14
+bò chết chờ khi khế rụng	4
+may mùa đông, trồng mùa xuân	4
+ma to giỗ lớn	14
+lư, dưỡng nữ bất giáo như dưỡng trư	14
+gà sống nuôi con	4
+giàu điếc sang đui	14
+hoa nở lỡ thì	14
+khum lưng uốn gối	14
+quầng cạn tán mưa	4
+khen nhà giàu lắm thóc	14
+làm đầy tậu ruộng, làm vơi ăn quà	4
+mắm tươi, nước cất, đô vật ba năm	4
+vui đâu chầu đấy	14
+năm ngón tay có ngón dài ngón ngắn	4
+mua quan tám, bán quan tư	14
+làm ruộng có năm, chăn tằm có lứa	4
+mềm lưng uốn gối	14
+dòm như cú dòm nhà bệnh	4
+chửi cho vàng cây héo lá	14
+kén chọn lọc lừa	14
+một đồng một giỏ chẳng bỏ nghề dâu	4
+quỳ gối uốn lưng	14
+chùa rách phật vàng	4
+chớp bể mưa nguồn	4
+đói đầu gối phải bò	4
+chiêm khô mùa thối	4
+lấy vợ đàn bà, làm nhà hướng nam	4
+hay gặp bở, dở gặp sượng	14
+vịt chê lúa lép không ăn	14
+kéo dây kéo nhợ	14
+mưa nguồn chớp bể	4
+già đời còn mang tơi chữa cháy	4
+con đĩ thập thành	14
+gạo da ngà, nhà gỗ lim	4
+con gái chấy rận	4
+dao chém đằng dọng	14
+dại làm cột con, khôn làm cột cái	14
+dại, dễ bán mà ăn	14
+dài lưng tốn vải	14
+cửu hạn phùng cam vũ	14
+cứt nát có chóp	14
+cưới vợ không cheo, tiền gieo xuống suối	4
+cưới chẳng tày lại mặt	4
+cười ba tháng, không ai cười ba năm	4
+day tay, mắm miệng	14
+cưa lắm càng sẩy vấy	14
+cưa mạch nào, đứt mạch ấy	4
+cuốc kêu mùa hè	14
+của đồng quyến của nhà	4
+cua thâm càng, nàng thâm môi	14
+củ tỏi giắt lưng	4
+dao thử trầu héo, kéo thứ lụa sô	14
+dạy bà lang bốc thuốc	14
+thục viết không bằng biết ruộng	4
+dĩ trường kích đoản	14
+đan lỗ, hóa miếng trám	14
+đan gàu tát biển	14
+đã nhổ lại liếm, làm sao cho đành	14
+dừng mạch vách tai	14
+dở ngọng dở nghịu	14
+dở hơi dở hám	14
+di tình dưỡng tính	14
+dân ngu, khu đen	14
+di dưỡng tánh tình	14
+dễ lòa yếm thắm, khôn lòn trôn kim	14
+dễ dò rốn bể, khôn lường đáy sông	14
+dé chân chèo	14
+dây mực mất lòng cây gỗ cong	4
+dẫn thần xác	14
+củ rủ cù rù	14
+cù mì cục mịch	14
+cù lao cúc dục	14
+cổ hâm cổ hi	14
+cô lô, cô lốc	14
+cong môi hay hớt, móng môi hay hờn	14
+còn mồ ma	14
+duyên như tổ ong tàng ngày mưa	14
+con trâu là đầu cơ nghiệp	4
+cù đỉnh thiên pháo	14
+con ruồi đậu nặng đồng cân	14
+con nít may ra, mẹ già may vào	4
+con mống, sống mang	4
+con kiến kiện củ khoai	14
+cố cựu chỉ giao	14
+cộc lông lốc	14
+cởi xiêm, lột áo	14
+cơn ông chửa qua, cơn bà đã tới	14
+cơn đằng Tây vừa cày vừa ăn	4
+cơn đằng Bắc, lắc rắc vài hột	4
+cơm ráo, cháo dừ	4
+cơm nhà, việc người	14
+cơm kể miệng chẳng ăn	14
+cơm chéo áo, gạo chéo chăn	4
+cơm cả rá, cá cả nồi	14
+cơ nào, ngũ ấy	14
+cơ hàn thiết thân	14
+cơ cầu ác nghiệt	14
+công tử, công tôn	14
+công danh bánh vẽ, sang giàu chiêm bao	14
+đàn bà cạn lòng như đĩa	14
+đàn hạc tiêu dao	14
+nước mưa là cưa trời	4
+trái nắng trở trời	4
+đàn anh có mả, kẻ cả có dòng	14
+hữu thân hữu khổ	14
+đầu gối má kề	4
+giàu về bạn, sang về vợ	4
+chiêm chết se, mùa chết nước	4
+ngứa tai gai mắt	14
+nhọn gai mít dai, tẹt gai mít mật	4
+mống cao gió táp, mống áp mưa rào	4
+chết không giấy đắp mặt	14
+chén thù chén tạc	14
+không cơm thế cháo, vô mễ thế khoai	4
+hà tiện cúng bụt thì phải cúng ma	14
+đánh gẫy gối tối mặt	14
+cháy nhà cùng sưởi	14
+xấu lá xấu nem, xấu em xấu chị	14
+gái mạnh về chồng	14
+nắng tháng tám, rám trái bưởi	4
+thứ nhất nêu cao, thứ nhì pháo kêu	4
+chớ đi ngày bảy, chớ về ngày ba	4
+một lần không chín, chín lần chẳng nên	14
+văn có bài, võ có trận	14
+trâu ra mạ vào	4
+vị cây dây cuốn	4
+Nàng Ban ả Tạ	14
+qua sông đấm bòi vào sóng	14
+lúa xới ba lần, ải chần ba đêm	4
+nghèo ngáy sâu, giàu lâu ngáy	14
+rào đường đón ngõ	14
+Ả Tạ nàng Ban	14
+cháo tấm cũng hỏng, cháo lòng cũng trơ	14
+chả có cá, lấy rau má làm trọng	14
+được cả khoang lẫn khoáy	4
+thứ nhất quan sai, thứ hai nợ đòi	4
+đói chửa qua, xít xa đã đến	4
+con nhà lính, tính nhà quan	14
+bè ta, gỗ chú nó	14
+bắt nọn trẻ con, dỗ non người dại	14
+bắc bậc kiêu sa	14
+đau răng ăn cốm	14
+đào ngạch, khoét vách	14
+đánh rắn phải đánh giập đầu	4
+chồng đần dễ khiến, chồng khôn khó chiều	4
+đánh lệnh dắt bò nhà	14
+đánh ghen gái dại	14
+đánh đu với tỉnh	14
+đánh bấy, lại chê đực, cái	14
+đàng cưa vạy, trách lưỡi cưa không ngay	4
+đa thọ đa nhục	14
+dĩ nông vi bản	14
+kẻ nâng bị, người cắt quai	14
+trời đang nắng, cỏ gà trắng thì mưa	4
+chim khôn đậu nóc nhà quan	14
+chưa khỏi rên đã quên thầy	14
+cấp thời bão phật cước	14
+chẳng lấy cũng quấy cho hôi	14
+có đỏ mà nỏ có thơm	14
+nốt ruồi ở cổ, có lỗ tiền chôn	4
+cấy thưa thừa thóc, cấy mau dốc bồ	4
+cá nhảy, ốc cũng nhảy	14
+cả ăn cả mặc lại càng cả lo	14
+binh hùng tướng mạnh	14
+mặn mắm chết dòi	4
+ác giả ác báo	16
+ai lỡ thì ăn	16
+ai cười hở mười cái răng	16
+ai đội mũ lệch xấu mặt người ấy	16
+ai giàu ba họ, ai khó ba đời	16
+áo gấm đi đêm	16
+anh em ai đầy nồi ấy	16
+anh em khinh trước, làng nước khinh sau	16
+anh em nắm nem	16
+anh em như chân như tay	16
+ăn cơm trước kèng	16
+ăn cơm hớt	16
+ăn của đút	16
+ăn da đầu	16
+ăn đằng sóng, nói đằng gió	16
+ăn đời ở kiếp	16
+ăn gan giời, trứng trâu, râu bể	16
+ăn gian nói dối	16
+ăn hối lộ	16
+ăn mày mà đòi xôi gấc	16
+ăn miếng trả miếng	16
+ăn ngon mặc đẹp	16
+ăn như hùm đổ đó	16
+ăn như mỏ khoét	16
+ăn như tằm ăn rỗi	16
+ăn như Thủy Tề đánh vực	16
+ăn no mặc ấm	16
+ăn sung mặc sướng	16
+ăn sung trả ngái	16
+ăn tẹt ga	16
+ăn thật làm giả	16
+ăn tối lo mai	16
+ăn trên ngồi trốc	16
+ăn thô nói tục	16
+âm dương cách biệt	16
+ân đoạn nghĩa tuyệt	16
+ba chân bốn cẳng	16
+bách chiến bách thắng	16
+bách nhân bách khẩu	16
+bán trôn nuôi miệng	16
+bầu dục chấm mắm cáy	16
+biết thân biết phận	16
+bó đũa chọn cột cờ	16
+bỏ con tép bắt con tôm	16
+bóc ngắn cắn dài	16
+bóng đi qua, người ở lại	16
+báo ân báo oán	16
+buôn ngược bán xuôi	16
+bầm gan tím ruột	16
+canh cánh trong lòng	16
+cản mũi kỳ đà	16
+cạn tàu ráo máng	16
+cạn tình cạn nghĩa	16
+chạm dây nói	16
+chạy mất dép	16
+chạy qua hàng thịt	16
+chạy rẽ tóc	16
+chắc như bắp	16
+chặt đôi trôi ghe	16
+chân cứng đá mềm	16
+chân trời góc biển	16
+chém đinh chặt sắt	16
+chết bỏ làng	16
+chết đứng như Từ Hải	16
+chết nửa mùa	16
+chiến thuật ruồi bâu	16
+chỉ bằng cái móng tay	16
+cho lỗ mũi ăn trầu	16
+chơi sát ván	16
+chờ sung rụng	16
+chưa biết chưa chịu	16
+chửi như mất gà	16
+có kiêng có lành	16
+có tật giật mình	16
+có tịch thì rục rịch	16
+cò hến tranh công, ngư ông thủ lợi	16
+con dại cái mang	16
+con ông cháu cha	16
+con rồng cháu tiên	16
+cốt nhục phân li	16
+cơm tẻ mẹ ruột	16
+của ăn của để	16
+cười như được mùa	16
+cười như xé vải	16
+cưng như trứng mỏng	16
+cướp cháo lá đa	16
+có tiền sai được cả thần cả quỷ	16
+dày công vun xới	16
+dây máu ăn phần	16
+dầu sôi lửa bỏng	16
+dục tốc bất đạt	16
+diễn hòa vi quý	16
+dĩ thực vi tiên	16
+dơ đầu chịu báng	16
+dốt đặc cán mai	16
+đá giò lài	16
+đại công cáo thành	16
+đánh chó phải coi mặt chủ	16
+đánh hội đồng	16
+đi bán muối	16
+đi sớm về muộn	16
+điếc không sợ súng	16
+điệu hổ ly sơn	16
+đen như củ tam thất	16
+đen như mực	16
+đòn hội chợ	16
+đứng đắn như cột điện	16
+đứng trên đôi chân của chính mình	16
+đứng trên vai những người khổng lồ	16
+gan bà cố	16
+giả nhân giả nghĩa	16
+giả thần giả quỷ	16
+giấu đầu hở đuôi	16
+giậu đổ bìm leo	16
+gọi đích danh	16
+há miệng chờ ho	16
+há miệng chờ sung	16
+hết tình hết nghĩa	16
+hết xí quách	16
+hữu dũng vô mưu	16
+hát hay không bằng hay hát	16
+im hơi lặng tiếng	16
+im lặng là vàng	16
+khách đến nhà không gà thì vịt	16
+khẩu phật tâm xà	16
+khôn bà cố	16
+khôn đâu đến trẻ khoẻ đâu đến già	16
+khổ trước sướng sau	16
+kiếm một ăn mười	16
+kiết nhân thiên tướng	16
+kinh thiên động địa	16
+kỳ phùng địch thủ	16
+lá ngọc cành vàng	16
+lạt mềm buộc chặt	16
+lâm li bi đát	16
+lên đàn diễn thuyết	16
+lắp ba, lắp bắp	16
+liệu bò đo chuồng	16
+liệu sức đốn cây	16
+lo bò trắng răng	16
+lọ là con mắt tráo trưng mới giầu	16
+lông thòi, đuôi thọt	16
+lợi dụng cơ hội	16
+lành ít dữ nhiều	16
+lớn nhanh như thổi	16
+lù đù vác lu chạy	16
+lương khô có văn hóa	16
+ma cũ bắt nạt ma mới	16
+mã đáo thành công	16
+mả táng hàm chó	16
+mang con bỏ chợ	16
+mãnh hổ nan địch quần hồ	16
+mát cô đơn	16
+mạt cưa mướp đắng	16
+mặt gà chó đuổi	16
+mắt nhắm mắt mở	16
+mặt dày mày dạn	16
+mất trộm mới lò rào dậu	16
+mật ngọt chết ruồi	16
+mây xanh thì nắng mây trắng thì mưa	16
+mẹ cú con tiên, mẹ hiền con thảo	16
+mẹ khen con hát hay	16
+miệng bồ tát, bụng bồ dao găm	16
+miệng bồ tát, dạ ớt ngâm	16
+miệng nam mô, bụng bồ dao găm	16
+mì có người lái	16
+mì không người lái	16
+mình đồng da sắt	16
+môi hở răng lạnh	16
+môi mỏng dính như cánh chuồn chuồn	16
+mồm loa mép giải	16
+một công đôi việc	16
+một điều nhịn bằng chín điều lành	16
+một liều ba bẩy cũng liều	16
+một mất một còn	16
+một mất mười ngờ	16
+một vừa hai phải	16
+mua tận gốc, bán tận ngọn	16
+muốn ăn gắp bỏ cho người	16
+muốn ăn thì lăn vào bếp	16
+mượn hoa kính Phật	16
+mượn gió bẻ măng	16
+mượn gió đẩy thuyền	16
+mừng như mở cờ trong bụng	16
+nam vô tửu như kỳ vô phong	16
+nhật minh yêu trần nhi	16
+nằm gai nếm mật	16
+năng nhặt chặt bị	16
+năng nói năng lỗi	16
+nem công chả phượng	16
+ngang như cua	16
+ngang tài ngang sức	16
+nghề tay trái	16
+nghĩa tử là nghĩa tận	16
+nghiêng nước nghiêng thành	16
+ngồi chưa nóng đít	16
+ngư ông đắc lợi	16
+người ăn thì còn, con ăn thì mất	16
+nhàn cư vi bất thiện	16
+nhăn như cái váy đụp	16
+nhân định thắng thiên	16
+nhạt như nước ốc ao bèo	16
+nhất chín nhì sình	16
+nhất lé, nhì lùn, tam hô, tứ sún	16
+nhất nam viết hữu, thập nữ viết vô	16
+nhất ngôn ký xuất, tứ mã nan truy	16
+nhất xương, nhì da, thứ ba dạc lò	16
+nhìn đui con mắt	16
+nhìn trước ngó sau	16
+nhũn như con chi chi	16
+nó bé nhưng gié nó to	16
+nó lú nhưng chú nó khôn	16
+nói móc lò	16
+nói một đường làm một nẻo	16
+nồi nào úp vung nấy	16
+nỗi đau mất mát	16
+nước ngập tới chân	16
+nước xa không cứu được lửa gần	16
+ông mất tay giò, bà thò chai rượu	16
+ông bảy mươi học ông bảy mốt	16
+ở đâu biết đấy	16
+ơn cha báo đáp, ơn mẹ dưỡng thành	16
+ơn cha nghĩa mẹ	16
+ơn trời biển	16
+phi thương bất phú	16
+phí của giời	16
+phòng bệnh hơn chữa bệnh	16
+qua cầu rút ván	16
+qua sông đấm cò vào sóng	16
+quần là áo lượt	16
+quần lĩnh áo the	16
+quốc sắc thiên hương	16
+quỷ tha ma bắt	16
+ráo nước bọt	16
+râu ông nọ cắm cằm bà kia	16
+rõ như ban ngày	16
+rối như tơ vò	16
+ruột để ngoài da	16
+rút củi đáy nồi	16
+rượu bất khả ép, ép bất khả từ	16
+rượu mua thì uống, rượu cho thì đừng	16
+rượu vào lời ra	16
+sa cơ lỡ vận	16
+sai một li, đi một dặm	16
+sang sông phải lụy đò	16
+sáng tai họ, điếc tai làm	16
+sinh nghề tử nghiệp	16
+sinh li tử biệt	16
+sinh tử chi giao	16
+sống để bụng chết mang theo	16
+sờ mũi làm bố	16
+sơn cùng thủy tận	16
+sơn hào hải vị	16
+sơn lam chướng khí	16
+sông có khúc người có lúc	16
+sống chết có nhau	16
+sùi bọt mép	16
+sự thật mất lòng	16
+sức khỏe là vàng	16
+sinh cư lập nghiệp	16
+tắt lửa tối đèn	16
+tận cùng sơn thủy	16
+thả con săn sắt, bắt con cá rô	16
+tham công tiếc việc	16
+tham sống sợ chết	16
+tham thì thâm, cổ nhân đã dạy	16
+thâm sơn cùng cốc	16
+thất điên bát đảo	16
+thật thà như đếm	16
+thầy bói xem voi	16
+thấy đâu âu đấy	16
+thấy người sang bắt quàng làm họ	16
+thắng không kiêu, bại không nản	16
+thời cơ chín mùi	16
+thời giờ là vàng bạc	16
+thua me gỡ bài cào	16
+thuận nước đẩy thuyền	16
+thừa nước đục thả câu	16
+thừa thắng xông lên	16
+thuốc đắng đả tật, nói thật mất lòng	16
+thượng bất chính, hạ tắc loạn	16
+thượng đội hạ đạp	16
+thượng lộ bình an, nằm ngang giữa đường	16
+tiếc hùi hụi	16
+tiền lận lưng	16
+tiền tươi thóc thật	16
+tiểu phú do cần, đại phú do thiên	16
+tình chàng ý thiếp	16
+tình hết nghĩa còn	16
+tình thuơng mến thương	16
+trà dư tửu hậu	16
+trà tam rượu tứ	16
+trèo cao ngã đau	16
+trêu hoa ghẹo nguyệt	16
+tri pháp phạm pháp	16
+trí thức nửa mùa	16
+trói tay nộp mạng	16
+trọn tình trọn nghĩa	16
+trọng nam khinh nữ	16
+trời long đất lở	16
+trời tru đất diệt	16
+trung quân ái quốc	16
+từa lưa hạt dưa	16
+tứ cố vô thân	16
+tứ tử trình làng	16
+tự cao tự đại	16
+uống mặt gấu	16
+ước cau non trái mùa	16
+ước sao được vậy	16
+vạn sự khởi đầu nan	16
+vắng chủ nhà, gà vọc niêu tôm	16
+văn sĩ nửa mùa	16
+vắt chanh bỏ vỏ	16
+vắt cổ chày ra nước	16
+vật đổi sao dời	16
+vẹn cả đôi đường	16
+vỏ quýt dày, móng tay nhọn	16
+vô pháp vô thiên	16
+vô phương cứu chữa	16
+vơ đũa cả nắm	16
+vu oan giá họa	16
+vùi hoa dập liễu	16
+vụng chèo khéo chống	16
+vụng múa chê đất lệch	16
+vừa ăn cướp vừa la làng	16
+vừa đánh trống vừa ăn cướp	16
+vừa đặt đến môi đã trôi xuống bụng	16
+vững như bàn thạch	16
+xanh vỏ đỏ lòng	16
+xích chó bụi rậm	16
+xơi cả bù loong con tán	16
+xuôi chèo mát mái	16
+xuôi tai cho ngài xơi	16
+xưa như trái đất	16
+mình gửi lại cho bạn	26
+bạn xem giúp mình nhé	26
+bạn kiểm tra giúp mình với	26
+mình cập nhật file rồi	26
+mình gửi bản mới nhất	26
+bên mình đang xử lý	26
+em gửi anh tài liệu nhé	26
+anh xem qua giúp em	26
+chị duyệt giúp em nhé	26
+mình chốt phương án này	26
+mình thống nhất nội dung nhé	26
+mình hẹn lại cuộc họp	26
+tài liệu này cần chỉnh sửa	26
+phần này mình sẽ bổ sung	26
+deadline mình xin lùi lại	26
+cho mình xin thêm thời gian	26
+mình đang đợi phản hồi	26
+khi nào có kết quả	26
+có gì mình trao đổi thêm	26
+mình báo lại sau nhé	26
+nhờ bạn hỗ trợ phần này	26
+bạn gửi mình đường dẫn nhé	26
+mình chưa nhận được email	26
+mình đã phản hồi email rồi	26
+mình xin phép về trước	26
+hôm nay mình làm ở nhà	26
+mình tới văn phòng rồi	26
+mình đang kẹt xe một chút	26
+mình đổi lịch sang chiều	26
+mình cần xác nhận lại	26
+bên khách đã phản hồi chưa	26
+khách hàng cần thêm thông tin	26
+báo giá này còn hiệu lực không	26
+hợp đồng đã được ký chưa	26
+mình cần xin chữ ký	26
+cho mình xin ý kiến nhé	26
+ý kiến của bạn thế nào	26
+mình thấy phương án ổn	26
+phần này chưa rõ lắm	26
+bạn nói rõ hơn được không	26
+mình sẽ ghi lại ý này	26
+mình bổ sung vào biên bản	26
+mọi người có câu hỏi gì không	26
+ai phụ trách đầu việc này	26
+mình nhận phần này nhé	26
+phần còn lại để mình xử lý	26
+việc này cần ưu tiên trước	26
+mình gửi lịch họp qua nhé	26
+mọi người xem lịch giúp mình	26
+cuộc họp dời sang ngày mai	26
+mình xin phép nhắc lại	26
+cảm ơn bạn đã hỗ trợ	26
+mình gửi lại sau khi sửa	26
+mình kiểm tra rồi báo bạn	26
+mình cần trao đổi riêng	26
+trao đổi nhanh một chút nhé	26
+để mình hỏi lại bên liên quan	26
+mình chưa nắm rõ yêu cầu	26
+mình sẽ theo dõi việc này	26
+mình chờ bạn xác nhận nhé	26
+nhờ anh xem giúp em gấp	26
+việc này xong trước thứ sáu	26
+mình xin nghỉ phép ngày mai	26
+hôm nay có tăng ca không	26
+báo cáo tuần đã hoàn tất	26
+phần ngân sách cần cập nhật	26
+kết quả tháng này khá tốt	26
+chúng ta cần thống nhất mục tiêu	26
+mình đề xuất phương án khác	26
+có thể giảm phạm vi công việc	26
+mình chuyển tiếp email cho bạn	26
+bạn đã xem tin nhắn chưa	26
+bản trình bày cần sửa thêm	26
+mình kiểm tra lại số liệu	26
+cho mình xin biên bản họp	26
+nhớ cập nhật tiến độ giúp mình	26
+đầu việc này ai đang giữ	26
+mình đang xử lý ưu tiên	26
+việc này để tuần sau nhé	26
+chưa có cập nhật mới bạn ạ	26
+ăn cơm chưa con	26
+về tới nhà chưa con	26
+nhớ mặc thêm áo nhé	26
+đi đường cẩn thận nha	26
+có gì gọi mẹ nhé	26
+để mẹ làm cho	26
+con ăn thêm chút nữa	26
+đừng thức khuya nữa nhé	26
+sáng mai nhớ dậy sớm	26
+đi ngủ đi con	26
+mẹ để phần cơm đó	26
+bố chờ con ngoài cửa	26
+con lấy chìa khóa chưa	26
+nhớ khóa cửa khi ra ngoài	26
+mua giúp mẹ bó rau	26
+lát nữa ghé chợ nhé	26
+về nhà nhớ gọi điện	26
+có tiền trong ví không	26
+đừng quên mang ô nhé	26
+hôm nay đi làm có mệt không	26
+công việc dạo này ổn không	26
+cuối tuần về ăn cơm nhé	26
+nhà mình ăn gì tối nay	26
+để dành phần cho bố	26
+mẹ nói rồi mà con	26
+bố đã nhắc bao nhiêu lần	26
+con biết lỗi chưa nào	26
+đừng cãi mẹ nữa nha	26
+thôi chuyện qua rồi con	26
+mẹ chỉ lo cho con thôi	26
+con lớn rồi tự quyết đi	26
+có người yêu chưa vậy	26
+bao giờ dẫn bạn về nhà	26
+mẹ hỏi chút thôi mà	26
+bố đùa chút thôi con	26
+nói thế chứ mẹ thương	26
+con về rồi đó hả	26
+đi chơi nhớ về sớm	26
+nhớ nhắn tin khi tới nơi	26
+nhà có khách đó con	26
+cả nhà đợi con ăn cơm	26
+con đừng lo chuyện tiền bạc	26
+để bố xem lại cho	26
+mẹ để dành quà cho con	26
+lâu rồi chưa về thăm nhà	26
+hôm nay mẹ nấu món con thích	26
+cuối tuần mình về quê	26
+trời mưa nhớ mang áo mưa	26
+thấy ai thì chào người ta	26
+khách tới thì mở cửa nhé	26
+có gì nói mẹ nghe	26
+mẹ không giận đâu	26
+bố tin con làm được	26
+về đến nơi báo một tiếng	26
+hôm nay em xinh thế	26
+em cười đẹp lắm đó	26
+nói chuyện với em vui thật	26
+anh muốn gặp em nữa	26
+em có rảnh cuối tuần không	26
+mình đi cà phê nhé	26
+cho anh mời em bữa tối	26
+em thích ăn món gì	26
+anh nhớ em một chút	26
+nhớ em nhiều hơn một chút	26
+tối nay em có bận không	26
+em về tới nhà chưa	26
+nhắn anh khi về đến nơi	26
+cạnh em anh thấy vui	26
+nụ cười em làm anh vui	26
+em có muốn đi dạo không	26
+em đang nghĩ gì vậy	26
+anh sẽ chờ câu trả lời	26
+hôm nay nhớ em ghê	26
+anh thấy nhớ em rồi	26
+em làm anh bối rối quá	26
+nhìn em anh quên mất lời	26
+có em ngày vui hơn	26
+mình nói chuyện thêm nhé	26
+em cho anh xin số nhé	26
+anh xin phép làm quen	26
+mình gặp nhau đúng lúc	26
+em có người thương chưa	26
+anh có thể gọi em không	26
+anh mời em đi ăn nhé	26
+mai mình gặp nhau nhé	26
+em thích hoa gì nhất	26
+gửi em một lời chúc ngủ ngon	26
+chúc em ngày mới vui vẻ	26
+em kể anh nghe đi	26
+anh thích nghe em nói	26
+cảm ơn em đã ở đây	26
+không gặp em thấy nhớ	26
+em là điều dễ thương nhất	26
+trái tim anh hơi loạn nhịp	26
+anh nghiêm túc đó nhé	26
+mình thử hẹn hò nhé	26
+anh thích em thật lòng	26
+chờ anh một chút nhé	26
+ngồi thêm với anh chút nữa	26
+đi với anh nhé	26
+dạo này bạn thế nào	26
+lâu rồi không gặp bạn	26
+hôm nay bạn khỏe không	26
+bạn đang làm gì đó	26
+cuối tuần có kế hoạch chưa	26
+hôm nay trời đẹp quá	26
+ngoài kia mưa lớn lắm	26
+trời nóng ghê luôn á	26
+mình đói bụng quá rồi	26
+cà phê hôm nay ngon ghê	26
+bạn muốn uống gì không	26
+để mình gọi món nhé	26
+cho mình xin cái này	26
+làm ơn chờ một chút	26
+xin lỗi mình đến trễ	26
+không sao đâu bạn	26
+có chuyện gì vậy bạn	26
+kể mình nghe với	26
+thật vậy hả bạn	26
+mình cũng nghĩ vậy đó	26
+để mình xem thử nha	26
+cứ từ từ thôi bạn	26
+hôm nay bận quá trời	26
+mình quên mất tiêu rồi	26
+vậy cũng được đó	26
+chắc là ổn thôi mà	26
+gặp lại bạn sau nhé	26
+chúc bạn buổi tối vui	26
+đi về cẩn thận nhé	26
+có gì nhắn mình nha	26
+mình gọi lại sau nhé	26
+đang ở đâu vậy bạn	26
+chờ mình năm phút nhé	26
+mình ra liền đây	26
+tới nơi nhắn mình nha	26
+bạn nói tiếp đi	26
+mình nghe đây nè	26
+ừ mình biết rồi	26
+thôi mình đi trước nhé	26
+mai gặp lại nha	26
+có gì cứ nói thẳng	26
+đừng nghĩ nhiều quá	26
+chuyện nhỏ thôi mà	26
+mọi thứ sẽ ổn thôi	26
+hôm nay vui ghê á	26
+mình chưa hiểu lắm	26
+bạn giải thích giúp mình	26
+ý bạn là sao vậy	26
+có phải vậy không ta	26
+mình hỏi thiệt đó nha	26
+chắc bạn nhầm rồi đó	26
+ừ cũng có lý	26
+nghe có vẻ hợp lý	26
+để mình suy nghĩ thêm	26
+việc này tính sau nha	26
+thôi bỏ qua đi bạn	26
+có gì vui kể nghe	26
+tui nói thiệt đó nghen	26
+thiệt tình luôn á	26
+có biết gì đâu trời	26
+mới đó mà hết ngày	26
+bữa nay sao rồi bạn	26
+rảnh thì ghé chơi nha	26
+ăn gì chưa đó	26
+đợi lâu chưa bạn	26
+mình mới tới nè	26
+ở đây đông ghê	26
+đi đâu cũng kẹt xe	26
+để mình chở bạn về	26
+đừng khách sáo nha	26
+có gì đâu mà ngại	26
+vậy hẹn bữa khác	26
+nhớ giữ sức khỏe nha	26
+mệt thì nghỉ chút đi	26
+ăn uống đàng hoàng nha	26
+coi chừng cảm lạnh đó	26
+uống nước nhiều vào	26
+Trà Vinh là vùng đất giao thoa văn hóa Kinh Khmer Hoa	30
+Trà Vinh có cộng đồng người Khmer đông đảo	30
+Trà Vinh có nhiều ngôi chùa Khmer cổ kính	30
+Trà Vinh nổi tiếng với những hàng cây cổ thụ	30
+Trà Vinh mang nét bình dị của miền sông nước	30
+Trà Vinh có nhiều món ngon đậm vị miền Tây	30
+Trà Vinh có những vườn dừa xanh mát	30
+Trà Vinh là điểm hẹn của những người yêu văn hóa Khmer	30
+Trà Vinh có nhiều lễ hội truyền thống đặc sắc	30
+Trà Vinh về đêm yên bình và dễ chịu	30
+Trà Vinh quê mình ngày càng đổi mới	30
+Trà Vinh quê tôi có nhiều món ngon	30
+Trà Vinh trong ký ức vẫn thân thương	30
+Trà Vinh luôn khiến người ta nhớ mãi	30
+Trà Vinh có Ao Bà Om rợp bóng cây cổ thụ	30
+Trà Vinh có chùa Âng mang kiến trúc Khmer	30
+Trà Vinh có Bảo tàng Văn hóa dân tộc Khmer	30
+Trà Vinh có chùa Hang nổi tiếng với nghề điêu khắc gỗ	30
+Trà Vinh có chùa Cò với đàn cò về làm tổ	30
+Trà Vinh có chùa Vàm Ray với kiến trúc nổi bật	30
+Trà Vinh có biển Ba Động lộng gió	30
+Trà Vinh có Cồn Chim xanh mát giữa sông nước	30
+Trà Vinh có Cồn Hô bình yên và xanh mát	30
+Trà Vinh có những con đường rợp bóng cây	30
+Trà Vinh có những ngôi chùa nằm giữa phum sóc	30
+Trà Vinh có nhiều làng nghề truyền thống	30
+Trà Vinh có làng văn hóa du lịch Khmer	30
+Trà Vinh có những vườn cây ăn trái trĩu quả	30
+Trà Vinh có vùng biển và những cửa sông rộng	30
+Trà Vinh có nhiều cảnh đẹp để khám phá	30
+Trà Vinh có những góc nhỏ rất đỗi bình yên	30
+Trà Vinh nổi tiếng với dừa sáp Cầu Kè	30
+Trà Vinh nổi tiếng với bún nước lèo thơm ngon	30
+Trà Vinh nổi tiếng với món bún suông độc đáo	30
+Trà Vinh có bánh canh Bến Có đậm đà	30
+Trà Vinh có bánh tét Trà Cuôn thơm dẻo	30
+Trà Vinh có cốm dẹp thơm mùi nếp mới	30
+Trà Vinh có tôm khô Vĩnh Kim nổi tiếng	30
+Trà Vinh có chù ụ rang me đậm vị biển	30
+Trà Vinh có cháo ám cá lóc dân dã	30
+Trà Vinh có nước mắm rươi thơm đặc trưng	30
+Trà Vinh có trái quách chua ngọt lạ miệng	30
+Trà Vinh có mật hoa dừa ngọt dịu	30
+Trà Vinh có nhiều món ngon làm quà	30
+Trà Vinh ăn gì cũng thấy đậm đà hương vị	30
+Trà Vinh đi đâu cũng gặp món ngon	30
+Trà Vinh có món nào bạn thích nhất	30
+Trà Vinh ăn bún nước lèo là đúng bài	30
+Trà Vinh mua dừa sáp làm quà nha	30
+Trà Vinh có món bánh tét ăn hoài không ngán	30
+Trà Vinh có lễ hội Ok Om Bok rộn ràng	30
+Trà Vinh có lễ hội đua ghe Ngo sôi nổi	30
+Trà Vinh đón Tết Chôl Chnăm Thmây vui lắm	30
+Trà Vinh có lễ Sene Dolta ấm cúng	30
+Trà Vinh còn lưu giữ nghệ thuật múa Rô băm	30
+Trà Vinh có nghệ thuật Dù kê giàu bản sắc	30
+Trà Vinh có điệu múa Rom Vong vui nhộn	30
+Trà Vinh có tiếng nhạc ngũ âm rộn ràng	30
+Trà Vinh có những đội ghe Ngo đầy khí thế	30
+Trà Vinh có nhiều câu chuyện văn hóa thú vị	30
+Trà Vinh là nơi đáng ghé thăm một lần	30
+Trà Vinh đi một lần vẫn muốn quay lại	30
+Trà Vinh mùa nào cũng có điều hay	30
+Trà Vinh cuối tuần này mình đi đâu	30
+Trà Vinh chuyến này mình đi cùng nhau nhé	30
+Trà Vinh có gần chỗ bạn đang ở không	30
+Trà Vinh quê bạn có món gì ngon	30
+Trà Vinh ngày xưa có khác bây giờ không	30
+Trà Vinh trong mắt bạn như thế nào	30
+Trà Vinh có làm bạn nhớ miền Tây không	30
+Trà Vinh bình yên vậy mà thương ghê	30
+Trà Vinh dễ thương như người miền Tây	30
+Trà Vinh xa rồi mà vẫn nhớ nhà	30
+Trà Vinh nắng lên đẹp quá trời	30
+Trà Vinh mưa xuống nghe lòng dịu lại	30
+Trà Vinh mình hẹn nhau dịp gần nhất	30
+Trà Vinh có dịp mình dẫn bạn đi chơi	30
+Trà Vinh đi chậm mới thấy hết cái hay	30
+Trà Vinh có nhiều điều để kể lắm	30
+Sài Gòn là thành phố không ngủ	30
+Sài Gòn lúc nào cũng đông vui	30
+Sài Gòn buổi sáng kẹt xe ghê	30
+Sài Gòn buổi tối lên đèn đẹp quá	30
+Sài Gòn có nhiều quán ăn ngon	30
+Sài Gòn có món cơm tấm sườn nướng	30
+Sài Gòn có bánh mì nóng giòn	30
+Sài Gòn có nhiều quán cà phê xinh	30
+Sài Gòn uống cà phê sữa đá là chuẩn	30
+Sài Gòn đi ăn ốc khuya không	30
+Sài Gòn có nhiều món ăn đường phố	30
+Sài Gòn lúc mưa đường nào cũng ngập	30
+Sài Gòn mưa bất chợt như thường lệ	30
+Sài Gòn nắng lên là nóng muốn xỉu	30
+Sài Gòn có Chợ Bến Thành nổi tiếng	30
+Sài Gòn có phố đi bộ Nguyễn Huệ	30
+Sài Gòn có Dinh Độc Lập giữa trung tâm	30
+Sài Gòn có Bưu điện Thành phố cổ kính	30
+Sài Gòn có Nhà thờ Đức Bà quen thuộc	30
+Sài Gòn có nhiều bảo tàng đáng ghé thăm	30
+Sài Gòn có khu Chợ Lớn đông vui	30
+Sài Gòn có những con hẻm nhiều món ngon	30
+Sài Gòn có nhiều công viên xanh mát	30
+Sài Gòn đi đâu cũng thấy quán cà phê	30
+Sài Gòn có nhiều chỗ vui chơi cuối tuần	30
+Sài Gòn về đêm vẫn còn nhộn nhịp	30
+Sài Gòn chạy xe một vòng cho khuây khỏa	30
+Sài Gòn cuối tuần mình đi đâu chơi	30
+Sài Gòn hôm nay có gì vui không	30
+Sài Gòn có làm bạn nhớ nhà không	30
+Sài Gòn đông người mà vẫn thấy thân quen	30
+Sài Gòn xa hoa nhưng tình người ấm áp	30
+Sài Gòn có nhiều cơ hội để bắt đầu	30
+Sài Gòn là nơi nhiều người chọn lập nghiệp	30
+Sài Gòn chiều nay mình gặp nhau nhé	30
+Sài Gòn tan tầm đường đông quá trời	30
+Sài Gòn có chuyến xe buýt nào tiện không	30
+Sài Gòn đi metro có nhanh hơn không	30
+Sài Gòn hôm nay nóng hơn hôm qua	30
+Sài Gòn mưa rồi nhớ mang áo mưa nha	30
+Hà Nội là thủ đô nghìn năm văn hiến	30
+Hà Nội có Hồ Gươm giữa lòng thành phố	30
+Hà Nội có phố cổ đông vui và nhộn nhịp	30
+Hà Nội có Văn Miếu Quốc Tử Giám	30
+Hà Nội có Hoàng thành Thăng Long cổ kính	30
+Hà Nội có cầu Long Biên nhiều dấu ấn	30
+Hà Nội có hồ Tây lộng gió	30
+Hà Nội có những hàng cây xanh mát	30
+Hà Nội mùa thu đẹp dịu dàng	30
+Hà Nội mùa đông lạnh mà thơ mộng	30
+Hà Nội mùa hè nóng oi ả	30
+Hà Nội mùa xuân có mưa phùn	30
+Hà Nội có cốm làng Vòng thơm dịu	30
+Hà Nội có phở nóng ăn sáng rất ngon	30
+Hà Nội có bún chả thơm lừng	30
+Hà Nội có chả cá Lã Vọng nổi tiếng	30
+Hà Nội có cà phê trứng béo thơm	30
+Hà Nội có bánh cuốn nóng buổi sáng	30
+Hà Nội có nhiều món ngon phố cổ	30
+Hà Nội ăn kem Tràng Tiền nhé	30
+Hà Nội đi dạo quanh Hồ Gươm không	30
+Hà Nội có nhiều bảo tàng đáng tham quan	30
+Hà Nội có những con phố rất riêng	30
+Hà Nội mỗi mùa lại mang vẻ đẹp khác	30
+Hà Nội buổi sáng yên bình đến lạ	30
+Hà Nội buổi tối phố xá lên đèn	30
+Hà Nội cuối tuần có phố đi bộ	30
+Hà Nội có nhiều quán cà phê xinh	30
+Hà Nội tắc đường vào giờ tan tầm	30
+Hà Nội mưa phùn nhớ mặc áo ấm	30
+Hà Nội hôm nay lạnh hơn hôm qua	30
+Hà Nội có làm bạn nhớ một người không	30
+Hà Nội xa rồi mà vẫn nhớ thương	30
+Hà Nội trong lòng mình vẫn thân quen	30
+Hà Nội là nơi mình muốn quay lại	30
+Hà Nội chuyến này mình đi cùng nhau nhé	30
+Hà Nội có chỗ nào ngắm hoàng hôn đẹp	30
+Hà Nội đi chơi một ngày có đủ không	30
+Hà Nội có món gì bạn thích nhất	30
+Hà Nội có nhiều góc nhỏ bình yên	30
+Hà Nội giữ lại bao nhiêu ký ức đẹp	30
+Vĩnh Long nằm giữa miền sông nước	30
+Vĩnh Long có nhiều cù lao xanh mát	30
+Vĩnh Long có cù lao An Bình nổi tiếng	30
+Vĩnh Long có những vườn trái cây trĩu quả	30
+Vĩnh Long có bưởi Năm Roi Mỹ Hòa	30
+Vĩnh Long có khoai lang Bình Tân nổi tiếng	30
+Vĩnh Long có cam sành Tam Bình thơm ngọt	30
+Vĩnh Long có thanh trà chua ngọt	30
+Vĩnh Long có làng nghề gạch gốm Mang Thít	30
+Vĩnh Long có những lò gạch đỏ ven sông	30
+Vĩnh Long có cầu Mỹ Thuận bắc qua sông Tiền	30
+Vĩnh Long có bến cảng ngắm hoàng hôn	30
+Vĩnh Long có nhiều homestay miệt vườn	30
+Vĩnh Long chèo xuồng qua những con rạch nhỏ	30
+Vĩnh Long đi thăm vườn trái cây nha	30
+Vĩnh Long có nhiều món ngon dân dã	30
+Vĩnh Long ăn cá tai tượng chiên xù không	30
+Vĩnh Long có bánh tráng cù lao Mây	30
+Vĩnh Long có tàu hủ ky Bình Minh	30
+Vĩnh Long có nhiều đặc sản làm quà	30
+Vĩnh Long có những con đường quê yên bình	30
+Vĩnh Long mùa trái cây vui lắm	30
+Vĩnh Long về đêm yên tĩnh và dễ chịu	30
+Vĩnh Long quê mình ngày càng đổi mới	30
+Vĩnh Long quê bạn có món gì ngon	30
+Vĩnh Long có gần chỗ bạn không	30
+Vĩnh Long cuối tuần mình đi chơi nhé	30
+Vĩnh Long chuyến này mình về thăm ngoại	30
+Vĩnh Long đi một lần vẫn muốn quay lại	30
+Vĩnh Long có gì vui để khám phá	30
+Vĩnh Long có nhiều cảnh đẹp miền Tây	30
+Vĩnh Long người dân hiền hòa dễ mến	30
+Vĩnh Long có làm bạn nhớ quê nhà không	30
+Vĩnh Long mình hẹn nhau mùa trái chín	30
+Vĩnh Long đi chậm mới thấy miền Tây đẹp	30
+Vĩnh Long có nắng vàng trên vườn cây	30
+Vĩnh Long mưa xuống mát cả vườn nhà	30
+Vĩnh Long có nhiều chuyện hay để kể	30
+Vĩnh Long thương quá biết nói sao	30
+Vĩnh Long về rồi chẳng muốn đi xa	30

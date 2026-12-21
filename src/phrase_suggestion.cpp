@@ -1,8 +1,10 @@
 #include "phrase_suggestion.h"
 
 #include <algorithm>
+#include <cmath>
 #include <cstdint>
 #include <fstream>
+#include <optional>
 #include <string_view>
 #include <unordered_map>
 #include <unordered_set>
@@ -195,9 +197,19 @@ void PhraseDictionary::add(const std::vector<std::string> &words,
   if (bucket.empty()) {
     firstWordsByBase_.emplace(baseLetters(keys[0]), keys[0]);
   }
+  // Cộng độ ưu tiên của cụm vào cách viết có dấu của từng chữ, mỗi chữ một
+  // lần, để chữ lẻ trong chữ viết liền lấy được cách viết hay gặp nhất.
+  std::unordered_set<std::string> seen;
+  for (const auto &word : keys) {
+    if (!seen.insert(word).second) {
+      continue;
+    }
+    wordsByBase_[baseLetters(word)][word] += priority;
+  }
   bucket.push_back(entries_.size());
-  entries_.push_back(
-      {joinWords(words, 0), std::move(key), keys.size(), priority});
+  auto baseKey = baseLetters(key);
+  entries_.push_back({joinWords(words, 0), std::move(key), std::move(baseKey),
+                      keys.size(), priority});
 }
 
 void PhraseDictionary::load(std::istream &data) {
@@ -365,6 +377,132 @@ PhraseDictionary::match(std::string_view textBeforeCursor, std::size_t limit,
                    partialWord, item.matched});
   }
   return mergePhraseMatches(std::move(out), {}, limit);
+}
+
+std::vector<PhraseMatch>
+PhraseDictionary::splitJoined(std::string_view textBeforeCursor) const {
+  // Chữ dài hơn thì số cách tách tăng nhanh, gõ liền cả câu cũng hiếm.
+  constexpr std::size_t kMinJoinedLetters = 4;
+  constexpr std::size_t kMaxJoinedLetters = 40;
+  constexpr std::size_t kMaxWordLetters = 7;
+  constexpr std::size_t kMaxPhraseWords = 4;
+  if (textBeforeCursor.empty() || textBeforeCursor.back() == ' ' ||
+      !endsWithWordChar(textBeforeCursor)) {
+    return {};
+  }
+  auto typed = splitWords(textBeforeCursor, true);
+  if (typed.keys.empty()) {
+    return {};
+  }
+  const auto &partialWord = typed.words.back();
+  const auto joined = baseLetters(typed.keys.back());
+  if (joined.size() < kMinJoinedLetters || joined.size() > kMaxJoinedLetters ||
+      !std::ranges::all_of(joined,
+                           [](char c) { return c >= 'a' && c <= 'z'; }) ||
+      wordsByBase_.contains(joined)) {
+    return {};
+  }
+
+  // Các chữ có thật bắt đầu ở mỗi vị trí, theo độ dài.
+  const auto n = joined.size();
+  std::vector<std::vector<std::size_t>> wordEnds(n);
+  for (std::size_t start = 0; start < n; ++start) {
+    for (std::size_t length = 1;
+         length <= kMaxWordLetters && start + length <= n; ++length) {
+      if (wordsByBase_.contains(joined.substr(start, length))) {
+        wordEnds[start].push_back(start + length);
+      }
+    }
+  }
+
+  // Ít mảnh nhất thắng, mảnh là một cụm trong từ điển hay một chữ lẻ; chữ lẻ
+  // tính nặng hơn vì dấu của nó chỉ đoán theo chữ hay gặp. Bằng nhau thì lấy
+  // cụm hay gặp hơn.
+  struct Best {
+    int cost = 0;
+    double score = 0;
+    std::size_t words = 0;
+    bool hasPhrase = false;
+    std::string text;
+  };
+  constexpr int kPhraseCost = 2;
+  constexpr int kWordCost = 3;
+  std::vector<std::optional<Best>> best(n + 1);
+  best[0] = Best{};
+  const auto better = [](const Best &a, const std::optional<Best> &b) {
+    return !b || a.cost < b->cost || (a.cost == b->cost && a.score > b->score);
+  };
+  for (std::size_t start = 0; start < n; ++start) {
+    if (!best[start]) {
+      continue;
+    }
+    const auto &from = *best[start];
+    // Duyệt mọi dãy 1 tới 4 chữ có thật bắt đầu từ `start`.
+    std::vector<std::pair<std::size_t, std::string>> stack{{start, {}}};
+    while (!stack.empty()) {
+      auto [at, words] = std::move(stack.back());
+      stack.pop_back();
+      const auto count =
+          words.empty()
+              ? 0
+              : static_cast<std::size_t>(std::ranges::count(words, ' ')) + 1;
+      if (count >= kMaxPhraseWords || at >= n) {
+        continue;
+      }
+      for (const auto end : wordEnds[at]) {
+        auto next = words.empty() ? joined.substr(at, end - at)
+                                  : words + ' ' + joined.substr(at, end - at);
+        stack.emplace_back(end, next);
+        Best candidate = from;
+        candidate.words += count + 1;
+        if (!candidate.text.empty()) {
+          candidate.text.push_back(' ');
+        }
+        if (count == 0) {
+          // Chữ lẻ lấy cách viết có dấu hay gặp nhất.
+          const auto word = std::ranges::max_element(
+              wordsByBase_.at(next),
+              [](const auto &a, const auto &b) { return a.second < b.second; });
+          candidate.cost += kWordCost;
+          candidate.score += std::log1p(word->second);
+          candidate.text += word->first;
+        } else {
+          const Entry *entry = nullptr;
+          const auto first = next.substr(0, next.find(' '));
+          for (auto it = firstWordsByBase_.lower_bound({first, {}});
+               it != firstWordsByBase_.end() && it->first == first; ++it) {
+            for (const auto index : byFirstWord_.at(it->second)) {
+              const auto &item = entries_[index];
+              if (item.baseKey == next &&
+                  (!entry || item.priority > entry->priority)) {
+                entry = &item;
+              }
+            }
+          }
+          if (!entry) {
+            continue;
+          }
+          candidate.cost += kPhraseCost;
+          candidate.score += std::log1p(entry->priority);
+          candidate.hasPhrase = true;
+          candidate.text += entry->text;
+        }
+        if (better(candidate, best[end])) {
+          best[end] = std::move(candidate);
+        }
+      }
+    }
+  }
+  const auto &result = best[n];
+  if (!result || !result->hasPhrase || result->words < 2) {
+    return {};
+  }
+  uint32_t first = 0;
+  fcitx::utf8::getNextChar(partialWord.begin(), partialWord.end(), &first);
+  auto completion = lowerVietnamese(first) != first
+                        ? capitalizeFirst(result->text)
+                        : result->text;
+  return {{completion, completion, partialWord, 0}};
 }
 
 std::vector<PhraseMatch>
