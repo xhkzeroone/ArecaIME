@@ -290,6 +290,7 @@ void ArecaEngine::selectPhrase(fcitx::InputContext &inputContext,
                  << " replaced=" << match.replaced;
   }
   lastPhraseSpaceUsec_ = 0;
+  lastPhraseSpaceMatch_.reset();
   // Kèm dấu cách để gõ tiếp chữ sau, và để gợi ý cho chữ kế tiếp hiện luôn.
   auto completion = std::move(match.completion) + ' ';
   // Đang gõ dở một chữ: xoá chữ đó rồi gõ cả chữ gợi ý. Chữ trước con trỏ chỉ
@@ -409,10 +410,25 @@ void ArecaEngine::releasePhraseSpace(fcitx::InputContext &inputContext) {
   // Hai lần Space liền nhau, lần sau nhả mà không bấm số: chọn gợi ý đầu.
   if (lastPhraseSpaceUsec_ != 0 &&
       phraseSpacePressUsec_ - lastPhraseSpaceUsec_ <= kPhraseDoubleSpaceUsec) {
+    // Chọn gợi ý đang hiện lúc bấm Space đầu, kèm xoá dấu cách Space đó đã gõ
+    // sau chữ đang gõ dở.
+    if (lastPhraseSpaceMatch_) {
+      auto match = std::move(*lastPhraseSpaceMatch_);
+      lastPhraseSpaceMatch_.reset();
+      if (!match.replaced.empty()) {
+        match.replaced += ' ';
+      }
+      selectPhrase(inputContext, std::move(match), true);
+      return;
+    }
     if (const auto *match = phraseCandidate(inputContext, 0)) {
       selectPhrase(inputContext, *match, true);
       return;
     }
+  }
+  std::optional<PhraseMatch> shown;
+  if (const auto *match = phraseCandidate(inputContext, 0)) {
+    shown = *match;
   }
   // Gõ dấu cách đã hoãn qua đúng đường phím thường, để Bamboo kết thúc chữ
   // và kiểm tra chính tả như khi nhấn Space.
@@ -429,6 +445,7 @@ void ArecaEngine::releasePhraseSpace(fcitx::InputContext &inputContext) {
     inputContext.forwardKey(phraseSpaceKey_, true);
   }
   lastPhraseSpaceUsec_ = phraseSpacePressUsec_;
+  lastPhraseSpaceMatch_ = std::move(shown);
 }
 
 } // namespace areca

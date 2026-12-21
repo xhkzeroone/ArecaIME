@@ -723,6 +723,7 @@ void ArecaEngine::keyEvent(const fcitx::InputMethodEntry &,
                                    key.sym() == FcitxKey_space
                                ? fcitx::now(CLOCK_MONOTONIC)
                                : 0;
+    lastPhraseSpaceMatch_.reset();
   }
   if (!event.isRelease() &&
       (config_.phraseSuggestion.value() || isPhraseSuggesting(*inputContext))) {

@@ -2,6 +2,7 @@
 
 #include <future>
 #include <memory>
+#include <optional>
 #include <string>
 #include <unordered_map>
 #include <vector>
@@ -240,6 +241,9 @@ private:
   bool learnedPhrasesDirty_ = false;
   // Lúc bấm Space gõ xong chữ gần nhất, 0 nếu phím sau đó không phải Space.
   uint64_t lastPhraseSpaceUsec_ = 0;
+  // Gợi ý đầu đang hiện lúc bấm Space trước đó; Space đó gõ xong chữ nên hàng
+  // gợi ý đã đổi sang chữ kế tiếp khi bấm Space lần hai.
+  std::optional<PhraseMatch> lastPhraseSpaceMatch_;
   // Space đang giữ khi danh sách gợi ý hiện, chưa gõ ra.
   bool phraseSpaceHeld_ = false;
   // Enter vừa gõ: không hiện lại gợi ý tới phím kế tiếp, kể cả khi chữ đang gõ
