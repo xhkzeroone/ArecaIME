@@ -129,9 +129,12 @@ bool ArecaEngine::englishPhrasesReady() {
   }
   if (!englishPhrasesLoad_.valid()) {
     englishPhrasesLoad_ = std::async(std::launch::async, [] {
-      auto english = std::make_unique<PhraseDictionary>();
-      english->loadFile(ARECA_PHRASE_EN_DATA_PATH);
-      return english;
+      LoadedEnglish loaded{std::make_unique<PhraseDictionary>(),
+                           std::make_unique<TelexEnglishTable>()};
+      loaded.phrases->loadFile(ARECA_PHRASE_EN_DATA_PATH);
+      // Chữ tiếng Anh Telex gõ thành chữ khác, như "is" thành "í".
+      loaded.telex->loadFile(ARECA_TELEX_EN_DATA_PATH);
+      return loaded;
     });
     return false;
   }
@@ -139,10 +142,16 @@ bool ArecaEngine::englishPhrasesReady() {
       std::future_status::ready) {
     return false;
   }
-  englishPhrases_ = englishPhrasesLoad_.get();
+  auto loaded = englishPhrasesLoad_.get();
+  englishPhrases_ = std::move(loaded.phrases);
+  telexEnglish_ = std::move(loaded.telex);
   if (!englishPhrases_->size()) {
     FCITX_ERROR() << "areca: phrase suggestion cannot read "
                   << ARECA_PHRASE_EN_DATA_PATH;
+  }
+  if (!telexEnglish_->size()) {
+    FCITX_ERROR() << "areca: phrase suggestion cannot read "
+                  << ARECA_TELEX_EN_DATA_PATH;
   }
   return true;
 }
@@ -245,6 +254,12 @@ void ArecaEngine::refreshPhraseSuggestions(fcitx::InputContext &inputContext) {
     // Chữ không dấu gõ liền như "anhyeuem": gợi ý tách và thêm dấu lên đầu.
     matches = mergePhraseMatches(phraseDictionary_->splitJoined(text),
                                  std::move(matches), kMaxPhraseCandidates);
+    // Chữ tiếng Anh Telex gõ thành chữ khác, như "is" ra "í": gợi ý lại, xếp
+    // sau gợi ý tiếng Việt.
+    if (config_.phraseSuggestionEnglish.value() && englishPhrasesReady()) {
+      matches = appendTelexEnglish(std::move(matches), text, *telexEnglish_,
+                                   kMaxPhraseCandidates);
+    }
   }
   if (matches.empty()) {
     hidePhraseSuggestions(inputContext);

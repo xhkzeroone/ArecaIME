@@ -62,6 +62,9 @@ public:
   // Rỗng khi không tách được hay chữ đó vốn là một chữ.
   std::vector<PhraseMatch> splitJoined(std::string_view textBeforeCursor) const;
 
+  // `word` là đúng một chữ có trong từ điển, không phân biệt chữ hoa.
+  bool hasWord(std::string_view word) const;
+
 private:
   struct Entry {
     // Cụm giữ nguyên chữ hoa để gõ ra, và bản chữ thường để so.
@@ -88,6 +91,31 @@ private:
   std::unordered_map<std::string, std::unordered_map<std::string, int>>
       wordsByBase_;
 };
+
+// Chữ tiếng Anh mà Telex gõ thành chữ khác, như "is" thành "í", tra theo chữ
+// hiện ra. Dạng TSV "chữ hiện ra<TAB>chữ tiếng Anh", chữ hay gặp trước.
+class TelexEnglishTable {
+public:
+  void load(std::istream &data);
+  // Trả về false nếu không mở được file.
+  bool loadFile(const std::string &path);
+  std::size_t size() const { return size_; }
+  // Các chữ tiếng Anh gõ ra `rendered` viết thường, hay gặp trước; nullptr
+  // khi không có.
+  const std::vector<std::string> *find(std::string_view rendered) const;
+
+private:
+  std::unordered_map<std::string, std::vector<std::string>> words_;
+  std::size_t size_ = 0;
+};
+
+// Chữ đang gõ dở ở cuối `textBeforeCursor` là chữ Telex gõ ra từ chữ tiếng Anh
+// trong `table`: thêm chữ tiếng Anh đó sau các gợi ý trong `matches`, vì gợi ý
+// tiếng Việt ưu tiên hơn, nhưng danh sách đầy thì bỏ gợi ý cuối để luôn hiện.
+std::vector<PhraseMatch> appendTelexEnglish(std::vector<PhraseMatch> matches,
+                                            std::string_view textBeforeCursor,
+                                            const TelexEnglishTable &table,
+                                            std::size_t limit);
 
 // Chọn gợi ý tiếng Anh khi chúng khớp nhiều chữ đã gõ hơn gợi ý tiếng Việt,
 // như sau "of" hay "thank you", hoặc khi tiếng Việt không có gợi ý nào. Hoà thì

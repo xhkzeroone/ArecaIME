@@ -37,6 +37,29 @@ Cite the collection as: D. Goldhahn, T. Eckart and U. Quasthoff, "Building
 Large Monolingual Dictionaries at the Leipzig Corpora Collection: From 100 to
 200 Languages", Proceedings of LREC 2012.
 
+## English words typed through Telex
+
+`telex-english.tsv` lists the Vietnamese words Telex 2 shows when an English
+word is typed, such as "í" for "is" or "tét" for "test", followed by the English
+word. When English suggestions are on, Areca suggests the English word again
+after the Vietnamese suggestions. Only words that Bamboo keeps once the word is
+finished are listed. A word that breaks the Vietnamese rules, such as "táté"
+while typing "tastes", is turned back into the English word, so it needs no
+entry. The file is built from the words of `phrase-suggestions-en.tsv`, so it
+comes from the same English news corpus, by typing every word through Bamboo
+with each spell-check mode and tone style:
+
+```sh
+cmake --build build --target areca-build-telex-english
+build/areca-build-telex-english data/phrase-suggestions-en.tsv \
+    data/phrase-suggestions.tsv data/phrase-idioms.tsv > data/telex-english.tsv
+```
+
+Words written with a capital letter more than half of the time, which are
+mostly names, are left out. When what Telex shows is itself a Vietnamese word,
+only the 3,000 most frequent English words are kept, so a rare word such as
+"defends" does not crowd the suggestions for "đến".
+
 ## Idioms, proverbs and everyday phrases
 
 `phrase-idioms.tsv` holds about 3,400 hand-picked phrases: Vietnamese idioms

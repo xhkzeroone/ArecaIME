@@ -881,7 +881,7 @@ class SettingsWindow(Gtk.ApplicationWindow):
             ("Ctrl+Shift chuyển nhanh sang EN", "CtrlShiftRedirect", "Nhấn rồi nhả Ctrl+Shift để chuyển qua lại giữa gõ tiếng Việt và EN (gõ tiếng Anh, icon khay gắn chữ EN). Ctrl+Shift kèm phím khác vẫn là phím tắt của ứng dụng."),
             ("Gợi ý chữ tiếp theo", "PhraseSuggestion", "Gợi ý ngay khi đang gõ dở một chữ và sau mỗi chữ. Giữ Space rồi bấm số 1 tới 5 để chọn, hoặc bấm Space hai lần thật nhanh để chọn gợi ý đầu."),
             ("Học cụm từ hay gõ", "PhraseLearning", "Ghi các cụm 2–4 chữ bạn gõ vào ~/.local/share/fcitx5/areca/phrase-history.tsv để gợi ý lại. Cần bật gợi ý chữ tiếp theo; không ghi ở ô mật khẩu."),
-            ("Gợi ý cả tiếng Anh", "PhraseSuggestionEnglish", "Gợi ý cụm tiếng Anh khi chữ vừa gõ là tiếng Anh, như sau \"thank you\" hay \"of\". Cần bật gợi ý chữ tiếp theo."),
+            ("Gợi ý cả tiếng Anh", "PhraseSuggestionEnglish", "Gợi ý cụm tiếng Anh khi chữ vừa gõ là tiếng Anh, như sau \"thank you\" hay \"of\". Chữ tiếng Anh bị Telex thêm dấu, như is thành í, cũng được gợi ý lại. Cần bật gợi ý chữ tiếp theo."),
             ("Bật khôi phục chính tả khi nhấn Backspace", "BackspaceRecovery", "Khôi phục từ vừa sửa khi xoá ngược."),
             ("Cho phép sửa từ đã commit", "RestoreSurroundingText", "Sửa từ vừa gõ dựa trên văn bản xung quanh con trỏ."),
             ("Tắt tiếng Việt trong terminal", "DisableVietnameseInTerminal", "Chuyển tiếp nguyên phím khi đang ở terminal, giống ô mật khẩu."),

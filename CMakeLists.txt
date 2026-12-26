@@ -103,6 +103,7 @@ target_compile_definitions(areca PRIVATE
     ARECA_PHRASE_DATA_PATH="${CMAKE_INSTALL_FULL_DATADIR}/areca/phrase-suggestions.tsv"
     ARECA_PHRASE_EN_DATA_PATH="${CMAKE_INSTALL_FULL_DATADIR}/areca/phrase-suggestions-en.tsv"
     ARECA_PHRASE_IDIOM_DATA_PATH="${CMAKE_INSTALL_FULL_DATADIR}/areca/phrase-idioms.tsv"
+    ARECA_TELEX_EN_DATA_PATH="${CMAKE_INSTALL_FULL_DATADIR}/areca/telex-english.tsv"
     ARECA_SETTINGS_PATH="${CMAKE_INSTALL_FULL_BINDIR}/areca-settings")
 if(Fcitx5Core_VERSION VERSION_GREATER_EQUAL "5.1.11")
     target_compile_definitions(areca PRIVATE ARECA_HAVE_SHOW_CUSTOM_INFO=1)
@@ -159,9 +160,19 @@ configure_file(data/areca.conf.in areca-inputmethod.conf @ONLY)
 
 install(TARGETS areca DESTINATION "${CMAKE_INSTALL_LIBDIR}/fcitx5")
 install(FILES data/phrase-suggestions.tsv data/phrase-suggestions-en.tsv
-        data/phrase-idioms.tsv
+        data/phrase-idioms.tsv data/telex-english.tsv
         data/phrase-suggestions-sources.md
         DESTINATION "${CMAKE_INSTALL_DATADIR}/areca")
+# Dựng lại data/telex-english.tsv khi đổi dữ liệu tiếng Anh hay Bamboo; không
+# build mặc định.
+add_executable(areca-build-telex-english EXCLUDE_FROM_ALL
+    scripts/build_telex_english.cpp
+    src/bamboo_engine_adapter.cpp
+    src/phrase_suggestion.cpp)
+target_compile_features(areca-build-telex-english PRIVATE cxx_std_20)
+target_include_directories(areca-build-telex-english PRIVATE src)
+target_link_libraries(areca-build-telex-english PRIVATE
+    areca-bamboo Fcitx5::Utils pthread dl m)
 install(FILES gtk-settings/areca_settings.py gtk-settings/icon_library.py
         DESTINATION "${CMAKE_INSTALL_DATADIR}/areca/gtk-settings")
 install(DIRECTORY gtk-settings/assets
@@ -526,7 +537,8 @@ if(BUILD_TESTING)
     target_compile_definitions(areca-phrase-suggestion-test PRIVATE
         ARECA_SOURCE_PHRASE_DATA_PATH="${CMAKE_CURRENT_SOURCE_DIR}/data/phrase-suggestions.tsv"
         ARECA_SOURCE_PHRASE_EN_DATA_PATH="${CMAKE_CURRENT_SOURCE_DIR}/data/phrase-suggestions-en.tsv"
-        ARECA_SOURCE_PHRASE_IDIOM_DATA_PATH="${CMAKE_CURRENT_SOURCE_DIR}/data/phrase-idioms.tsv")
+        ARECA_SOURCE_PHRASE_IDIOM_DATA_PATH="${CMAKE_CURRENT_SOURCE_DIR}/data/phrase-idioms.tsv"
+        ARECA_SOURCE_TELEX_EN_DATA_PATH="${CMAKE_CURRENT_SOURCE_DIR}/data/telex-english.tsv")
     target_include_directories(areca-phrase-suggestion-test PRIVATE src)
     target_link_libraries(areca-phrase-suggestion-test PRIVATE
         Fcitx5::Core Fcitx5::Utils)

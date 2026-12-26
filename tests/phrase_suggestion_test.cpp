@@ -226,6 +226,79 @@ void testSplitJoined() {
   assert(dict.splitJoined("emanh").empty());
 }
 
+void testHasWord() {
+  const auto dict = dictionary();
+  assert(dict.hasWord("cộng") && dict.hasWord("Cộng") && dict.hasWord("HÒA"));
+  assert(!dict.hasWord("cộng hòa") && !dict.hasWord("cong") &&
+         !dict.hasWord("") && !dict.hasWord("hai,"));
+}
+
+// Chữ tiếng Anh Telex gõ thành chữ khác: gợi ý lại sau gợi ý tiếng Việt.
+void testTelexEnglish() {
+  std::istringstream data("# chú thích\n"
+                          "í\tis\n"
+                          "á\tas\n"
+                          "mĩ\tmix\n"
+                          "há\thas\n"
+                          "lót\tlost\n"
+                          "lót\tlots\n"
+                          "lót\tlost\n");
+  areca::TelexEnglishTable table;
+  table.load(data);
+  assert(table.size() == 6);
+  const auto alone = [&](const std::string &text) {
+    std::vector<std::string> out;
+    for (const auto &match : areca::appendTelexEnglish({}, text, table, 5)) {
+      out.push_back(match.completion);
+    }
+    return out;
+  };
+  assert((alone("í") == std::vector<std::string>{"is"}));
+  assert((alone("đây á") == std::vector<std::string>{"as"}));
+  // Viết hoa chữ đầu như chữ đã gõ.
+  assert((alone("Mĩ") == std::vector<std::string>{"Mix"}));
+  assert(areca::appendTelexEnglish({}, "í", table, 5)[0].replaced == "í");
+  // Vừa gõ dấu cách, hay chữ không có trong bảng, thì thôi.
+  assert(alone("í ").empty());
+  assert(alone("có").empty());
+
+  // Xếp sau gợi ý tiếng Việt; danh sách đầy thì bỏ gợi ý cuối để vẫn hiện.
+  std::vector<areca::PhraseMatch> vietnamese;
+  for (const auto *word : {"háo", "hái", "hát", "hán", "Hà"}) {
+    vietnamese.push_back({word, word, "há", 0});
+  }
+  const auto full = areca::appendTelexEnglish(vietnamese, "há", table, 5);
+  assert(full.size() == 5);
+  assert(full[0].completion == "háo" && full[3].completion == "hán");
+  assert(full[4].completion == "has" && full[4].replaced == "há");
+  const std::vector<areca::PhraseMatch> two{{"lọt", "lọt", "lót", 0},
+                                            {"lốt", "lốt", "lót", 0}};
+  const auto both = areca::appendTelexEnglish(two, "lót", table, 5);
+  assert(both.size() == 4);
+  assert(both[2].completion == "lost" && both[3].completion == "lots");
+  // Đã có trong danh sách thì không thêm lần nữa.
+  const std::vector<areca::PhraseMatch> shown{{"is", "is", "í", 0}};
+  assert(areca::appendTelexEnglish(shown, "í", table, 5).size() == 1);
+}
+
+void testPackagedTelexEnglish() {
+  areca::TelexEnglishTable table;
+  assert(table.loadFile(ARECA_SOURCE_TELEX_EN_DATA_PATH));
+  assert(table.size() > 100);
+  const auto first = [&](const char *rendered) {
+    const auto *words = table.find(rendered);
+    return words ? words->front() : std::string();
+  };
+  assert(first("í") == "is" && first("á") == "as" && first("mĩ") == "mix");
+  assert(first("há") == "has" && first("tét") == "test");
+  // Chữ sai quy tắc thì gõ xong Bamboo khôi phục lại chữ tiếng Anh, còn chữ
+  // không dấu như "sory" của "sorry" không phải chữ tiếng Việt.
+  assert(!table.find("táté") && !table.find("fỏ") && !table.find("sory"));
+  // Tên riêng và chữ tiếng Anh hiếm không chen vào chữ tiếng Việt hay gặp.
+  assert(!table.find("sách") && !table.find("đến") && !table.find("quên"));
+  assert(!table.loadFile("/nonexistent/telex-english.tsv"));
+}
+
 void testPackagedData() {
   areca::PhraseDictionary dict;
   assert(dict.loadFile(ARECA_SOURCE_PHRASE_DATA_PATH));
@@ -274,8 +347,11 @@ int main() {
   testMerge();
   testLanguageChoice();
   testSplitJoined();
+  testHasWord();
+  testTelexEnglish();
   testPackagedData();
   testPackagedEnglishData();
+  testPackagedTelexEnglish();
   std::cout << "Phrase suggestion tests passed\n";
   return 0;
 }

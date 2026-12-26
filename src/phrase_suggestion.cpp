@@ -505,6 +505,93 @@ PhraseDictionary::splitJoined(std::string_view textBeforeCursor) const {
   return {{completion, completion, partialWord, 0}};
 }
 
+bool PhraseDictionary::hasWord(std::string_view word) const {
+  const auto split = splitWords(word, false);
+  if (split.keys.size() != 1 || split.words.front().size() != word.size()) {
+    return false;
+  }
+  const auto &key = split.keys.front();
+  const auto it = wordsByBase_.find(baseLetters(key));
+  return it != wordsByBase_.end() && it->second.contains(key);
+}
+
+void TelexEnglishTable::load(std::istream &data) {
+  for (std::string line; std::getline(data, line);) {
+    if (line.empty() || line.front() == '#') {
+      continue;
+    }
+    const auto tab = line.find('\t');
+    if (tab == std::string::npos || tab == 0 || tab + 1 == line.size()) {
+      continue;
+    }
+    const auto split = splitWords(std::string_view(line).substr(0, tab), false);
+    if (split.keys.size() != 1) {
+      continue;
+    }
+    auto &english = words_[split.keys.front()];
+    auto word = line.substr(tab + 1);
+    if (std::ranges::find(english, word) == english.end()) {
+      english.push_back(std::move(word));
+      ++size_;
+    }
+  }
+}
+
+bool TelexEnglishTable::loadFile(const std::string &path) {
+  std::ifstream data(path);
+  if (!data) {
+    return false;
+  }
+  load(data);
+  return true;
+}
+
+const std::vector<std::string> *
+TelexEnglishTable::find(std::string_view rendered) const {
+  const auto it = words_.find(std::string(rendered));
+  return it == words_.end() ? nullptr : &it->second;
+}
+
+std::vector<PhraseMatch> appendTelexEnglish(std::vector<PhraseMatch> matches,
+                                            std::string_view textBeforeCursor,
+                                            const TelexEnglishTable &table,
+                                            std::size_t limit) {
+  if (limit == 0 || textBeforeCursor.empty() ||
+      textBeforeCursor.back() == ' ' || !endsWithWordChar(textBeforeCursor)) {
+    return matches;
+  }
+  const auto typed = splitWords(textBeforeCursor, true);
+  if (typed.keys.empty()) {
+    return matches;
+  }
+  const auto *english = table.find(typed.keys.back());
+  if (!english) {
+    return matches;
+  }
+  const auto &partialWord = typed.words.back();
+  uint32_t first = 0;
+  fcitx::utf8::getNextChar(partialWord.begin(), partialWord.end(), &first);
+  const bool capitalize = lowerVietnamese(first) != first;
+  std::vector<PhraseMatch> extra;
+  for (const auto &word : *english) {
+    auto completion = capitalize ? capitalizeFirst(word) : word;
+    const bool shown =
+        std::ranges::any_of(matches, [&](const PhraseMatch &match) {
+          return match.completion == completion;
+        });
+    if (!shown) {
+      extra.push_back({completion, completion, partialWord, 0});
+    }
+  }
+  if (extra.empty()) {
+    return matches;
+  }
+  if (matches.size() >= limit) {
+    matches.resize(limit - 1);
+  }
+  return mergePhraseMatches(std::move(matches), std::move(extra), limit);
+}
+
 std::vector<PhraseMatch>
 choosePhraseLanguage(std::vector<PhraseMatch> vietnamese,
                      std::vector<PhraseMatch> english) {

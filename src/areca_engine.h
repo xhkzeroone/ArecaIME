@@ -236,8 +236,13 @@ private:
   std::unique_ptr<PhraseDictionary> phraseDictionary_;
   std::unique_ptr<PhraseDictionary> learnedPhrases_;
   std::future<LoadedPhrases> phraseDictionaryLoad_;
+  struct LoadedEnglish {
+    std::unique_ptr<PhraseDictionary> phrases;
+    std::unique_ptr<TelexEnglishTable> telex;
+  };
   std::unique_ptr<PhraseDictionary> englishPhrases_;
-  std::future<std::unique_ptr<PhraseDictionary>> englishPhrasesLoad_;
+  std::unique_ptr<TelexEnglishTable> telexEnglish_;
+  std::future<LoadedEnglish> englishPhrasesLoad_;
   bool learnedPhrasesDirty_ = false;
   // Lúc bấm Space gõ xong chữ gần nhất, 0 nếu phím sau đó không phải Space.
   uint64_t lastPhraseSpaceUsec_ = 0;

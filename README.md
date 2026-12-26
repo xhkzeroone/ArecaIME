@@ -555,7 +555,7 @@ nguồn tham khảo hữu ích trong quá trình phát triển Areca:
 - Thư viện [Bamboo Core](https://github.com/BambooEngine/bamboo-core) được phát
   hành theo [giấy phép MIT](https://github.com/BambooEngine/bamboo-core?tab=MIT-1-ov-file).
 - Dữ liệu gợi ý chữ tiếp theo (`data/phrase-suggestions.tsv`,
-  `data/phrase-suggestions-en.tsv`) được dựng từ
+  `data/phrase-suggestions-en.tsv`, `data/telex-english.tsv`) được dựng từ
   [Leipzig Corpora Collection](https://wortschatz.uni-leipzig.de/en/download/vie)
   và tuân theo điều khoản sử dụng của kho dữ liệu này.
 - Dữ liệu thành ngữ, tục ngữ (`data/phrase-idioms.tsv`) là dữ liệu nhiều nguồn:
